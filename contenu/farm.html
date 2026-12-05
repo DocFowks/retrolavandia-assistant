@@ -1,0 +1,45 @@
+<figure class="capture cadre">
+  <img src="@/images/panneau/farm.png" width="384" height="600" alt="Onglet Farm : bilan, groupes visés, survie et déplacements.">
+  <figcaption>L’onglet Farm.</figcaption>
+</figure>
+<p>En mode <strong>Farm</strong>, le bot choisit lui-même les groupes de monstres à attaquer, joue les combats, se soigne entre deux et change de carte quand il n’y a plus rien d’intéressant.</p>
+<p>Il préfère les groupes avec beaucoup d’étoiles (chaque étoile donne plus d’XP et de butin), proches, et à la bonne taille. Le <strong>radar</strong> repère les légendaires, archimonstres et shiny de la zone et peut les attaquer en priorité (voir <a href="@avance">Réglages avancés</a>).</p>
+
+<h2>Groupes visés</h2>
+<dl class="reglages">
+  <dt>Niveau min, Niveau max</dt>
+  <dd>Tranche de niveau du groupe.</dd>
+  <dt>Taille max</dt>
+  <dd>Nombre maximum de monstres dans le groupe.</dd>
+  <dt>Monstre max</dt>
+  <dd>Évite un groupe dont un seul monstre dépasse ce niveau (0 = sans limite). Pratique pour ne pas tomber sur un monstre bien plus fort que les autres.</dd>
+  <dt>Espèces</dt>
+  <dd>Ne vise que ces espèces. Vide = toutes.</dd>
+  <dt>Compléter le bestiaire</dt>
+  <dd>Cible les espèces jamais capturées de la tranche de niveau, et active la capture automatique.</dd>
+  <dt>Éviter les groupes avec un légendaire</dt>
+  <dd>Coché par défaut. S’applique aussi aux quêtes (sauf boss de quête) et au farm de composants.</dd>
+  <dt>Attaquer les boss</dt>
+  <dd>Autorise les groupes de boss.</dd>
+</dl>
+
+<h2>Survie</h2>
+<dl class="reglages">
+  <dt>Repos sous (% PV)</dt>
+  <dd>N’engage pas de combat sous ce seuil : le bot attend de remonter.</dd>
+  <dt>Manger pour remonter les PV</dt>
+  <dd>Utilise la nourriture du sac pour repartir plus vite.</dd>
+  <dt>Résurrection au Phénix</dt>
+  <dd>Si le Veilleur devient fantôme, le bot va à la Statue du Phénix la plus proche.</dd>
+</dl>
+
+<h2>Déplacements</h2>
+<dl class="reglages">
+  <dt>Chercher une carte à son niveau</dt>
+  <dd>Quand la carte n’a plus de groupe adapté, le bot voyage vers une carte du monde qui correspond à tes réglages.</dd>
+  <dt>Patrouille</dt>
+  <dd>Deux cartes ou plus : le bot les parcourt dans l’ordre, au lieu de chercher lui-même.</dd>
+</dl>
+<div class="note">
+  <p>Chaque groupe écarté par une règle de sécurité est signalé une fois dans le journal : si le bot semble ignorer des groupes, c’est là qu’il faut regarder.</p>
+</div>

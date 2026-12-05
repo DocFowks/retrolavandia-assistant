@@ -1,0 +1,24 @@
+<figure class="capture cadre">
+  <img src="@/images/panneau/gather.png" width="384" height="600" alt="Onglet Récolte : nombre de récoltes, ressources ciblées et patrouille.">
+  <figcaption>L’onglet Récolte.</figcaption>
+</figure>
+<p>En mode <strong>Récolte</strong>, le bot ramasse les ressources de la carte (plantes, baies, minerais…) l’une après l’autre, en enchaînant comme le jeu le fait quand tu cliques plusieurs ressources.</p>
+<p>Avant chaque ressource, il demande au jeu si ton métier et ton niveau le permettent : il ne perd pas de temps devant une ressource verrouillée. Si un monstre t’attaque, il joue le combat puis reprend.</p>
+
+<h2>Réglages</h2>
+<dl class="reglages">
+  <dt>Ressources</dt>
+  <dd>Ce qu’il faut ramasser, par nom (« Herbe amère », « Blé »…). Laisse vide pour tout ramasser.</dd>
+  <dt>Changer de carte quand celle-ci est vide</dt>
+  <dd>Quand plus rien n’est prêt, le bot cherche une carte du monde où pousse la ressource et y voyage.</dd>
+  <dt>Patrouille</dt>
+  <dd>Une liste de cartes parcourues dans l’ordre, prioritaire sur le changement automatique. Le bouton <strong>+ ici</strong> ajoute la carte où tu te trouves.</dd>
+</dl>
+
+<h2>Bien s’en servir</h2>
+<ul>
+  <li>Une patrouille de trois ou quatre cartes voisines donne le temps aux ressources de repousser.</li>
+  <li>Le bilan compte les récoltes de la session et la cadence par heure.</li>
+  <li>En <a href="@sequence">séquence</a>, une étape Récolte se termine après le nombre de récoltes choisi.</li>
+  <li>Pour garder le sac lisible, le bot peut ranger les ressources au coffre à distance : voir <a href="@entretien">Entretien</a>.</li>
+</ul>

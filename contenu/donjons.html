@@ -1,0 +1,30 @@
+<figure class="capture cadre">
+  <img src="@/images/panneau/dungeon.png" width="384" height="600" alt="Onglet Donjons : donjon en cours salle 3 sur 5, donjons finis, clés et passeurs.">
+  <figcaption>L’onglet Donjons, pendant un run du Nid des Dragœufs.</figcaption>
+</figure>
+<p>En mode <strong>Donjon</strong>, le bot va jusqu’au gardien du donjon choisi, entre, combat les gardiens de chaque salle et laisse le jeu passer à la salle suivante. Le jeu compte 45 donjons, de la Grotte Fongique à Nimotopia.</p>
+
+<h2>Le déroulé d’un run</h2>
+<ol>
+  <li>Voyage jusqu’au gardien de l’entrée et ouverture de son dialogue. Le bot passe les écrans de présentation (« Suivant ») jusqu’au choix d’entrée.</li>
+  <li>Entrée : il reprend d’abord la salle atteinte si tu as quitté un run en route (c’est gratuit), sinon il utilise une clé, ou paie le passeur si tu l’as permis.</li>
+  <li>Dans chaque salle, il se repose si ses PV sont bas, puis attaque le groupe de gardiens.</li>
+  <li>À la fin, il compte le run et recommence si <strong>Recommencer</strong> est coché.</li>
+</ol>
+<p>Une défaite ne coûte pas de nouvelle clé : au prochain essai, le bot reprend la salle où il était.</p>
+
+<h2>Réglages</h2>
+<dl class="reglages">
+  <dt>Donjon</dt>
+  <dd>Le donjon à faire, avec son niveau conseillé. Le bot refuse d’entrer si ton niveau est trop bas.</dd>
+  <dt>Entrée</dt>
+  <dd><strong>Clé seulement</strong> : jamais de kamas dépensés. <strong>Clé, sinon passeur</strong> : paie le passeur (6 500 kamas au Nid des Dragœufs par exemple) s’il n’y a plus de clé. <strong>Reprise seulement</strong> : ne fait que reprendre un run commencé.</dd>
+  <dt>Recommencer</dt>
+  <dd>Enchaîne les runs.</dd>
+  <dt>Runs max</dt>
+  <dd>Nombre de runs avant de s’arrêter (0 = sans limite).</dd>
+</dl>
+<p>Le bilan compte les donjons finis, les salles franchies, les clés utilisées et les passeurs payés.</p>
+<div class="note">
+  <p>Le <a href="@quetes">mode Quêtes</a> utilise ce même fonctionnement quand l’histoire demande de vaincre le boss d’un donjon : tu n’as pas besoin de changer de mode.</p>
+</div>

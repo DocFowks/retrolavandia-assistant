@@ -1,0 +1,27 @@
+<figure class="capture cadre">
+  <img src="@/images/panneau/craft.png" width="384" height="600" alt="Onglet Métiers : bilan des fabrications, choix du métier, lots et coffre.">
+  <figcaption>L’onglet Métiers.</figcaption>
+</figure>
+<p>En mode <strong>Métier</strong>, le bot monte un métier en fabriquant en boucle chez le maître du métier le plus proche.</p>
+
+<h2>Le déroulé</h2>
+<ol>
+  <li>Il choisit la recette : la plus haute recette de ton niveau dont tu as les ingrédients (dans le sac, et au coffre si tu le permets).</li>
+  <li>Il sort du coffre les ingrédients qui manquent dans le sac.</li>
+  <li>Il va voir le maître du métier, ouvre son dialogue et fabrique par lots.</li>
+  <li>Quand plus aucune recette n’est faisable, il s’arrête et indique ce qui manque.</li>
+</ol>
+
+<h2>Réglages</h2>
+<dl class="reglages">
+  <dt>Métier</dt>
+  <dd>Le métier à monter, avec ton niveau actuel.</dd>
+  <dt>Par lot</dt>
+  <dd>Nombre d’objets fabriqués à chaque passage.</dd>
+  <dt>Puiser dans le coffre</dt>
+  <dd>Compte aussi les ingrédients du coffre et les sort au besoin.</dd>
+</dl>
+<p>Le bilan compte les fabrications, les objets créés et l’XP de métier gagnée.</p>
+<div class="note">
+  <p>Pour fabriquer des Balls, inutile de passer par ce mode : le <a href="@combat#ravitaillement">ravitaillement</a> s’en charge quand le sac est vide.</p>
+</div>

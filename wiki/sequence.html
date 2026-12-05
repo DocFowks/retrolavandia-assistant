@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séquence — Wiki RL Assistant</title>
+<meta name="description" content="Enchaîner plusieurs modes tout seul.">
+<meta name="theme-color" content="#0d0817">
+<link rel="icon" href="../icon128.png">
+<link rel="preload" href="../polices/pixelify-sans-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../polices/polices.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="page-wiki">
+<header class="barre">
+  <a class="marque" href="../index.html"><img src="../images/icones/lanterne.svg" alt="" width="28" height="28">RL Assistant</a>
+  <nav class="barre-liens" aria-label="Site">
+    <a href="../index.html#installer">Installer</a>
+    <a href="../wiki/index.html" aria-current="page">Wiki</a>
+    <a href="#" data-versions>Versions</a>
+  </nav>
+  <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
+</header>
+<div class="wiki">
+<details class="sommaire" open>
+  <summary>Sommaire du wiki</summary>
+  <nav aria-label="Wiki">
+    <a class="sommaire-accueil" href="../wiki/index.html">Accueil du wiki</a>
+    <p class="sommaire-groupe">Commencer</p>
+    <ul>
+      <li><a href="../wiki/installer.html"><img src="../images/icones/telecharger.svg" alt="" width="20" height="20">Installer et mettre à jour</a></li>
+      <li><a href="../wiki/premiers-pas.html"><img src="../images/icones/lanterne.svg" alt="" width="20" height="20">Premiers pas</a></li>
+    </ul>
+    <p class="sommaire-groupe">Les modes</p>
+    <ul>
+      <li><a href="../wiki/combat.html"><img src="../images/icones/epee.svg" alt="" width="20" height="20">Combat</a></li>
+      <li><a href="../wiki/recolte.html"><img src="../images/icones/pousse.svg" alt="" width="20" height="20">Récolte</a></li>
+      <li><a href="../wiki/farm.html"><img src="../images/icones/etoile.svg" alt="" width="20" height="20">Farm</a></li>
+      <li><a href="../wiki/quetes.html"><img src="../images/icones/parchemin.svg" alt="" width="20" height="20">Quêtes</a></li>
+      <li><a href="../wiki/donjons.html"><img src="../images/icones/cle.svg" alt="" width="20" height="20">Donjons</a></li>
+      <li><a href="../wiki/songes.html"><img src="../images/icones/lune.svg" alt="" width="20" height="20">Songes infinis</a></li>
+      <li><a href="../wiki/gladiatrool.html"><img src="../images/icones/bouclier.svg" alt="" width="20" height="20">Gladiatrool</a></li>
+      <li><a href="../wiki/metiers.html"><img src="../images/icones/marteau.svg" alt="" width="20" height="20">Métiers</a></li>
+      <li><a href="../wiki/sequence.html" aria-current="page"><img src="../images/icones/sequence.svg" alt="" width="20" height="20">Séquence</a></li>
+    </ul>
+    <p class="sommaire-groupe">Réglages et outils</p>
+    <ul>
+      <li><a href="../wiki/entretien.html"><img src="../images/icones/coffre.svg" alt="" width="20" height="20">Entretien et équipe</a></li>
+      <li><a href="../wiki/avance.html"><img src="../images/icones/engrenage.svg" alt="" width="20" height="20">Réglages avancés</a></li>
+      <li><a href="../wiki/journal.html"><img src="../images/icones/livre.svg" alt="" width="20" height="20">Journal et situations</a></li>
+      <li><a href="../wiki/claude-code.html"><img src="../images/icones/bulle.svg" alt="" width="20" height="20">Claude Code</a></li>
+      <li><a href="../wiki/depannage.html"><img src="../images/icones/aide.svg" alt="" width="20" height="20">Dépannage</a></li>
+    </ul>
+  </nav>
+</details>
+<main class="article" id="contenu">
+  <header class="article-tete">
+    <img class="article-icone" src="../images/icones/sequence.svg" alt="" width="64" height="64">
+    <div>
+      <h1>Séquence</h1>
+      <p class="article-resume">Enchaîner plusieurs modes tout seul.</p>
+    </div>
+  </header>
+<figure class="capture cadre">
+  <img src="../images/panneau/pro-sequence.png" width="384" height="600" alt="Carte Séquence : séquence choisie, étapes Gladia, Récolte et Farm, recommencer à la fin.">
+  <figcaption>La séquence, dans l’onglet Avancé.</figcaption>
+</figure>
+<p>Le mode <strong>Séquence</strong> enchaîne plusieurs modes tout seul. Chaque étape tourne jusqu’à atteindre son objectif, puis le bot passe à la suivante. Par exemple : un run de Gladiatrool, cinq récoltes, trois combats de farm, et on recommence.</p>
+
+<h2>Séquences prêtes à l’emploi</h2>
+<dl class="reglages">
+  <dt>balanced</dt>
+  <dd>Gladia ×1, Récolte ×5, Farm ×3.</dd>
+  <dt>rush</dt>
+  <dd>Gladia ×2, Farm ×5.</dd>
+  <dt>adventurer</dt>
+  <dd>Quête ×1 étape, Farm ×3, Récolte ×5.</dd>
+</dl>
+
+<h2>Composer sa séquence</h2>
+<p>Bouton <strong>Nouvelle</strong>, ou <strong>Modifier / copier</strong> pour partir d’une séquence existante. Pour chaque étape, choisis le mode, ce qui compte et combien :</p>
+<ul>
+  <li>combats gagnés, récoltes, étapes de quête ;</li>
+  <li>runs ou salles de Gladiatrool, donjons finis ou salles de donjon ;</li>
+  <li>étages de Songe, fabrications ;</li>
+  <li>ou simplement un nombre de minutes.</li>
+</ul>
+<p>Coche <strong>Recommencer à la fin</strong> pour tourner en boucle. Les séquences sont sauvegardées avec tes réglages et voyagent avec l’<a href="../wiki/avance.html#sauvegarde">export de la config</a>.</p>
+
+<h2>Pendant la séquence</h2>
+<ul>
+  <li><kbd>Maj</kbd> + <kbd>F8</kbd> passe à l’étape suivante.</li>
+  <li>Le garde-fou <strong>Changer de carte après 3 blocages</strong> peut aussi passer à l’étape suivante plutôt que de rester coincé.</li>
+  <li>Chaque mode garde ses propres réglages : règle Farm, Récolte, etc. dans leurs onglets avant de lancer.</li>
+</ul>
+<nav class="voisins" aria-label="Pages voisines"><a class="voisin voisin-prec" href="../wiki/metiers.html"><span>Page précédente</span>Métiers</a><a class="voisin voisin-suiv" href="../wiki/entretien.html"><span>Page suivante</span>Entretien et équipe</a></nav>
+</main>
+</div>
+<footer class="pied">
+  <p>Retro Lavandia Assistant est un projet de fan, sans lien avec les créateurs de Retro Lavandia.
+    Les icônes et les nuages sont dessinés pour ce site.</p>
+  <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

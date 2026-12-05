@@ -1,0 +1,29 @@
+<figure class="capture cadre">
+  <img src="@/images/panneau/pro-claude-code.png" width="384" height="600" alt="Carte Claude Code : autoriser, droits, port du pont et échecs notés.">
+  <figcaption>La liaison avec Claude Code, coupée par défaut.</figcaption>
+</figure>
+<p><a href="https://code.claude.com/docs" rel="noopener">Claude Code</a> est un assistant IA qui travaille sur ton ordinateur. Relié à l’extension, il peut jouer une tâche en jeu à ta demande (« va parler au Crieur et fais l’offrande de l’Almanax ») et corriger le bot à partir des erreurs que celui-ci a notées.</p>
+<p>Cette liaison s’adresse à qui a le <strong>dossier source</strong> du bot, pas seulement l’extension téléchargée ici : c’est dans ce dossier que se trouvent le pont et les commandes de Claude Code.</p>
+
+<h2>Ce qui reste sur ton ordinateur</h2>
+<p>Rien n’est connecté tant que tu ne coches pas <strong>Autoriser Claude Code</strong>. Une fois coché, l’extension parle seulement à un petit programme lancé par Claude Code sur ton PC (adresse <code>127.0.0.1</code>, port <code>8765</code> par défaut) : rien n’est ouvert sur le réseau.</p>
+
+<h2>Réglages</h2>
+<dl class="reglages">
+  <dt>Autoriser Claude Code</dt>
+  <dd>Ouvre la liaison. Décoché : rien n’est ouvert. Le statut passe à « connecté » en 10 secondes au plus quand Claude Code tourne.</dd>
+  <dt>Droits</dt>
+  <dd><strong>Tout, sans confirmation</strong> ; <strong>Tout, ventes et achats à confirmer</strong> (tu valides chaque dépense) ; ou <strong>Lecture et modes seulement</strong> (Claude lit le jeu et lance les modes, sans agir lui-même).</dd>
+  <dt>Port du pont</dt>
+  <dd>À changer seulement si le port 8765 est déjà pris.</dd>
+  <dt>Échecs notés</dt>
+  <dd>Arrêts imprévus, blocages et erreurs notés par le bot, avec la situation du moment. <strong>Vider</strong> efface la liste.</dd>
+</dl>
+
+<h2>Les deux commandes</h2>
+<dl class="reglages">
+  <dt>/jouer</dt>
+  <dd>Une tâche en jeu, décrite en français : Claude lit le jeu, se déplace, parle aux PNJ, lance les modes du bot et vérifie le résultat.</dd>
+  <dt>/ameliorer</dt>
+  <dd>Claude lit les échecs notés, écrit un test qui reproduit chacun, corrige le bot, puis te demande ton accord avant d’installer la nouvelle version.</dd>
+</dl>

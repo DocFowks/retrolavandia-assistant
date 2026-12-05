@@ -3,320 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Retro Lavandia Assistant — installation</title>
-<meta name="description" content="Installer l'extension Retro Lavandia Assistant dans Chrome, Edge ou Brave en quatre étapes.">
+<title>Retro Lavandia Assistant — extension pour Retro Lavandia MMO</title>
+<meta name="description" content="Installer l’extension Retro Lavandia Assistant et apprendre à s’en servir.">
+<meta name="theme-color" content="#0d0817">
 <link rel="icon" href="icon128.png">
-<style>
-  :root {
-    --ink: #0e1311;
-    --ink-2: #151c19;
-    --line: #26302b;
-    --text: #e6ece8;
-    --muted: #93a39b;
-    --gold: #f2c14e;
-    --gold-deep: #d9a326;
-    --ok: #7fd1a0;
-    --warn: #f0a868;
-    --radius: 14px;
-    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background:
-      radial-gradient(1100px 520px at 85% -10%, rgba(242, 193, 78, 0.10), transparent 60%),
-      var(--ink);
-    color: var(--text);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--gold); text-underline-offset: 3px; }
-  code, kbd {
-    font-family: "Cascadia Code", ui-monospace, Consolas, monospace;
-    font-size: 0.92em;
-    background: var(--ink-2);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 1px 6px;
-  }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
-
-  /* Hero */
-  header.hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
-  .brand { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; }
-  .brand img { width: 40px; height: 40px; image-rendering: pixelated; }
-  h1 {
-    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-    font-size: clamp(38px, 6vw, 64px);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    margin: 22px 0 16px;
-    max-width: 14ch;
-  }
-  h1 em { font-style: normal; color: var(--gold); }
-  .lead { font-size: 19px; color: var(--muted); max-width: 56ch; margin: 0 0 34px; }
-  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 12px;
-    background: var(--gold); color: #1d1606;
-    font-weight: 650; font-size: 18px; text-decoration: none;
-    padding: 16px 26px; border-radius: var(--radius);
-    box-shadow: 0 10px 30px -12px rgba(242, 193, 78, 0.6);
-    transition: transform 0.15s ease, background 0.15s ease;
-  }
-  .btn:hover { background: var(--gold-deep); transform: translateY(-2px); }
-  .btn svg { width: 20px; height: 20px; }
-  .release { color: var(--muted); font-size: 15px; }
-  .release strong { color: var(--text); font-weight: 600; }
-  .release .fade { opacity: 0; transition: opacity 0.4s ease; }
-  .release .fade.on { opacity: 1; }
-  .browsers { margin-top: 18px; font-size: 14px; color: var(--muted); }
-
-  /* Étapes */
-  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
-  h2 { font-size: 26px; margin: 0 0 8px; letter-spacing: -0.01em; }
-  .sub { color: var(--muted); margin: 0 0 34px; }
-  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
-  ol.steps > li {
-    counter-increment: s;
-    display: grid; grid-template-columns: 64px 1fr; gap: 0 18px;
-    padding: 22px 0; border-top: 1px dashed var(--line);
-  }
-  ol.steps > li:first-child { border-top: 0; padding-top: 0; }
-  ol.steps > li::before {
-    content: counter(s);
-    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-    font-size: 44px; font-weight: 700; line-height: 1; color: var(--gold);
-  }
-  ol.steps h3 { margin: 4px 0 6px; font-size: 19px; }
-  ol.steps p { margin: 0 0 8px; color: var(--muted); }
-  ol.steps p strong { color: var(--text); }
-  .copy {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--ink-2); border: 1px solid var(--line); border-radius: 10px;
-    padding: 8px 8px 8px 14px; margin: 4px 0 6px;
-  }
-  .copy code { border: 0; background: none; padding: 0; font-size: 16px; color: var(--text); }
-  .copy button {
-    font: inherit; font-size: 14px; cursor: pointer;
-    color: var(--text); background: var(--line); border: 0; border-radius: 7px; padding: 6px 12px;
-  }
-  .copy button.done { background: var(--ok); color: #0c1a12; }
-  .note { font-size: 14px; color: var(--muted); }
-
-  /* Mise à jour / avertissement */
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .cols p, .cols li { color: var(--muted); }
-  .cols ul { padding-left: 20px; margin: 0; }
-  .warn { border-left: 3px solid var(--warn); padding-left: 18px; }
-  .warn p { color: var(--muted); }
-  ol.steps > li > div { min-width: 0; }
-  .warn h2 { color: var(--warn); }
-  #notes ul { margin: 6px 0 0; padding-left: 20px; }
-  #notes li { margin: 4px 0; }
-
-  footer { padding: 34px 0 60px; color: var(--muted); font-size: 14px; }
-
-  @media (max-width: 720px) {
-    header.hero { padding: 48px 0 40px; }
-    .cols { grid-template-columns: 1fr; }
-    ol.steps > li { grid-template-columns: 44px 1fr; }
-    ol.steps > li::before { font-size: 34px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
-</style>
+<link rel="preload" href="polices/pixelify-sans-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="polices/polices.css">
+<link rel="stylesheet" href="site.css">
 </head>
-<body>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="brand"><img src="icon128.png" alt=""> Extension pour navigateur</div>
-    <h1>Retro Lavandia <em>Assistant</em></h1>
-    <p class="lead">Combats, récoltes, farm, quêtes, donjons, Songes et métiers dans Retro Lavandia&nbsp;MMO.
-      Installation en quatre étapes, sans compte et sans le Chrome Web Store.</p>
-    <div class="cta">
-      <a class="btn" id="download" href="#">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        Télécharger l’extension
-      </a>
-      <div class="release" id="release" aria-live="polite">Dernière version&nbsp;: <span class="fade" id="release-text">recherche…</span></div>
-    </div>
-    <p class="browsers">Fonctionne avec Google Chrome, Microsoft Edge, Brave et Opera (ordinateur uniquement).</p>
-  </div>
+<body class="page-accueil">
+<header class="barre">
+  <a class="marque" href="index.html"><img src="images/icones/lanterne.svg" alt="" width="28" height="28">RL Assistant</a>
+  <nav class="barre-liens" aria-label="Site">
+    <a href="index.html#installer">Installer</a>
+    <a href="wiki/index.html">Wiki</a>
+    <a href="#" data-versions>Versions</a>
+  </nav>
+  <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
 </header>
-
-<main>
-  <section id="installer">
-    <div class="wrap">
-      <h2>Installer</h2>
-      <p class="sub">Compte deux minutes. Tu n’as besoin de le faire qu’une fois par ordinateur.</p>
-      <ol class="steps">
-        <li>
-          <div>
-            <h3>Télécharge et décompresse le fichier</h3>
-            <p>Clique sur <strong>Télécharger l’extension</strong>, puis fais un clic droit sur le fichier
-              <code>.zip</code> → <strong>Extraire tout…</strong></p>
-            <p>Range le dossier obtenu dans un endroit où il restera (par exemple <code>Documents</code>) :
-              le navigateur le lit à chaque démarrage. Si tu le supprimes, l’extension disparaît.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Ouvre la page des extensions</h3>
-            <p>Copie cette adresse et colle-la dans la barre d’adresse du navigateur (les sites n’ont pas le droit d’ouvrir ce lien eux-mêmes)&nbsp;:</p>
-            <div class="copy"><code id="ext-url">chrome://extensions</code><button type="button" data-copy="ext-url">Copier</button></div>
-            <p class="note">Sous Edge, l’adresse <code>chrome://extensions</code> fonctionne aussi (elle mène à <code>edge://extensions</code>).</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Active le mode développeur</h3>
-            <p>Interrupteur <strong>Mode développeur</strong> en haut à droite de la page (à gauche, en bas, sous Edge).
-              Il ne sert qu’à autoriser les extensions installées depuis un dossier.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Charge le dossier</h3>
-            <p>Clique sur <strong>Charger l’extension non empaquetée</strong> et choisis le dossier décompressé à l’étape&nbsp;1
-              (celui qui contient <code>manifest.json</code>).</p>
-            <p>Ouvre ensuite <a href="https://retrolavandia.com/" rel="noopener">retrolavandia.com</a> : le panneau de l’assistant apparaît dans le jeu.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="maj">
-    <div class="wrap cols">
-      <div>
-        <h2>Mettre à jour</h2>
-        <p>L’extension ne se met pas à jour toute seule.</p>
-        <ul>
-          <li>Télécharge la nouvelle version et décompresse-la <strong>par-dessus</strong> l’ancien dossier (remplacer les fichiers).</li>
-          <li>Dans <code>chrome://extensions</code>, clique sur la flèche ↻ de la carte de l’extension, puis recharge l’onglet du jeu.</li>
-          <li>Tes réglages sont conservés.</li>
-        </ul>
+<main id="contenu">
+<section class="ciel">
+  <div class="ciel-contenu">
+    <div>
+      <h1 class="titre"><span class="t-ligne" data-texte="Retro Lavandia">Retro Lavandia</span><span class="t-ligne t-second" data-texte="Assistant">Assistant</span></h1>
+      <p class="accroche">L’extension qui joue avec toi à Retro Lavandia MMO : combats, récoltes, farm, quêtes, donjons, Songes, Gladiatrool et métiers.</p>
+      <div class="action">
+        <a class="bouton" href="#" data-telecharger><img src="images/icones/telecharger.svg" alt="">Télécharger l’extension</a>
+        <span class="version" data-version aria-live="polite"></span>
       </div>
-      <div id="notes">
-        <h2>Nouveautés</h2>
-        <p class="sub" id="notes-body">Chargement…</p>
-      </div>
+      <p class="compat">Pour Chrome, Edge, Brave et Opera sur ordinateur. Gratuit, sans compte.</p>
     </div>
-  </section>
-
-  <section id="avertissement">
-    <div class="wrap"><div class="warn">
-    <h2>À savoir</h2>
-    <p>Ce projet n’a aucun lien avec les créateurs de Retro Lavandia. Automatiser son jeu peut aller contre les règles
-      du serveur et faire sanctionner ton compte : tu l’utilises à tes risques.</p>
-    <p>L’extension ne fonctionne que sur <code>retrolavandia.com</code>. Elle n’envoie aucune donnée ailleurs&nbsp;;
-      la liaison avec Claude Code reste sur ton ordinateur et ne s’active que si tu la coches.</p>
-    </div></div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <a href="#" id="all-releases">Toutes les versions</a>
+    <figure class="cadre">
+      <img src="images/panneau/home.png" width="384" height="600" alt="Le panneau de l’assistant : bouton Arrêt, mode Quêtes choisi, niveau, PV, kamas et statistiques de la session.">
+    </figure>
   </div>
+</section>
+
+<section class="bloc" id="installer">
+  <h2>Installer en quatre étapes</h2>
+  <p class="bloc-intro">Compte deux minutes, une seule fois par ordinateur. L’extension ne passe pas par le Chrome Web Store : on l’installe depuis un dossier.</p>
+  <ol class="etapes">
+    <li>
+      <h3>Télécharge et décompresse</h3>
+      <p>Clique sur <strong>Télécharger l’extension</strong>, puis clic droit sur le fichier <code>.zip</code> et <strong>Extraire tout…</strong></p>
+      <p>Range le dossier dans un endroit où il restera, par exemple <code>Documents</code> : le navigateur le relit à chaque démarrage.</p>
+    </li>
+    <li>
+      <h3>Ouvre la page des extensions</h3>
+      <p>Copie cette adresse et colle-la dans la barre d’adresse (un site n’a pas le droit d’ouvrir ce lien lui-même) :</p>
+      <div class="copie-ligne"><code id="adresse-extensions">chrome://extensions</code><button type="button" data-copier="adresse-extensions">Copier</button></div>
+    </li>
+    <li>
+      <h3>Active le mode développeur</h3>
+      <p>L’interrupteur <strong>Mode développeur</strong> est en haut à droite de la page (à gauche, en bas, sous Edge). Il autorise les extensions chargées depuis un dossier.</p>
+    </li>
+    <li>
+      <h3>Charge le dossier</h3>
+      <p>Clique sur <strong>Charger l’extension non empaquetée</strong> et choisis le dossier de l’étape 1, celui qui contient <code>manifest.json</code>. Ouvre ensuite <a href="https://retrolavandia.com/" rel="noopener">retrolavandia.com</a> : le panneau apparaît en haut à droite du jeu.</p>
+    </li>
+  </ol>
+  <p>Un souci, ou une mise à jour à faire ? Tout est détaillé dans <a href="wiki/installer.html">Installer et mettre à jour</a>.</p>
+</section>
+
+<section class="bloc" id="wiki">
+  <h2>Apprendre à s’en servir</h2>
+  <p class="bloc-intro">Le wiki explique chaque onglet du panneau, avec des captures. Commence par <a href="wiki/premiers-pas.html">Premiers pas</a>, puis va voir le mode qui t’intéresse.</p>
+  <ul class="liste-pages">
+    <li><a href="wiki/premiers-pas.html"><img src="images/icones/lanterne.svg" alt="" width="40" height="40"><strong>Premiers pas</strong><span>Le panneau, le choix du mode et la touche F8.</span></a></li>
+    <li><a href="wiki/combat.html"><img src="images/icones/epee.svg" alt="" width="40" height="40"><strong>Combat</strong><span>Placement, sorts, défis, capture et Pokéballs.</span></a></li>
+    <li><a href="wiki/farm.html"><img src="images/icones/etoile.svg" alt="" width="40" height="40"><strong>Farm</strong><span>Choisir les groupes, survivre, changer de carte.</span></a></li>
+    <li><a href="wiki/quetes.html"><img src="images/icones/parchemin.svg" alt="" width="40" height="40"><strong>Quêtes</strong><span>L’histoire principale d’abord, donjons compris.</span></a></li>
+    <li><a href="wiki/donjons.html"><img src="images/icones/cle.svg" alt="" width="40" height="40"><strong>Donjons</strong><span>Entrée, clés, passeur et salles enchaînées.</span></a></li>
+    <li><a href="wiki/sequence.html"><img src="images/icones/sequence.svg" alt="" width="40" height="40"><strong>Séquence</strong><span>Enchaîner plusieurs modes tout seul.</span></a></li>
+  </ul>
+  <p style="margin-top:22px"><a href="wiki/index.html">Toutes les pages du wiki</a></p>
+</section>
+
+<section class="bloc deux-colonnes">
+  <div>
+    <h2>Nouveautés</h2>
+    <div data-notes><p>Chargement des notes de version…</p></div>
+  </div>
+  <div class="mise-en-garde">
+    <h2>À savoir</h2>
+    <p>Ce projet n’a aucun lien avec les créateurs de Retro Lavandia. Automatiser son jeu peut aller contre les règles du serveur et faire sanctionner ton compte : tu l’utilises à tes risques.</p>
+    <p>L’extension ne fonctionne que sur <code>retrolavandia.com</code> et n’envoie aucune donnée ailleurs. La liaison avec Claude Code reste sur ton ordinateur et ne s’ouvre que si tu la coches.</p>
+  </div>
+</section>
+</main>
+<footer class="pied">
+  <p>Retro Lavandia Assistant est un projet de fan, sans lien avec les créateurs de Retro Lavandia.
+    Les icônes et les nuages sont dessinés pour ce site.</p>
+  <p><a href="wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
 </footer>
-
-<script>
-  // Dépôt déduit de l'adresse du site (propriétaire.github.io/dépôt) : rien à modifier si le dépôt change de nom.
-  (function () {
-    'use strict';
-    var ASSET = 'retrolavandia-assistant.zip';
-    var host = location.hostname;
-    var owner = host.endsWith('.github.io') ? host.split('.')[0] : null;
-    var repo = location.pathname.split('/').filter(Boolean)[0] || null;
-    var base = owner && repo ? 'https://github.com/' + owner + '/' + repo : null;
-
-    var dl = document.getElementById('download');
-    var all = document.getElementById('all-releases');
-    var text = document.getElementById('release-text');
-    var notes = document.getElementById('notes-body');
-
-    function show(msg) {
-      text.textContent = msg;
-      text.classList.add('on');
-    }
-
-    if (!base) {
-      // Page ouverte en local : pas de dépôt connu.
-      dl.href = 'https://github.com/';
-      all.href = 'https://github.com/';
-      show('inconnue (page ouverte hors de GitHub)');
-      notes.textContent = 'Disponible une fois le site publié.';
-      return;
-    }
-
-    dl.href = base + '/releases/latest/download/' + ASSET;
-    all.href = base + '/releases';
-
-    fetch('https://api.github.com/repos/' + owner + '/' + repo + '/releases/latest', {
-      headers: { Accept: 'application/vnd.github+json' },
-    })
-      .then(function (r) {
-        if (!r.ok) throw new Error(String(r.status));
-        return r.json();
-      })
-      .then(function (rel) {
-        var asset = (rel.assets || []).find(function (a) { return a.name === ASSET; });
-        var size = asset ? ' · ' + Math.round(asset.size / 1024) + ' Ko' : '';
-        var date = rel.published_at ? new Date(rel.published_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-        text.innerHTML = '';
-        var strong = document.createElement('strong');
-        strong.textContent = rel.tag_name || rel.name || '?';
-        text.appendChild(strong);
-        text.appendChild(document.createTextNode((date ? ' du ' + date : '') + size));
-        text.classList.add('on');
-
-        var lines = String(rel.body || '')
-          .split('\n')
-          .map(function (l) { return l.trim(); })
-          .filter(function (l) { return l.indexOf('- ') === 0; })
-          .map(function (l) { return l.slice(2).replace(/\s*\([0-9a-f]{7}\)$/, ''); });
-        if (lines.length) {
-          var ul = document.createElement('ul');
-          lines.forEach(function (l) {
-            var li = document.createElement('li');
-            li.textContent = l;
-            ul.appendChild(li);
-          });
-          notes.replaceWith(ul);
-        } else {
-          notes.textContent = 'Voir la page des versions.';
-        }
-      })
-      .catch(function () {
-        // API indisponible (limite de requêtes, hors ligne) : le bouton fonctionne quand même.
-        show('voir la page des versions');
-        notes.innerHTML = '';
-        var a = document.createElement('a');
-        a.href = base + '/releases';
-        a.textContent = 'Voir les notes de version sur GitHub';
-        notes.appendChild(a);
-      });
-  })();
-
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-copy]');
-    if (!b) return;
-    var value = document.getElementById(b.getAttribute('data-copy')).textContent;
-    var done = function () {
-      b.textContent = 'Copié';
-      b.classList.add('done');
-      setTimeout(function () { b.textContent = 'Copier'; b.classList.remove('done'); }, 1800);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(done, function () { b.textContent = 'Sélectionne et copie'; });
-    } else {
-      b.textContent = 'Sélectionne et copie';
-    }
-  });
-</script>
+<script src="site.js"></script>
 </body>
 </html>

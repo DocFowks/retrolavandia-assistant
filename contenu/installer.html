@@ -1,0 +1,29 @@
+<p>L’extension s’installe depuis un dossier, sans passer par le Chrome Web Store. Il faut un navigateur basé sur Chromium, sur ordinateur : <strong>Google Chrome</strong>, <strong>Microsoft Edge</strong>, <strong>Brave</strong> ou <strong>Opera</strong>. Firefox, Safari et les téléphones ne sont pas pris en charge.</p>
+
+<h2>Installer</h2>
+<ol>
+  <li>Télécharge <a href="#" data-telecharger>la dernière version</a> (un fichier <code>.zip</code>).</li>
+  <li>Clic droit sur le fichier, <strong>Extraire tout…</strong>, puis range le dossier obtenu dans un endroit stable, par exemple <code>Documents\RL Assistant</code>. Ne le supprime pas : le navigateur le relit à chaque démarrage.</li>
+  <li>Ouvre la page des extensions en collant <code>chrome://extensions</code> dans la barre d’adresse (sous Edge, l’adresse mène à <code>edge://extensions</code>, sous Opera à <code>opera://extensions</code>).</li>
+  <li>Active le <strong>Mode développeur</strong> : en haut à droite sous Chrome et Brave, dans la colonne de gauche sous Edge.</li>
+  <li>Clique sur <strong>Charger l’extension non empaquetée</strong> et choisis le dossier qui contient <code>manifest.json</code>.</li>
+  <li>Ouvre <a href="https://retrolavandia.com/" rel="noopener">retrolavandia.com</a> et entre dans le MMO : le panneau apparaît en haut à droite.</li>
+</ol>
+<div class="note">
+  <p>Épingle l’extension (icône de pièce de puzzle, puis l’épingle) : sa petite fenêtre montre l’état du bot et un bouton Démarrer / Arrêter, même quand le panneau est masqué.</p>
+</div>
+
+<h2>Mettre à jour</h2>
+<p>L’extension ne se met pas à jour toute seule. Quand une version sort (la page d’accueil l’affiche) :</p>
+<ol>
+  <li>Télécharge la nouvelle version et décompresse-la <strong>dans le même dossier</strong>, en remplaçant les fichiers.</li>
+  <li>Dans <code>chrome://extensions</code>, clique sur la flèche de rechargement de la carte « Retro Lavandia Assistant ».</li>
+  <li>Recharge l’onglet du jeu.</li>
+</ol>
+<p>Tes réglages, profils et séquences sont gardés par le navigateur, pas dans le dossier : ils survivent à la mise à jour. Par précaution, tu peux les exporter avant (onglet Avancé, <a href="@avance#sauvegarde">Sauvegarde de la config</a>).</p>
+
+<h2>Désinstaller</h2>
+<p>Dans <code>chrome://extensions</code>, bouton <strong>Supprimer</strong> sur la carte de l’extension, puis supprime le dossier. Le mode développeur peut être recoupé ensuite.</p>
+
+<h2>Le navigateur affiche un avertissement</h2>
+<p>Certains navigateurs rappellent au démarrage que des extensions en mode développeur sont actives. C’est normal pour une extension chargée depuis un dossier : ferme simplement le message. Les fichiers <code>.crx</code> sont bloqués sous Windows hors du Chrome Web Store, c’est pourquoi le site fournit un <code>.zip</code>.</p>

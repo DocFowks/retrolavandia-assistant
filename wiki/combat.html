@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combat — Wiki RL Assistant</title>
+<meta name="description" content="Placement, sorts, défis, capture et Pokéballs.">
+<meta name="theme-color" content="#0d0817">
+<link rel="icon" href="../icon128.png">
+<link rel="preload" href="../polices/pixelify-sans-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../polices/polices.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="page-wiki">
+<header class="barre">
+  <a class="marque" href="../index.html"><img src="../images/icones/lanterne.svg" alt="" width="28" height="28">RL Assistant</a>
+  <nav class="barre-liens" aria-label="Site">
+    <a href="../index.html#installer">Installer</a>
+    <a href="../wiki/index.html" aria-current="page">Wiki</a>
+    <a href="#" data-versions>Versions</a>
+  </nav>
+  <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
+</header>
+<div class="wiki">
+<details class="sommaire" open>
+  <summary>Sommaire du wiki</summary>
+  <nav aria-label="Wiki">
+    <a class="sommaire-accueil" href="../wiki/index.html">Accueil du wiki</a>
+    <p class="sommaire-groupe">Commencer</p>
+    <ul>
+      <li><a href="../wiki/installer.html"><img src="../images/icones/telecharger.svg" alt="" width="20" height="20">Installer et mettre à jour</a></li>
+      <li><a href="../wiki/premiers-pas.html"><img src="../images/icones/lanterne.svg" alt="" width="20" height="20">Premiers pas</a></li>
+    </ul>
+    <p class="sommaire-groupe">Les modes</p>
+    <ul>
+      <li><a href="../wiki/combat.html" aria-current="page"><img src="../images/icones/epee.svg" alt="" width="20" height="20">Combat</a></li>
+      <li><a href="../wiki/recolte.html"><img src="../images/icones/pousse.svg" alt="" width="20" height="20">Récolte</a></li>
+      <li><a href="../wiki/farm.html"><img src="../images/icones/etoile.svg" alt="" width="20" height="20">Farm</a></li>
+      <li><a href="../wiki/quetes.html"><img src="../images/icones/parchemin.svg" alt="" width="20" height="20">Quêtes</a></li>
+      <li><a href="../wiki/donjons.html"><img src="../images/icones/cle.svg" alt="" width="20" height="20">Donjons</a></li>
+      <li><a href="../wiki/songes.html"><img src="../images/icones/lune.svg" alt="" width="20" height="20">Songes infinis</a></li>
+      <li><a href="../wiki/gladiatrool.html"><img src="../images/icones/bouclier.svg" alt="" width="20" height="20">Gladiatrool</a></li>
+      <li><a href="../wiki/metiers.html"><img src="../images/icones/marteau.svg" alt="" width="20" height="20">Métiers</a></li>
+      <li><a href="../wiki/sequence.html"><img src="../images/icones/sequence.svg" alt="" width="20" height="20">Séquence</a></li>
+    </ul>
+    <p class="sommaire-groupe">Réglages et outils</p>
+    <ul>
+      <li><a href="../wiki/entretien.html"><img src="../images/icones/coffre.svg" alt="" width="20" height="20">Entretien et équipe</a></li>
+      <li><a href="../wiki/avance.html"><img src="../images/icones/engrenage.svg" alt="" width="20" height="20">Réglages avancés</a></li>
+      <li><a href="../wiki/journal.html"><img src="../images/icones/livre.svg" alt="" width="20" height="20">Journal et situations</a></li>
+      <li><a href="../wiki/claude-code.html"><img src="../images/icones/bulle.svg" alt="" width="20" height="20">Claude Code</a></li>
+      <li><a href="../wiki/depannage.html"><img src="../images/icones/aide.svg" alt="" width="20" height="20">Dépannage</a></li>
+    </ul>
+  </nav>
+</details>
+<main class="article" id="contenu">
+  <header class="article-tete">
+    <img class="article-icone" src="../images/icones/epee.svg" alt="" width="64" height="64">
+    <div>
+      <h1>Combat</h1>
+      <p class="article-resume">Placement, sorts, défis, capture et Pokéballs.</p>
+    </div>
+  </header>
+<figure class="capture cadre">
+  <img src="../images/panneau/combat.png" width="384" height="600" alt="Onglet Combat : bilan des combats, automatismes et tactique.">
+  <figcaption>L’onglet Combat : bilan, automatismes et style de jeu.</figcaption>
+</figure>
+<p>Le combat est le cœur de l’assistant : tous les modes s’en servent dès qu’un combat commence. En mode <strong>Combat seul</strong>, tu choisis où aller et qui attaquer ; le bot joue chaque tour à ta place.</p>
+
+<h2>Comment le bot joue</h2>
+<p>À chaque tour, il cherche la meilleure suite d’actions plutôt que la meilleure action seule : se déplacer pour être à portée, lancer plusieurs sorts sans gaspiller de dégâts sur un ennemi déjà condamné, pousser un ennemi contre un mur, puis reculer hors de portée si c’est utile. Il tient compte des <strong>défis</strong> du combat (Statue, Zombie, Versatile, Économe, Barbare…) et évite de les rater.</p>
+<p>Avant « Prêt », il place le Veilleur et ses Pokémon sur les cases bleues : une case d’où attaquer dès le premier tour, en s’exposant au moins d’ennemis possible. Si ton Pokémon tombe, il en invoque un autre de l’équipe, et il lance la Méga-Évolution quand elle est disponible.</p>
+
+<h2>Réglages</h2>
+<h3>Automatismes</h3>
+<dl class="reglages">
+  <dt>Placement avant « Prêt »</dt>
+  <dd>Place nos unités au mieux pendant la phase de placement.</dd>
+  <dt>Cliquer « Prêt »</dt>
+  <dd>Lance le combat sans attendre ton clic.</dd>
+  <dt>Méga-Évolution</dt>
+  <dd>Méga-évolue dès que le jeu le permet.</dd>
+  <dt>Relancer un Pokémon si l’allié tombe</dt>
+  <dd>Au tour du Veilleur, échange d’âme avec le Pokémon encore debout de plus haut niveau.</dd>
+  <dt>Fermer l’écran de fin</dt>
+  <dd>Ferme la fenêtre de résultats pour enchaîner.</dd>
+  <dt>Capturer (si Ball en sac)</dt>
+  <dd>Lance une Ball quand un ennemi passe sous le seuil de PV choisi (<strong>Lancer sous</strong>). Avec <strong>Espèces absentes seulement</strong>, le bot ignore les espèces que tu as déjà.</dd>
+</dl>
+<h3>Tactique</h3>
+<dl class="reglages">
+  <dt>Style</dt>
+  <dd><strong>Corps à corps</strong> : au plus près. <strong>Distance optimale</strong> : le plus en retrait possible tout en attaquant au premier tour. <strong>Kite</strong> : garder la distance, frapper puis reculer.</dd>
+  <dt>Soigner sous (% PV)</dt>
+  <dd>Seuil sous lequel le bot préfère soigner plutôt qu’attaquer.</dd>
+  <dt>Délai (ms)</dt>
+  <dd>Pause minimale entre deux actions. Plus haut, le bot paraît plus humain ; plus bas, il va plus vite.</dd>
+</dl>
+
+<h2 class="efface" id="ravitaillement">Pokéballs et ravitaillement</h2>
+<figure class="capture cadre">
+  <img src="../images/panneau/combat-pokeballs.png" width="384" height="600" alt="Carte Pokéballs : nombre de Balls en sac et réglages du ravitaillement.">
+  <figcaption>Le ravitaillement refait des Balls quand le sac est vide.</figcaption>
+</figure>
+<p>Quand la capture est active et que le sac n’a plus de Balls, le bot peut aller en refaire tout seul. Il faut le métier <strong>Artisan Spectral</strong>.</p>
+<ul>
+  <li>S’il a les composants : il retourne à l’Atelier d’Astrub (ou de Lavanville), achète la Cire de Cierge et fabrique.</li>
+  <li>Sinon, il farme les monstres qui donnent les composants (par exemple Voltorbe pour l’Éclat de Voltorbe), puis va à l’Atelier.</li>
+</ul>
+<dl class="reglages">
+  <dt>Ball</dt>
+  <dd>Sombre (Artisan 1), Sépulcrale (Artisan 15) ou Requiem (Artisan 30).</dd>
+  <dt>Composants</dt>
+  <dd><strong>Atelier si possible, sinon farm</strong>, <strong>Atelier d’abord</strong>, ou <strong>Tout farmer, puis Atelier</strong>.</dd>
+  <dt>Seuil et Objectif</dt>
+  <dd>Le ravitaillement se déclenche à ce nombre de Balls ou moins, et vise l’objectif après fabrication.</dd>
+</dl>
+<p>Ce que le bot pense de chaque combat est écrit dans le <a href="../wiki/journal.html">journal</a>. Les réglages fins de l’IA (planifier le tour entier, respecter les défis, reculer après avoir frappé) sont dans <a href="../wiki/avance.html">Réglages avancés</a>.</p>
+<nav class="voisins" aria-label="Pages voisines"><a class="voisin voisin-prec" href="../wiki/premiers-pas.html"><span>Page précédente</span>Premiers pas</a><a class="voisin voisin-suiv" href="../wiki/recolte.html"><span>Page suivante</span>Récolte</a></nav>
+</main>
+</div>
+<footer class="pied">
+  <p>Retro Lavandia Assistant est un projet de fan, sans lien avec les créateurs de Retro Lavandia.
+    Les icônes et les nuages sont dessinés pour ce site.</p>
+  <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

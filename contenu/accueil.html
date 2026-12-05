@@ -1,0 +1,70 @@
+<main id="contenu">
+<section class="ciel">
+  <div class="ciel-contenu">
+    <div>
+      <h1 class="titre"><span class="t-ligne" data-texte="Retro Lavandia">Retro Lavandia</span><span class="t-ligne t-second" data-texte="Assistant">Assistant</span></h1>
+      <p class="accroche">L’extension qui joue avec toi à Retro Lavandia MMO : combats, récoltes, farm, quêtes, donjons, Songes, Gladiatrool et métiers.</p>
+      <div class="action">
+        <a class="bouton" href="#" data-telecharger><img src="@/images/icones/telecharger.svg" alt="">Télécharger l’extension</a>
+        <span class="version" data-version aria-live="polite"></span>
+      </div>
+      <p class="compat">Pour Chrome, Edge, Brave et Opera sur ordinateur. Gratuit, sans compte.</p>
+    </div>
+    <figure class="cadre">
+      <img src="@/images/panneau/home.png" width="384" height="600" alt="Le panneau de l’assistant : bouton Arrêt, mode Quêtes choisi, niveau, PV, kamas et statistiques de la session.">
+    </figure>
+  </div>
+</section>
+
+<section class="bloc" id="installer">
+  <h2>Installer en quatre étapes</h2>
+  <p class="bloc-intro">Compte deux minutes, une seule fois par ordinateur. L’extension ne passe pas par le Chrome Web Store : on l’installe depuis un dossier.</p>
+  <ol class="etapes">
+    <li>
+      <h3>Télécharge et décompresse</h3>
+      <p>Clique sur <strong>Télécharger l’extension</strong>, puis clic droit sur le fichier <code>.zip</code> et <strong>Extraire tout…</strong></p>
+      <p>Range le dossier dans un endroit où il restera, par exemple <code>Documents</code> : le navigateur le relit à chaque démarrage.</p>
+    </li>
+    <li>
+      <h3>Ouvre la page des extensions</h3>
+      <p>Copie cette adresse et colle-la dans la barre d’adresse (un site n’a pas le droit d’ouvrir ce lien lui-même) :</p>
+      <div class="copie-ligne"><code id="adresse-extensions">chrome://extensions</code><button type="button" data-copier="adresse-extensions">Copier</button></div>
+    </li>
+    <li>
+      <h3>Active le mode développeur</h3>
+      <p>L’interrupteur <strong>Mode développeur</strong> est en haut à droite de la page (à gauche, en bas, sous Edge). Il autorise les extensions chargées depuis un dossier.</p>
+    </li>
+    <li>
+      <h3>Charge le dossier</h3>
+      <p>Clique sur <strong>Charger l’extension non empaquetée</strong> et choisis le dossier de l’étape 1, celui qui contient <code>manifest.json</code>. Ouvre ensuite <a href="https://retrolavandia.com/" rel="noopener">retrolavandia.com</a> : le panneau apparaît en haut à droite du jeu.</p>
+    </li>
+  </ol>
+  <p>Un souci, ou une mise à jour à faire ? Tout est détaillé dans <a href="@installer">Installer et mettre à jour</a>.</p>
+</section>
+
+<section class="bloc" id="wiki">
+  <h2>Apprendre à s’en servir</h2>
+  <p class="bloc-intro">Le wiki explique chaque onglet du panneau, avec des captures. Commence par <a href="@premiers-pas">Premiers pas</a>, puis va voir le mode qui t’intéresse.</p>
+  <ul class="liste-pages">
+    <li><a href="@premiers-pas"><img src="@/images/icones/lanterne.svg" alt="" width="40" height="40"><strong>Premiers pas</strong><span>Le panneau, le choix du mode et la touche F8.</span></a></li>
+    <li><a href="@combat"><img src="@/images/icones/epee.svg" alt="" width="40" height="40"><strong>Combat</strong><span>Placement, sorts, défis, capture et Pokéballs.</span></a></li>
+    <li><a href="@farm"><img src="@/images/icones/etoile.svg" alt="" width="40" height="40"><strong>Farm</strong><span>Choisir les groupes, survivre, changer de carte.</span></a></li>
+    <li><a href="@quetes"><img src="@/images/icones/parchemin.svg" alt="" width="40" height="40"><strong>Quêtes</strong><span>L’histoire principale d’abord, donjons compris.</span></a></li>
+    <li><a href="@donjons"><img src="@/images/icones/cle.svg" alt="" width="40" height="40"><strong>Donjons</strong><span>Entrée, clés, passeur et salles enchaînées.</span></a></li>
+    <li><a href="@sequence"><img src="@/images/icones/sequence.svg" alt="" width="40" height="40"><strong>Séquence</strong><span>Enchaîner plusieurs modes tout seul.</span></a></li>
+  </ul>
+  <p style="margin-top:22px"><a href="@/wiki/index.html">Toutes les pages du wiki</a></p>
+</section>
+
+<section class="bloc deux-colonnes">
+  <div>
+    <h2>Nouveautés</h2>
+    <div data-notes><p>Chargement des notes de version…</p></div>
+  </div>
+  <div class="mise-en-garde">
+    <h2>À savoir</h2>
+    <p>Ce projet n’a aucun lien avec les créateurs de Retro Lavandia. Automatiser son jeu peut aller contre les règles du serveur et faire sanctionner ton compte : tu l’utilises à tes risques.</p>
+    <p>L’extension ne fonctionne que sur <code>retrolavandia.com</code> et n’envoie aucune donnée ailleurs. La liaison avec Claude Code reste sur ton ordinateur et ne s’ouvre que si tu la coches.</p>
+  </div>
+</section>
+</main>

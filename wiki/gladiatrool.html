@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gladiatrool — Wiki RL Assistant</title>
+<meta name="description" content="Paliers, Incarnation, toniques et jetons.">
+<meta name="theme-color" content="#0d0817">
+<link rel="icon" href="../icon128.png">
+<link rel="preload" href="../polices/pixelify-sans-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../polices/polices.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="page-wiki">
+<header class="barre">
+  <a class="marque" href="../index.html"><img src="../images/icones/lanterne.svg" alt="" width="28" height="28">RL Assistant</a>
+  <nav class="barre-liens" aria-label="Site">
+    <a href="../index.html#installer">Installer</a>
+    <a href="../wiki/index.html" aria-current="page">Wiki</a>
+    <a href="#" data-versions>Versions</a>
+  </nav>
+  <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
+</header>
+<div class="wiki">
+<details class="sommaire" open>
+  <summary>Sommaire du wiki</summary>
+  <nav aria-label="Wiki">
+    <a class="sommaire-accueil" href="../wiki/index.html">Accueil du wiki</a>
+    <p class="sommaire-groupe">Commencer</p>
+    <ul>
+      <li><a href="../wiki/installer.html"><img src="../images/icones/telecharger.svg" alt="" width="20" height="20">Installer et mettre à jour</a></li>
+      <li><a href="../wiki/premiers-pas.html"><img src="../images/icones/lanterne.svg" alt="" width="20" height="20">Premiers pas</a></li>
+    </ul>
+    <p class="sommaire-groupe">Les modes</p>
+    <ul>
+      <li><a href="../wiki/combat.html"><img src="../images/icones/epee.svg" alt="" width="20" height="20">Combat</a></li>
+      <li><a href="../wiki/recolte.html"><img src="../images/icones/pousse.svg" alt="" width="20" height="20">Récolte</a></li>
+      <li><a href="../wiki/farm.html"><img src="../images/icones/etoile.svg" alt="" width="20" height="20">Farm</a></li>
+      <li><a href="../wiki/quetes.html"><img src="../images/icones/parchemin.svg" alt="" width="20" height="20">Quêtes</a></li>
+      <li><a href="../wiki/donjons.html"><img src="../images/icones/cle.svg" alt="" width="20" height="20">Donjons</a></li>
+      <li><a href="../wiki/songes.html"><img src="../images/icones/lune.svg" alt="" width="20" height="20">Songes infinis</a></li>
+      <li><a href="../wiki/gladiatrool.html" aria-current="page"><img src="../images/icones/bouclier.svg" alt="" width="20" height="20">Gladiatrool</a></li>
+      <li><a href="../wiki/metiers.html"><img src="../images/icones/marteau.svg" alt="" width="20" height="20">Métiers</a></li>
+      <li><a href="../wiki/sequence.html"><img src="../images/icones/sequence.svg" alt="" width="20" height="20">Séquence</a></li>
+    </ul>
+    <p class="sommaire-groupe">Réglages et outils</p>
+    <ul>
+      <li><a href="../wiki/entretien.html"><img src="../images/icones/coffre.svg" alt="" width="20" height="20">Entretien et équipe</a></li>
+      <li><a href="../wiki/avance.html"><img src="../images/icones/engrenage.svg" alt="" width="20" height="20">Réglages avancés</a></li>
+      <li><a href="../wiki/journal.html"><img src="../images/icones/livre.svg" alt="" width="20" height="20">Journal et situations</a></li>
+      <li><a href="../wiki/claude-code.html"><img src="../images/icones/bulle.svg" alt="" width="20" height="20">Claude Code</a></li>
+      <li><a href="../wiki/depannage.html"><img src="../images/icones/aide.svg" alt="" width="20" height="20">Dépannage</a></li>
+    </ul>
+  </nav>
+</details>
+<main class="article" id="contenu">
+  <header class="article-tete">
+    <img class="article-icone" src="../images/icones/bouclier.svg" alt="" width="64" height="64">
+    <div>
+      <h1>Gladiatrool</h1>
+      <p class="article-resume">Paliers, Incarnation, toniques et jetons.</p>
+    </div>
+  </header>
+<figure class="capture cadre">
+  <img src="../images/panneau/gladia.png" width="384" height="600" alt="Onglet Gladia : run en cours, jetons au sac et au coffre, bilan de session.">
+  <figcaption>L’onglet Gladia : jetons, runs et derniers résultats.</figcaption>
+</figure>
+<p>En mode <strong>Gladiatrool</strong>, le bot voyage jusqu’à l’arène du palier choisi, choisit ton Incarnation, enchaîne les salles, prend les toniques, sort à la salle voulue avec ses gains et recommence.</p>
+
+<h2>Suivre ses jetons</h2>
+<p>L’onglet compte les <strong>Gladiatons</strong> et médailles de chaque palier : au sac, au coffre du compte, au total, et ce que la session a rapporté. Il affiche aussi les jetons par heure et par run, la durée d’un run, et une fiche des huit derniers runs. L’historique est gardé d’une session à l’autre ; les runs joués à la main sont comptés aussi.</p>
+<div class="note">
+  <p>Le coffre n’est compté qu’une fois chargé par le jeu : ouvre-le une fois si sa colonne reste à 0.</p>
+</div>
+
+<h2 class="efface">Réglages</h2>
+<figure class="capture cadre">
+  <img src="../images/panneau/gladia-reglages.png" width="384" height="600" alt="Réglages Gladia : palier, Incarnation, sortie, toniques et parchemin.">
+  <figcaption>Les réglages du Gladiatrool.</figcaption>
+</figure>
+<dl class="reglages">
+  <dt>Palier</dt>
+  <dd>Bronze (Lavanville), Argent (Astrub), Or (Frigost) ou Émeraude (Otomaï, Marées).</dd>
+  <dt>Incarnation</dt>
+  <dd>La classe à incarner parmi les douze : Féca, Osamodas, Enutrof, Sram, Xélor, Ecaflip, Eniripsa, Iop, Crâ, Sadida, Sacrieur, Pandawa.</dd>
+  <dt>Sortir après</dt>
+  <dd>La salle après laquelle on empoche les gains (de 1 à 10).</dd>
+  <dt>Arrêt après</dt>
+  <dd>Nombre de runs finis avant l’arrêt (0 = sans limite).</dd>
+  <dt>Toniques</dt>
+  <dd>Profil des toniques choisis : <strong>Équilibré</strong>, <strong>Dégâts</strong> (PA, dommages), <strong>Survie</strong> (vitalité, résistances) ou <strong>Mobilité</strong> (PA, PM, PO).</dd>
+  <dt>Parchemin</dt>
+  <dd>Le parchemin de caractéristique permanent à prendre. <strong>Auto</strong> prend Vitalité, puis Sagesse, puis les éléments.</dd>
+  <dt>Enchaîner les runs</dt>
+  <dd>Repart pour un nouveau run sans s’arrêter.</dd>
+</dl>
+<nav class="voisins" aria-label="Pages voisines"><a class="voisin voisin-prec" href="../wiki/songes.html"><span>Page précédente</span>Songes infinis</a><a class="voisin voisin-suiv" href="../wiki/metiers.html"><span>Page suivante</span>Métiers</a></nav>
+</main>
+</div>
+<footer class="pied">
+  <p>Retro Lavandia Assistant est un projet de fan, sans lien avec les créateurs de Retro Lavandia.
+    Les icônes et les nuages sont dessinés pour ce site.</p>
+  <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

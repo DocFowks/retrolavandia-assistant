@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer et mettre à jour — Wiki RL Assistant</title>
+<meta name="description" content="Chrome, Edge, Brave ou Opera, en quatre étapes.">
+<meta name="theme-color" content="#0d0817">
+<link rel="icon" href="../icon128.png">
+<link rel="preload" href="../polices/pixelify-sans-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../polices/polices.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="page-wiki">
+<header class="barre">
+  <a class="marque" href="../index.html"><img src="../images/icones/lanterne.svg" alt="" width="28" height="28">RL Assistant</a>
+  <nav class="barre-liens" aria-label="Site">
+    <a href="../index.html#installer">Installer</a>
+    <a href="../wiki/index.html" aria-current="page">Wiki</a>
+    <a href="#" data-versions>Versions</a>
+  </nav>
+  <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
+</header>
+<div class="wiki">
+<details class="sommaire" open>
+  <summary>Sommaire du wiki</summary>
+  <nav aria-label="Wiki">
+    <a class="sommaire-accueil" href="../wiki/index.html">Accueil du wiki</a>
+    <p class="sommaire-groupe">Commencer</p>
+    <ul>
+      <li><a href="../wiki/installer.html" aria-current="page"><img src="../images/icones/telecharger.svg" alt="" width="20" height="20">Installer et mettre à jour</a></li>
+      <li><a href="../wiki/premiers-pas.html"><img src="../images/icones/lanterne.svg" alt="" width="20" height="20">Premiers pas</a></li>
+    </ul>
+    <p class="sommaire-groupe">Les modes</p>
+    <ul>
+      <li><a href="../wiki/combat.html"><img src="../images/icones/epee.svg" alt="" width="20" height="20">Combat</a></li>
+      <li><a href="../wiki/recolte.html"><img src="../images/icones/pousse.svg" alt="" width="20" height="20">Récolte</a></li>
+      <li><a href="../wiki/farm.html"><img src="../images/icones/etoile.svg" alt="" width="20" height="20">Farm</a></li>
+      <li><a href="../wiki/quetes.html"><img src="../images/icones/parchemin.svg" alt="" width="20" height="20">Quêtes</a></li>
+      <li><a href="../wiki/donjons.html"><img src="../images/icones/cle.svg" alt="" width="20" height="20">Donjons</a></li>
+      <li><a href="../wiki/songes.html"><img src="../images/icones/lune.svg" alt="" width="20" height="20">Songes infinis</a></li>
+      <li><a href="../wiki/gladiatrool.html"><img src="../images/icones/bouclier.svg" alt="" width="20" height="20">Gladiatrool</a></li>
+      <li><a href="../wiki/metiers.html"><img src="../images/icones/marteau.svg" alt="" width="20" height="20">Métiers</a></li>
+      <li><a href="../wiki/sequence.html"><img src="../images/icones/sequence.svg" alt="" width="20" height="20">Séquence</a></li>
+    </ul>
+    <p class="sommaire-groupe">Réglages et outils</p>
+    <ul>
+      <li><a href="../wiki/entretien.html"><img src="../images/icones/coffre.svg" alt="" width="20" height="20">Entretien et équipe</a></li>
+      <li><a href="../wiki/avance.html"><img src="../images/icones/engrenage.svg" alt="" width="20" height="20">Réglages avancés</a></li>
+      <li><a href="../wiki/journal.html"><img src="../images/icones/livre.svg" alt="" width="20" height="20">Journal et situations</a></li>
+      <li><a href="../wiki/claude-code.html"><img src="../images/icones/bulle.svg" alt="" width="20" height="20">Claude Code</a></li>
+      <li><a href="../wiki/depannage.html"><img src="../images/icones/aide.svg" alt="" width="20" height="20">Dépannage</a></li>
+    </ul>
+  </nav>
+</details>
+<main class="article" id="contenu">
+  <header class="article-tete">
+    <img class="article-icone" src="../images/icones/telecharger.svg" alt="" width="64" height="64">
+    <div>
+      <h1>Installer et mettre à jour</h1>
+      <p class="article-resume">Chrome, Edge, Brave ou Opera, en quatre étapes.</p>
+    </div>
+  </header>
+<p>L’extension s’installe depuis un dossier, sans passer par le Chrome Web Store. Il faut un navigateur basé sur Chromium, sur ordinateur : <strong>Google Chrome</strong>, <strong>Microsoft Edge</strong>, <strong>Brave</strong> ou <strong>Opera</strong>. Firefox, Safari et les téléphones ne sont pas pris en charge.</p>
+
+<h2>Installer</h2>
+<ol>
+  <li>Télécharge <a href="#" data-telecharger>la dernière version</a> (un fichier <code>.zip</code>).</li>
+  <li>Clic droit sur le fichier, <strong>Extraire tout…</strong>, puis range le dossier obtenu dans un endroit stable, par exemple <code>Documents\RL Assistant</code>. Ne le supprime pas : le navigateur le relit à chaque démarrage.</li>
+  <li>Ouvre la page des extensions en collant <code>chrome://extensions</code> dans la barre d’adresse (sous Edge, l’adresse mène à <code>edge://extensions</code>, sous Opera à <code>opera://extensions</code>).</li>
+  <li>Active le <strong>Mode développeur</strong> : en haut à droite sous Chrome et Brave, dans la colonne de gauche sous Edge.</li>
+  <li>Clique sur <strong>Charger l’extension non empaquetée</strong> et choisis le dossier qui contient <code>manifest.json</code>.</li>
+  <li>Ouvre <a href="https://retrolavandia.com/" rel="noopener">retrolavandia.com</a> et entre dans le MMO : le panneau apparaît en haut à droite.</li>
+</ol>
+<div class="note">
+  <p>Épingle l’extension (icône de pièce de puzzle, puis l’épingle) : sa petite fenêtre montre l’état du bot et un bouton Démarrer / Arrêter, même quand le panneau est masqué.</p>
+</div>
+
+<h2>Mettre à jour</h2>
+<p>L’extension ne se met pas à jour toute seule. Quand une version sort (la page d’accueil l’affiche) :</p>
+<ol>
+  <li>Télécharge la nouvelle version et décompresse-la <strong>dans le même dossier</strong>, en remplaçant les fichiers.</li>
+  <li>Dans <code>chrome://extensions</code>, clique sur la flèche de rechargement de la carte « Retro Lavandia Assistant ».</li>
+  <li>Recharge l’onglet du jeu.</li>
+</ol>
+<p>Tes réglages, profils et séquences sont gardés par le navigateur, pas dans le dossier : ils survivent à la mise à jour. Par précaution, tu peux les exporter avant (onglet Avancé, <a href="../wiki/avance.html#sauvegarde">Sauvegarde de la config</a>).</p>
+
+<h2>Désinstaller</h2>
+<p>Dans <code>chrome://extensions</code>, bouton <strong>Supprimer</strong> sur la carte de l’extension, puis supprime le dossier. Le mode développeur peut être recoupé ensuite.</p>
+
+<h2>Le navigateur affiche un avertissement</h2>
+<p>Certains navigateurs rappellent au démarrage que des extensions en mode développeur sont actives. C’est normal pour une extension chargée depuis un dossier : ferme simplement le message. Les fichiers <code>.crx</code> sont bloqués sous Windows hors du Chrome Web Store, c’est pourquoi le site fournit un <code>.zip</code>.</p>
+<nav class="voisins" aria-label="Pages voisines"><span></span><a class="voisin voisin-suiv" href="../wiki/premiers-pas.html"><span>Page suivante</span>Premiers pas</a></nav>
+</main>
+</div>
+<footer class="pied">
+  <p>Retro Lavandia Assistant est un projet de fan, sans lien avec les créateurs de Retro Lavandia.
+    Les icônes et les nuages sont dessinés pour ce site.</p>
+  <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

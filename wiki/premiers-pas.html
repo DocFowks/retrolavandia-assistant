@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premiers pas — Wiki RL Assistant</title>
+<meta name="description" content="Le panneau, le choix du mode et la touche F8.">
+<meta name="theme-color" content="#0d0817">
+<link rel="icon" href="../icon128.png">
+<link rel="preload" href="../polices/pixelify-sans-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../polices/polices.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="page-wiki">
+<header class="barre">
+  <a class="marque" href="../index.html"><img src="../images/icones/lanterne.svg" alt="" width="28" height="28">RL Assistant</a>
+  <nav class="barre-liens" aria-label="Site">
+    <a href="../index.html#installer">Installer</a>
+    <a href="../wiki/index.html" aria-current="page">Wiki</a>
+    <a href="#" data-versions>Versions</a>
+  </nav>
+  <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
+</header>
+<div class="wiki">
+<details class="sommaire" open>
+  <summary>Sommaire du wiki</summary>
+  <nav aria-label="Wiki">
+    <a class="sommaire-accueil" href="../wiki/index.html">Accueil du wiki</a>
+    <p class="sommaire-groupe">Commencer</p>
+    <ul>
+      <li><a href="../wiki/installer.html"><img src="../images/icones/telecharger.svg" alt="" width="20" height="20">Installer et mettre à jour</a></li>
+      <li><a href="../wiki/premiers-pas.html" aria-current="page"><img src="../images/icones/lanterne.svg" alt="" width="20" height="20">Premiers pas</a></li>
+    </ul>
+    <p class="sommaire-groupe">Les modes</p>
+    <ul>
+      <li><a href="../wiki/combat.html"><img src="../images/icones/epee.svg" alt="" width="20" height="20">Combat</a></li>
+      <li><a href="../wiki/recolte.html"><img src="../images/icones/pousse.svg" alt="" width="20" height="20">Récolte</a></li>
+      <li><a href="../wiki/farm.html"><img src="../images/icones/etoile.svg" alt="" width="20" height="20">Farm</a></li>
+      <li><a href="../wiki/quetes.html"><img src="../images/icones/parchemin.svg" alt="" width="20" height="20">Quêtes</a></li>
+      <li><a href="../wiki/donjons.html"><img src="../images/icones/cle.svg" alt="" width="20" height="20">Donjons</a></li>
+      <li><a href="../wiki/songes.html"><img src="../images/icones/lune.svg" alt="" width="20" height="20">Songes infinis</a></li>
+      <li><a href="../wiki/gladiatrool.html"><img src="../images/icones/bouclier.svg" alt="" width="20" height="20">Gladiatrool</a></li>
+      <li><a href="../wiki/metiers.html"><img src="../images/icones/marteau.svg" alt="" width="20" height="20">Métiers</a></li>
+      <li><a href="../wiki/sequence.html"><img src="../images/icones/sequence.svg" alt="" width="20" height="20">Séquence</a></li>
+    </ul>
+    <p class="sommaire-groupe">Réglages et outils</p>
+    <ul>
+      <li><a href="../wiki/entretien.html"><img src="../images/icones/coffre.svg" alt="" width="20" height="20">Entretien et équipe</a></li>
+      <li><a href="../wiki/avance.html"><img src="../images/icones/engrenage.svg" alt="" width="20" height="20">Réglages avancés</a></li>
+      <li><a href="../wiki/journal.html"><img src="../images/icones/livre.svg" alt="" width="20" height="20">Journal et situations</a></li>
+      <li><a href="../wiki/claude-code.html"><img src="../images/icones/bulle.svg" alt="" width="20" height="20">Claude Code</a></li>
+      <li><a href="../wiki/depannage.html"><img src="../images/icones/aide.svg" alt="" width="20" height="20">Dépannage</a></li>
+    </ul>
+  </nav>
+</details>
+<main class="article" id="contenu">
+  <header class="article-tete">
+    <img class="article-icone" src="../images/icones/lanterne.svg" alt="" width="64" height="64">
+    <div>
+      <h1>Premiers pas</h1>
+      <p class="article-resume">Le panneau, le choix du mode et la touche F8.</p>
+    </div>
+  </header>
+<figure class="capture cadre">
+  <img src="../images/panneau/home.png" width="384" height="600" alt="Onglet Bord : grille des modes, personnage et bilan de la session.">
+  <figcaption>L’onglet Bord : choix du mode, état du personnage et bilan de la session.</figcaption>
+</figure>
+<p>Une fois dans le MMO, le panneau de l’assistant s’affiche en haut à droite. Il se déplace en le tirant par son en-tête et se replie avec le bouton <strong>–</strong>.</p>
+
+<h2>Lire le panneau</h2>
+<dl class="reglages">
+  <dt>L’en-tête</dt>
+  <dd>Le voyant est vert quand le bot tourne, rouge en cas d’erreur. À côté, le mode choisi, puis le bouton <strong>Lancer</strong> / <strong>Arrêt</strong>. « hors MMO » s’affiche sur l’écran titre, au Kolizéum et en Tactics : le bot n’y joue jamais.</dd>
+  <dt>Le bandeau</dt>
+  <dd>Ce que fait le bot en ce moment (« Quête « Le Dofus Ébène » : voyage → M. Fuji ») et la carte où tu es. Il reste visible panneau replié.</dd>
+  <dt>Le rail à gauche</dt>
+  <dd>Un onglet par mode, plus Entretien, Avancé et Journal. Un petit carré orange signale l’onglet du mode choisi.</dd>
+</dl>
+
+<h2>Choisir un mode et lancer</h2>
+<p>Dans l’onglet <strong>Bord</strong>, clique sur un mode : Combat seul, Récolte, Farm, Quêtes, Gladiatrool, Donjon, Songes, Métier ou Séquence. Règle-le dans son onglet, puis appuie sur <kbd>F8</kbd> ou sur <strong>Lancer</strong>. Appuie de nouveau pour arrêter.</p>
+<p><strong>Combat seul</strong> est le mode le plus simple : tu te déplaces et tu engages toi-même, le bot joue chaque combat à ta place. Les autres modes cherchent aussi quoi faire : où récolter, quel groupe attaquer, quelle quête suivre.</p>
+<div class="note">
+  <p>Une action faite à la main pendant que le bot tourne (cliquer sur la carte, parler à un PNJ) peut le gêner. Arrête-le avec <kbd>F8</kbd> le temps de jouer, puis relance.</p>
+</div>
+
+<h2>Suivre la session</h2>
+<p>Le Bord affiche ton niveau, tes PV, tes kamas et tes Balls, puis la session : XP et kamas par heure (comptés seulement quand le bot tourne), combats gagnés et perdus, récoltes, étapes de quête. Le <strong>bilan</strong> se copie d’un clic (ou <kbd>Alt</kbd> + <kbd>B</kbd>) pour le partager.</p>
+
+<h2>Les raccourcis à connaître</h2>
+<table class="touches">
+  <tr><th><kbd>F8</kbd></th><td>Lancer ou arrêter le bot</td></tr>
+  <tr><th><kbd>F9</kbd></th><td>Masquer ou afficher le panneau</td></tr>
+  <tr><th><kbd>Maj</kbd> + <kbd>F8</kbd></th><td>Passer à l’étape suivante d’une séquence</td></tr>
+  <tr><th><kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>9</kbd></th><td>Appliquer un profil de réglages</td></tr>
+</table>
+<p>La liste complète et le réglage pour les couper sont dans <a href="../wiki/avance.html#raccourcis">Réglages avancés</a>.</p>
+<nav class="voisins" aria-label="Pages voisines"><a class="voisin voisin-prec" href="../wiki/installer.html"><span>Page précédente</span>Installer et mettre à jour</a><a class="voisin voisin-suiv" href="../wiki/combat.html"><span>Page suivante</span>Combat</a></nav>
+</main>
+</div>
+<footer class="pied">
+  <p>Retro Lavandia Assistant est un projet de fan, sans lien avec les créateurs de Retro Lavandia.
+    Les icônes et les nuages sont dessinés pour ce site.</p>
+  <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

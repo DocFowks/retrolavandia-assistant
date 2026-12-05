@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réglages avancés — Wiki RL Assistant</title>
+<meta name="description" content="IA de combat, garde-fous, alertes, profils.">
+<meta name="theme-color" content="#0d0817">
+<link rel="icon" href="../icon128.png">
+<link rel="preload" href="../polices/pixelify-sans-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../polices/polices.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="page-wiki">
+<header class="barre">
+  <a class="marque" href="../index.html"><img src="../images/icones/lanterne.svg" alt="" width="28" height="28">RL Assistant</a>
+  <nav class="barre-liens" aria-label="Site">
+    <a href="../index.html#installer">Installer</a>
+    <a href="../wiki/index.html" aria-current="page">Wiki</a>
+    <a href="#" data-versions>Versions</a>
+  </nav>
+  <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
+</header>
+<div class="wiki">
+<details class="sommaire" open>
+  <summary>Sommaire du wiki</summary>
+  <nav aria-label="Wiki">
+    <a class="sommaire-accueil" href="../wiki/index.html">Accueil du wiki</a>
+    <p class="sommaire-groupe">Commencer</p>
+    <ul>
+      <li><a href="../wiki/installer.html"><img src="../images/icones/telecharger.svg" alt="" width="20" height="20">Installer et mettre à jour</a></li>
+      <li><a href="../wiki/premiers-pas.html"><img src="../images/icones/lanterne.svg" alt="" width="20" height="20">Premiers pas</a></li>
+    </ul>
+    <p class="sommaire-groupe">Les modes</p>
+    <ul>
+      <li><a href="../wiki/combat.html"><img src="../images/icones/epee.svg" alt="" width="20" height="20">Combat</a></li>
+      <li><a href="../wiki/recolte.html"><img src="../images/icones/pousse.svg" alt="" width="20" height="20">Récolte</a></li>
+      <li><a href="../wiki/farm.html"><img src="../images/icones/etoile.svg" alt="" width="20" height="20">Farm</a></li>
+      <li><a href="../wiki/quetes.html"><img src="../images/icones/parchemin.svg" alt="" width="20" height="20">Quêtes</a></li>
+      <li><a href="../wiki/donjons.html"><img src="../images/icones/cle.svg" alt="" width="20" height="20">Donjons</a></li>
+      <li><a href="../wiki/songes.html"><img src="../images/icones/lune.svg" alt="" width="20" height="20">Songes infinis</a></li>
+      <li><a href="../wiki/gladiatrool.html"><img src="../images/icones/bouclier.svg" alt="" width="20" height="20">Gladiatrool</a></li>
+      <li><a href="../wiki/metiers.html"><img src="../images/icones/marteau.svg" alt="" width="20" height="20">Métiers</a></li>
+      <li><a href="../wiki/sequence.html"><img src="../images/icones/sequence.svg" alt="" width="20" height="20">Séquence</a></li>
+    </ul>
+    <p class="sommaire-groupe">Réglages et outils</p>
+    <ul>
+      <li><a href="../wiki/entretien.html"><img src="../images/icones/coffre.svg" alt="" width="20" height="20">Entretien et équipe</a></li>
+      <li><a href="../wiki/avance.html" aria-current="page"><img src="../images/icones/engrenage.svg" alt="" width="20" height="20">Réglages avancés</a></li>
+      <li><a href="../wiki/journal.html"><img src="../images/icones/livre.svg" alt="" width="20" height="20">Journal et situations</a></li>
+      <li><a href="../wiki/claude-code.html"><img src="../images/icones/bulle.svg" alt="" width="20" height="20">Claude Code</a></li>
+      <li><a href="../wiki/depannage.html"><img src="../images/icones/aide.svg" alt="" width="20" height="20">Dépannage</a></li>
+    </ul>
+  </nav>
+</details>
+<main class="article" id="contenu">
+  <header class="article-tete">
+    <img class="article-icone" src="../images/icones/engrenage.svg" alt="" width="64" height="64">
+    <div>
+      <h1>Réglages avancés</h1>
+      <p class="article-resume">IA de combat, garde-fous, alertes, profils.</p>
+    </div>
+  </header>
+<figure class="capture cadre">
+  <img src="../images/panneau/pro.png" width="384" height="600" alt="Onglet Avancé : IA de combat, radar des rares, caractéristiques et session.">
+  <figcaption>Le haut de l’onglet Avancé.</figcaption>
+</figure>
+<p>L’onglet <strong>Avancé</strong> rassemble les réglages fins de l’IA, les garde-fous qui arrêtent le bot, les alertes, les profils, la sauvegarde de la config et les raccourcis. La <a href="../wiki/sequence.html">séquence</a> et <a href="../wiki/claude-code.html">Claude Code</a> ont leur propre page.</p>
+
+<h2>IA de combat</h2>
+<dl class="reglages">
+  <dt>Planifier le tour entier</dt>
+  <dd>Cherche la meilleure suite d’actions plutôt que la meilleure action seule.</dd>
+  <dt>Respecter les défis</dt>
+  <dd>Évite les actions qui feraient rater le défi du combat.</dd>
+  <dt>Reculer après avoir frappé</dt>
+  <dd>Se met hors de portée des ennemis quand c’est possible.</dd>
+</dl>
+
+<h2>Radar des rares</h2>
+<dl class="reglages">
+  <dt>Surveiller les cartes</dt>
+  <dd>Repère en direct les groupes avec un légendaire, un archimonstre ou un shiny.</dd>
+  <dt>Attaquer les rares en priorité</dt>
+  <dd>Passe devant tous les autres groupes, dans le respect des règles de sécurité du farm.</dd>
+  <dt>Les capturer</dt>
+  <dd>Lance une Ball sur le rare même si la capture automatique est coupée.</dd>
+</dl>
+
+<h2>Caractéristiques</h2>
+<p><strong>Répartir le capital seul</strong> place tes points dans la caractéristique choisie à chaque niveau, et <strong>Fermer la fenêtre de niveau</strong> évite qu’elle bloque le jeu.</p>
+<p>La carte <strong>Session</strong> copie le rapport de la session (format JSON) ou remet les compteurs à zéro ; l’historique des jetons Gladiatrool est gardé.</p>
+
+<h2 class="efface" id="garde-fous">Garde-fous</h2>
+<figure class="capture cadre">
+  <img src="../images/panneau/pro-garde-fous.png" width="384" height="600" alt="Garde-fous : pause après défaites, durée max, heure d’arrêt, objectif, anti-blocage.">
+  <figcaption>Les garde-fous arrêtent le bot quand il le faut.</figcaption>
+</figure>
+<dl class="reglages">
+  <dt>Pause après N défaites</dt>
+  <dd>S’arrête après ce nombre de défaites d’affilée (0 = jamais).</dd>
+  <dt>Durée max, Heure d’arrêt</dt>
+  <dd>S’arrête après tant de minutes, ou à une heure donnée (format HH:MM).</dd>
+  <dt>Objectif</dt>
+  <dd>S’arrête à un niveau, un montant de kamas, d’XP gagnée, de Pokémon capturés ou de jetons du palier.</dd>
+  <dt>Pause si le Veilleur meurt</dt>
+  <dd>Quand la résurrection automatique est coupée.</dd>
+  <dt>Anti-blocage</dt>
+  <dd>Relance l’action en cours si rien ne bouge pendant 20 secondes. Avec <strong>Changer de carte après 3 blocages</strong>, le bot part ailleurs (ou passe à l’étape suivante de la séquence).</dd>
+  <dt>Reprendre après un rechargement</dt>
+  <dd>Si la page du jeu se recharge alors que le bot tournait il y a moins de 10 minutes, il reprend tout seul.</dd>
+</dl>
+
+<h2 class="efface">Alertes</h2>
+<figure class="capture cadre">
+  <img src="../images/panneau/pro-alertes.png" width="384" height="600" alt="Alertes : son, volume, notification Windows et événements.">
+  <figcaption>Les alertes, par son et notification.</figcaption>
+</figure>
+<p>Un son et, si tu l’autorises, une notification Windows quand il se passe quelque chose : pause ou blocage, mort ou défaites, objectif atteint, Pokémon rare, routine du jour. Le bouton <strong>Tester</strong> joue l’alerte pour régler le volume.</p>
+
+<h2>Profils de réglages</h2>
+<p>Un profil garde tous les réglages, mode compris, pour une activité : « Farm Astrub », « Donjon du soir »… Donne-lui un nom puis <strong>Enregistrer l’actuel</strong>. <kbd>Alt</kbd> + <kbd>1</kbd> à <kbd>9</kbd> applique les profils n°1 à 9.</p>
+
+<h2 id="sauvegarde">Sauvegarde de la config</h2>
+<p><strong>Exporter (.json)</strong> télécharge tes réglages, profils et séquences ; <strong>Importer…</strong> les recharge, par exemple sur un autre ordinateur. La clé de signature de l’extension n’y est jamais.</p>
+
+<h2 class="efface" id="raccourcis">Raccourcis clavier</h2>
+<figure class="capture cadre">
+  <img src="../images/panneau/pro-raccourcis-clavier.png" width="384" height="600" alt="Raccourcis clavier de l’assistant.">
+  <figcaption>Les raccourcis se coupent d’une case.</figcaption>
+</figure>
+<table class="touches">
+  <tr><th><kbd>F8</kbd></th><td>Démarrer ou arrêter</td></tr>
+  <tr><th><kbd>Maj</kbd> + <kbd>F8</kbd></th><td>Étape suivante de la séquence</td></tr>
+  <tr><th><kbd>F9</kbd></th><td>Masquer ou afficher le panneau</td></tr>
+  <tr><th><kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>9</kbd></th><td>Appliquer le profil n°1 à 9</td></tr>
+  <tr><th><kbd>Alt</kbd> + <kbd>B</kbd></th><td>Copier le bilan de session</td></tr>
+</table>
+
+<h2 class="efface" id="verification">Vérification du jeu</h2>
+<p>Le jeu change avec ses mises à jour. Au démarrage, l’assistant vérifie qu’il retrouve chaque fonction dont il a besoin (voyage, dialogues, quêtes, coffre, HDV, donjons…) et coche celles qu’il a trouvées. Ce qui manque désactive seulement la fonction liée : le reste continue de marcher. Si une ligne reste vide après une mise à jour du jeu, il faut attendre une nouvelle version de l’extension.</p>
+<nav class="voisins" aria-label="Pages voisines"><a class="voisin voisin-prec" href="../wiki/entretien.html"><span>Page précédente</span>Entretien et équipe</a><a class="voisin voisin-suiv" href="../wiki/journal.html"><span>Page suivante</span>Journal et situations</a></nav>
+</main>
+</div>
+<footer class="pied">
+  <p>Retro Lavandia Assistant est un projet de fan, sans lien avec les créateurs de Retro Lavandia.
+    Les icônes et les nuages sont dessinés pour ce site.</p>
+  <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

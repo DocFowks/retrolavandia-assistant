@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donjons — Wiki RL Assistant</title>
+<meta name="description" content="Entrée, clés, passeur et salles enchaînées.">
+<meta name="theme-color" content="#0d0817">
+<link rel="icon" href="../icon128.png">
+<link rel="preload" href="../polices/pixelify-sans-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../polices/polices.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="page-wiki">
+<header class="barre">
+  <a class="marque" href="../index.html"><img src="../images/icones/lanterne.svg" alt="" width="28" height="28">RL Assistant</a>
+  <nav class="barre-liens" aria-label="Site">
+    <a href="../index.html#installer">Installer</a>
+    <a href="../wiki/index.html" aria-current="page">Wiki</a>
+    <a href="#" data-versions>Versions</a>
+  </nav>
+  <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
+</header>
+<div class="wiki">
+<details class="sommaire" open>
+  <summary>Sommaire du wiki</summary>
+  <nav aria-label="Wiki">
+    <a class="sommaire-accueil" href="../wiki/index.html">Accueil du wiki</a>
+    <p class="sommaire-groupe">Commencer</p>
+    <ul>
+      <li><a href="../wiki/installer.html"><img src="../images/icones/telecharger.svg" alt="" width="20" height="20">Installer et mettre à jour</a></li>
+      <li><a href="../wiki/premiers-pas.html"><img src="../images/icones/lanterne.svg" alt="" width="20" height="20">Premiers pas</a></li>
+    </ul>
+    <p class="sommaire-groupe">Les modes</p>
+    <ul>
+      <li><a href="../wiki/combat.html"><img src="../images/icones/epee.svg" alt="" width="20" height="20">Combat</a></li>
+      <li><a href="../wiki/recolte.html"><img src="../images/icones/pousse.svg" alt="" width="20" height="20">Récolte</a></li>
+      <li><a href="../wiki/farm.html"><img src="../images/icones/etoile.svg" alt="" width="20" height="20">Farm</a></li>
+      <li><a href="../wiki/quetes.html"><img src="../images/icones/parchemin.svg" alt="" width="20" height="20">Quêtes</a></li>
+      <li><a href="../wiki/donjons.html" aria-current="page"><img src="../images/icones/cle.svg" alt="" width="20" height="20">Donjons</a></li>
+      <li><a href="../wiki/songes.html"><img src="../images/icones/lune.svg" alt="" width="20" height="20">Songes infinis</a></li>
+      <li><a href="../wiki/gladiatrool.html"><img src="../images/icones/bouclier.svg" alt="" width="20" height="20">Gladiatrool</a></li>
+      <li><a href="../wiki/metiers.html"><img src="../images/icones/marteau.svg" alt="" width="20" height="20">Métiers</a></li>
+      <li><a href="../wiki/sequence.html"><img src="../images/icones/sequence.svg" alt="" width="20" height="20">Séquence</a></li>
+    </ul>
+    <p class="sommaire-groupe">Réglages et outils</p>
+    <ul>
+      <li><a href="../wiki/entretien.html"><img src="../images/icones/coffre.svg" alt="" width="20" height="20">Entretien et équipe</a></li>
+      <li><a href="../wiki/avance.html"><img src="../images/icones/engrenage.svg" alt="" width="20" height="20">Réglages avancés</a></li>
+      <li><a href="../wiki/journal.html"><img src="../images/icones/livre.svg" alt="" width="20" height="20">Journal et situations</a></li>
+      <li><a href="../wiki/claude-code.html"><img src="../images/icones/bulle.svg" alt="" width="20" height="20">Claude Code</a></li>
+      <li><a href="../wiki/depannage.html"><img src="../images/icones/aide.svg" alt="" width="20" height="20">Dépannage</a></li>
+    </ul>
+  </nav>
+</details>
+<main class="article" id="contenu">
+  <header class="article-tete">
+    <img class="article-icone" src="../images/icones/cle.svg" alt="" width="64" height="64">
+    <div>
+      <h1>Donjons</h1>
+      <p class="article-resume">Entrée, clés, passeur et salles enchaînées.</p>
+    </div>
+  </header>
+<figure class="capture cadre">
+  <img src="../images/panneau/dungeon.png" width="384" height="600" alt="Onglet Donjons : donjon en cours salle 3 sur 5, donjons finis, clés et passeurs.">
+  <figcaption>L’onglet Donjons, pendant un run du Nid des Dragœufs.</figcaption>
+</figure>
+<p>En mode <strong>Donjon</strong>, le bot va jusqu’au gardien du donjon choisi, entre, combat les gardiens de chaque salle et laisse le jeu passer à la salle suivante. Le jeu compte 45 donjons, de la Grotte Fongique à Nimotopia.</p>
+
+<h2>Le déroulé d’un run</h2>
+<ol>
+  <li>Voyage jusqu’au gardien de l’entrée et ouverture de son dialogue. Le bot passe les écrans de présentation (« Suivant ») jusqu’au choix d’entrée.</li>
+  <li>Entrée : il reprend d’abord la salle atteinte si tu as quitté un run en route (c’est gratuit), sinon il utilise une clé, ou paie le passeur si tu l’as permis.</li>
+  <li>Dans chaque salle, il se repose si ses PV sont bas, puis attaque le groupe de gardiens.</li>
+  <li>À la fin, il compte le run et recommence si <strong>Recommencer</strong> est coché.</li>
+</ol>
+<p>Une défaite ne coûte pas de nouvelle clé : au prochain essai, le bot reprend la salle où il était.</p>
+
+<h2>Réglages</h2>
+<dl class="reglages">
+  <dt>Donjon</dt>
+  <dd>Le donjon à faire, avec son niveau conseillé. Le bot refuse d’entrer si ton niveau est trop bas.</dd>
+  <dt>Entrée</dt>
+  <dd><strong>Clé seulement</strong> : jamais de kamas dépensés. <strong>Clé, sinon passeur</strong> : paie le passeur (6 500 kamas au Nid des Dragœufs par exemple) s’il n’y a plus de clé. <strong>Reprise seulement</strong> : ne fait que reprendre un run commencé.</dd>
+  <dt>Recommencer</dt>
+  <dd>Enchaîne les runs.</dd>
+  <dt>Runs max</dt>
+  <dd>Nombre de runs avant de s’arrêter (0 = sans limite).</dd>
+</dl>
+<p>Le bilan compte les donjons finis, les salles franchies, les clés utilisées et les passeurs payés.</p>
+<div class="note">
+  <p>Le <a href="../wiki/quetes.html">mode Quêtes</a> utilise ce même fonctionnement quand l’histoire demande de vaincre le boss d’un donjon : tu n’as pas besoin de changer de mode.</p>
+</div>
+<nav class="voisins" aria-label="Pages voisines"><a class="voisin voisin-prec" href="../wiki/quetes.html"><span>Page précédente</span>Quêtes</a><a class="voisin voisin-suiv" href="../wiki/songes.html"><span>Page suivante</span>Songes infinis</a></nav>
+</main>
+</div>
+<footer class="pied">
+  <p>Retro Lavandia Assistant est un projet de fan, sans lien avec les créateurs de Retro Lavandia.
+    Les icônes et les nuages sont dessinés pour ce site.</p>
+  <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

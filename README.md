@@ -1,6 +1,6 @@
 # Retro Lavandia Assistant — site d'installation
 
-Page d'installation de l'extension (GitHub Pages) et téléchargements (Releases).
+Page d'installation et wiki de l'extension (GitHub Pages), téléchargements (Releases).
 Le code de l'extension vit dans un autre dépôt, privé : ici, il n'y a que la page et les paquets.
 
 Pour installer l'extension : ouvre la page GitHub Pages de ce dépôt et suis les quatre étapes.
@@ -16,4 +16,23 @@ node publier.js "<dossier-du-bot>"           # publier
 
 Le script crée la Release `v<version>` avec le zip numéroté et une copie
 `retrolavandia-assistant.zip` : le bouton du site pointe toujours vers la dernière.
-Il faut GitHub CLI (`gh`) connecté. Tests : `node --test test/publier.test.js`.
+Il faut GitHub CLI (`gh`) connecté.
+
+## Modifier le site et le wiki
+
+Les pages sont générées : on modifie `contenu/*.html` (un fragment par page), `site.css` ou la
+liste des pages dans `construire.js`, puis on reconstruit. Ne pas modifier `index.html` ni
+`wiki/` à la main.
+
+```
+node construire.js                                   # index.html et wiki/*.html
+node captures/capturer.js "<dossier-du-bot>"         # captures du panneau (Edge ou Chrome)
+node illustrations/dessiner.js                       # icônes, nuages et étoiles en pixel art
+node --test test/construire.test.js test/publier.test.js
+```
+
+Dans les fragments, `href="@combat#ravitaillement"` vise une page du wiki et `@/images/…` un
+fichier du site ; les tests vérifient que chaque lien, ancre et image existe.
+Les captures chargent les vrais scripts du panneau avec les données de
+`captures/donnees-exemple.js` : à relancer quand le panneau change.
+Polices : Pixelify Sans et Atkinson Hyperlegible (licence SIL OFL), hébergées dans `polices/`.
