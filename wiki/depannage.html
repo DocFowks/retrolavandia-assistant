@@ -22,6 +22,12 @@
   <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
 </header>
 <div class="wiki">
+<aside class="cote">
+<form class="recherche" role="search" data-recherche data-base="../">
+  <label class="recherche-label" for="recherche">Chercher dans le wiki</label>
+  <input id="recherche" type="search" placeholder="Chercher… (touche /)" autocomplete="off" spellcheck="false" aria-controls="recherche-resultats" aria-expanded="false">
+  <ul class="recherche-resultats" id="recherche-resultats" data-resultats hidden></ul>
+</form>
 <details class="sommaire" open>
   <summary>Sommaire du wiki</summary>
   <nav aria-label="Wiki">
@@ -54,6 +60,7 @@
     </ul>
   </nav>
 </details>
+</aside>
 <main class="article" id="contenu">
   <header class="article-tete">
     <img class="article-icone" src="../images/icones/aide.svg" alt="" width="64" height="64">
@@ -64,7 +71,7 @@
   </header>
 <p>Les problèmes les plus courants, et quoi faire. Si rien ne marche, regarde le <a href="../wiki/journal.html">journal</a> : il dit presque toujours pourquoi le bot s’est arrêté.</p>
 
-<h2>Le panneau n’apparaît pas</h2>
+<h2 id="le-panneau-n-apparait-pas">Le panneau n’apparaît pas</h2>
 <ul>
   <li>Vérifie que l’extension est activée dans <code>chrome://extensions</code> (interrupteur bleu sur sa carte).</li>
   <li>Le panneau n’apparaît que sur <code>retrolavandia.com</code>. Recharge l’onglet du jeu après l’installation ou une mise à jour.</li>
@@ -72,26 +79,26 @@
   <li>La carte de l’extension affiche « Erreurs » ? Le dossier est incomplet : télécharge à nouveau la version et remplace les fichiers.</li>
 </ul>
 
-<h2>« hors MMO » et le bot ne fait rien</h2>
+<h2 id="hors-mmo-et-le-bot-ne-fait-rien">« hors MMO » et le bot ne fait rien</h2>
 <p>Le bot ne joue que dans le MMO : pas sur l’écran titre, ni au Kolizéum, ni en Tactics. Entre dans le monde du MMO et l’étiquette disparaît.</p>
 
-<h2>Le bot reste bloqué</h2>
+<h2 id="le-bot-reste-bloque">Le bot reste bloqué</h2>
 <ul>
   <li>Un dialogue ou une fenêtre du jeu est peut-être resté ouvert : ferme-le, puis relance avec <kbd>F8</kbd>.</li>
   <li>Active l’<a href="../wiki/avance.html#garde-fous">anti-blocage</a> : il relance l’action après 20 secondes sans mouvement, puis change de carte après trois blocages.</li>
   <li>En Farm, si aucun groupe n’est attaqué, tes filtres sont peut-être trop stricts (niveau, taille, monstre max, légendaires) : le journal signale chaque groupe écarté. Si le panneau dit « Aucun groupe ici », coche <a href="../wiki/farm.html">Chercher une carte à son niveau</a> ou ajoute une patrouille.</li>
 </ul>
 
-<h2>Le bot dit « pas de clé » devant un donjon</h2>
+<h2 id="le-bot-dit-pas-de-cle-devant-un-donjon">Le bot dit « pas de clé » devant un donjon</h2>
 <p>Vérifie le réglage <strong>Entrée</strong> de l’onglet Donjons : avec <strong>Clé seulement</strong>, il ne paie jamais le passeur. Les versions antérieures à la 1.2.2 abandonnaient aussi devant les écrans « Suivant » du gardien : mets à jour.</p>
 
-<h2>Une fonction du jeu est « introuvable »</h2>
+<h2 id="une-fonction-du-jeu-est-introuvable">Une fonction du jeu est « introuvable »</h2>
 <p>Après une mise à jour du jeu, l’assistant peut ne plus retrouver une de ses fonctions (coffre, HDV…). Seule la fonction concernée est désactivée ; la liste est dans <a href="../wiki/avance.html#verification">Vérification du jeu</a>. Une nouvelle version de l’extension règle en général le problème.</p>
 
-<h2>Mes réglages ont disparu</h2>
+<h2 id="mes-reglages-ont-disparu">Mes réglages ont disparu</h2>
 <p>Ils sont gardés par le navigateur pour le site du jeu. Effacer les données de navigation de <code>retrolavandia.com</code> les efface aussi. Pense à <a href="../wiki/avance.html#sauvegarde">exporter ta config</a> de temps en temps.</p>
 
-<h2>Le bot a fait un mauvais choix</h2>
+<h2 id="le-bot-a-fait-un-mauvais-choix">Le bot a fait un mauvais choix</h2>
 <p><a href="../wiki/journal.html">Enregistre la situation</a> au moment de l’erreur et envoie le fichier avec une phrase qui dit ce qu’il aurait dû faire.</p>
 <nav class="voisins" aria-label="Pages voisines"><a class="voisin voisin-prec" href="../wiki/claude-code.html"><span>Page précédente</span>Claude Code</a><span></span></nav>
 </main>
@@ -102,5 +109,7 @@
   <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
 </footer>
 <script src="../site.js"></script>
+<script src="../wiki/recherche-index.js"></script>
+<script src="../recherche.js"></script>
 </body>
 </html>

@@ -22,6 +22,12 @@
   <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
 </header>
 <div class="wiki">
+<aside class="cote">
+<form class="recherche" role="search" data-recherche data-base="../">
+  <label class="recherche-label" for="recherche">Chercher dans le wiki</label>
+  <input id="recherche" type="search" placeholder="Chercher… (touche /)" autocomplete="off" spellcheck="false" aria-controls="recherche-resultats" aria-expanded="false">
+  <ul class="recherche-resultats" id="recherche-resultats" data-resultats hidden></ul>
+</form>
 <details class="sommaire" open>
   <summary>Sommaire du wiki</summary>
   <nav aria-label="Wiki">
@@ -54,6 +60,7 @@
     </ul>
   </nav>
 </details>
+</aside>
 <main class="article" id="contenu">
   <header class="article-tete">
     <img class="article-icone" src="../images/icones/telecharger.svg" alt="" width="64" height="64">
@@ -64,7 +71,7 @@
   </header>
 <p>L’extension s’installe depuis un dossier, sans passer par le Chrome Web Store. Il faut un navigateur basé sur Chromium, sur ordinateur : <strong>Google Chrome</strong>, <strong>Microsoft Edge</strong>, <strong>Brave</strong> ou <strong>Opera</strong>. Firefox, Safari et les téléphones ne sont pas pris en charge.</p>
 
-<h2>Installer</h2>
+<h2 id="installer">Installer</h2>
 <ol>
   <li>Télécharge <a href="#" data-telecharger>la dernière version</a> (un fichier <code>.zip</code>).</li>
   <li>Clic droit sur le fichier, <strong>Extraire tout…</strong>, puis range le dossier obtenu dans un endroit stable, par exemple <code>Documents\RL Assistant</code>. Ne le supprime pas : le navigateur le relit à chaque démarrage.</li>
@@ -77,7 +84,7 @@
   <p>Épingle l’extension (icône de pièce de puzzle, puis l’épingle) : sa petite fenêtre montre l’état du bot et un bouton Démarrer / Arrêter, même quand le panneau est masqué.</p>
 </div>
 
-<h2>Mettre à jour</h2>
+<h2 id="mettre-a-jour">Mettre à jour</h2>
 <p>L’extension ne se met pas à jour toute seule. Quand une version sort (la page d’accueil l’affiche) :</p>
 <ol>
   <li>Télécharge la nouvelle version et décompresse-la <strong>dans le même dossier</strong>, en remplaçant les fichiers.</li>
@@ -86,10 +93,10 @@
 </ol>
 <p>Tes réglages, profils et séquences sont gardés par le navigateur, pas dans le dossier : ils survivent à la mise à jour. Par précaution, tu peux les exporter avant (onglet Avancé, <a href="../wiki/avance.html#sauvegarde">Sauvegarde de la config</a>).</p>
 
-<h2>Désinstaller</h2>
+<h2 id="desinstaller">Désinstaller</h2>
 <p>Dans <code>chrome://extensions</code>, bouton <strong>Supprimer</strong> sur la carte de l’extension, puis supprime le dossier. Le mode développeur peut être recoupé ensuite.</p>
 
-<h2>Le navigateur affiche un avertissement</h2>
+<h2 id="le-navigateur-affiche-un-avertissement">Le navigateur affiche un avertissement</h2>
 <p>Certains navigateurs rappellent au démarrage que des extensions en mode développeur sont actives. C’est normal pour une extension chargée depuis un dossier : ferme simplement le message. Les fichiers <code>.crx</code> sont bloqués sous Windows hors du Chrome Web Store, c’est pourquoi le site fournit un <code>.zip</code>.</p>
 <nav class="voisins" aria-label="Pages voisines"><span></span><a class="voisin voisin-suiv" href="../wiki/premiers-pas.html"><span>Page suivante</span>Premiers pas</a></nav>
 </main>
@@ -100,5 +107,7 @@
   <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
 </footer>
 <script src="../site.js"></script>
+<script src="../wiki/recherche-index.js"></script>
+<script src="../recherche.js"></script>
 </body>
 </html>

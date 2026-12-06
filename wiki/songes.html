@@ -22,6 +22,12 @@
   <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
 </header>
 <div class="wiki">
+<aside class="cote">
+<form class="recherche" role="search" data-recherche data-base="../">
+  <label class="recherche-label" for="recherche">Chercher dans le wiki</label>
+  <input id="recherche" type="search" placeholder="Chercher… (touche /)" autocomplete="off" spellcheck="false" aria-controls="recherche-resultats" aria-expanded="false">
+  <ul class="recherche-resultats" id="recherche-resultats" data-resultats hidden></ul>
+</form>
 <details class="sommaire" open>
   <summary>Sommaire du wiki</summary>
   <nav aria-label="Wiki">
@@ -54,6 +60,7 @@
     </ul>
   </nav>
 </details>
+</aside>
 <main class="article" id="contenu">
   <header class="article-tete">
     <img class="article-icone" src="../images/icones/lune.svg" alt="" width="64" height="64">
@@ -68,7 +75,7 @@
 </figure>
 <p>Les <strong>Songes infinis</strong> s’ouvrent après la fin du Chapitre VI de l’histoire. En mode <strong>Songes</strong>, le bot enchaîne les étages : il choisit un portail, joue les combats, prend une faveur et continue.</p>
 
-<h2>Les choix du bot</h2>
+<h2 id="les-choix-du-bot">Les choix du bot</h2>
 <ul>
   <li><strong>Portails</strong> : les salles bonus d’abord ; les salles difficiles seulement si tu l’as demandé.</li>
   <li><strong>Faveurs</strong> : la plus rare de celles proposées.</li>
@@ -76,7 +83,7 @@
   <li><strong>Marché du Gobelin</strong> : accepté ou refusé selon ton réglage.</li>
 </ul>
 
-<h2>Réglages</h2>
+<h2 id="reglages">Réglages</h2>
 <dl class="reglages">
   <dt>Intensité</dt>
   <dd>L’intensité du songe à lancer.</dd>
@@ -99,5 +106,7 @@
   <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
 </footer>
 <script src="../site.js"></script>
+<script src="../wiki/recherche-index.js"></script>
+<script src="../recherche.js"></script>
 </body>
 </html>

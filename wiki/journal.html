@@ -22,6 +22,12 @@
   <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
 </header>
 <div class="wiki">
+<aside class="cote">
+<form class="recherche" role="search" data-recherche data-base="../">
+  <label class="recherche-label" for="recherche">Chercher dans le wiki</label>
+  <input id="recherche" type="search" placeholder="Chercher… (touche /)" autocomplete="off" spellcheck="false" aria-controls="recherche-resultats" aria-expanded="false">
+  <ul class="recherche-resultats" id="recherche-resultats" data-resultats hidden></ul>
+</form>
 <details class="sommaire" open>
   <summary>Sommaire du wiki</summary>
   <nav aria-label="Wiki">
@@ -54,6 +60,7 @@
     </ul>
   </nav>
 </details>
+</aside>
 <main class="article" id="contenu">
   <header class="article-tete">
     <img class="article-icone" src="../images/icones/livre.svg" alt="" width="64" height="64">
@@ -68,11 +75,11 @@
 </figure>
 <p>L’onglet <strong>Journal</strong> écrit tout ce que fait le bot, ligne par ligne et à l’heure près : voyages, dialogues, placements, sorts lancés, salles franchies, étapes de quête, alertes. C’est le premier endroit où regarder quand le bot fait quelque chose d’inattendu.</p>
 
-<h2>Lire le journal</h2>
+<h2 id="lire-le-journal">Lire le journal</h2>
 <p>Les lignes les plus récentes sont en haut. Chacune commence par l’heure, puis dit ce qui s’est passé : « Donjon : salle 5 / 5 franchie », « Quête progressée : L’Éclat du Nid », « Placement optimisé : Veilleur case 474 ». Les erreurs, celles qui ont arrêté une action, sont <strong>en rouge</strong>. Un groupe écarté par une règle de sécurité ou une fonction du jeu introuvable y sont signalés aussi.</p>
 <p><strong>Copier</strong> met tout le journal dans le presse-papiers, <strong>Vider</strong> l’efface.</p>
 
-<h2>Le bot s’est trompé ? Enregistre la situation</h2>
+<h2 id="le-bot-s-est-trompe-enregistre-la-situation">Le bot s’est trompé ? Enregistre la situation</h2>
 <p>Dans l’onglet Avancé, <strong>Enregistrer la situation (.json)</strong> télécharge un instantané du moment : la carte, les groupes de monstres, le dialogue ouvert et le songe en cours. Envoie ce fichier avec une phrase qui dit ce que le bot aurait dû faire : il devient un test, et le même piège ne reviendra plus après la correction.</p>
 <div class="note">
   <p>Enregistre la situation <strong>au moment</strong> où le bot se trompe, avant de bouger : c’est ce qui permet de rejouer exactement son choix.</p>
@@ -86,5 +93,7 @@
   <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
 </footer>
 <script src="../site.js"></script>
+<script src="../wiki/recherche-index.js"></script>
+<script src="../recherche.js"></script>
 </body>
 </html>

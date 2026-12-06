@@ -22,6 +22,12 @@
   <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
 </header>
 <div class="wiki">
+<aside class="cote">
+<form class="recherche" role="search" data-recherche data-base="../">
+  <label class="recherche-label" for="recherche">Chercher dans le wiki</label>
+  <input id="recherche" type="search" placeholder="Chercher… (touche /)" autocomplete="off" spellcheck="false" aria-controls="recherche-resultats" aria-expanded="false">
+  <ul class="recherche-resultats" id="recherche-resultats" data-resultats hidden></ul>
+</form>
 <details class="sommaire" open>
   <summary>Sommaire du wiki</summary>
   <nav aria-label="Wiki">
@@ -54,6 +60,7 @@
     </ul>
   </nav>
 </details>
+</aside>
 <main class="article" id="contenu">
   <header class="article-tete">
     <img class="article-icone" src="../images/icones/sequence.svg" alt="" width="64" height="64">
@@ -68,7 +75,7 @@
 </figure>
 <p>Le mode <strong>Séquence</strong> enchaîne plusieurs modes tout seul. Chaque étape tourne jusqu’à atteindre son objectif, puis le bot passe à la suivante. Par exemple : un run de Gladiatrool, cinq récoltes, trois combats de farm, et on recommence.</p>
 
-<h2>Séquences prêtes à l’emploi</h2>
+<h2 id="sequences-pretes-a-l-emploi">Séquences prêtes à l’emploi</h2>
 <dl class="reglages">
   <dt>balanced</dt>
   <dd>Gladia ×1, Récolte ×5, Farm ×3.</dd>
@@ -78,7 +85,7 @@
   <dd>Quête ×1 étape, Farm ×3, Récolte ×5.</dd>
 </dl>
 
-<h2>Composer sa séquence</h2>
+<h2 id="composer-sa-sequence">Composer sa séquence</h2>
 <p>Bouton <strong>Nouvelle</strong>, ou <strong>Modifier / copier</strong> pour partir d’une séquence existante. Pour chaque étape, choisis le mode, ce qui compte et combien :</p>
 <ul>
   <li>combats gagnés, récoltes, étapes de quête ;</li>
@@ -88,7 +95,7 @@
 </ul>
 <p>Coche <strong>Recommencer à la fin</strong> pour tourner en boucle. Les séquences sont sauvegardées avec tes réglages et voyagent avec l’<a href="../wiki/avance.html#sauvegarde">export de la config</a>.</p>
 
-<h2>Pendant la séquence</h2>
+<h2 id="pendant-la-sequence">Pendant la séquence</h2>
 <ul>
   <li><kbd>Maj</kbd> + <kbd>F8</kbd> passe à l’étape suivante.</li>
   <li>Le garde-fou <strong>Changer de carte après 3 blocages</strong> peut aussi passer à l’étape suivante plutôt que de rester coincé.</li>
@@ -103,5 +110,7 @@
   <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
 </footer>
 <script src="../site.js"></script>
+<script src="../wiki/recherche-index.js"></script>
+<script src="../recherche.js"></script>
 </body>
 </html>

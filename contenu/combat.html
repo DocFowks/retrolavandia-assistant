@@ -6,7 +6,7 @@
 
 <h2>Comment le bot joue</h2>
 <p>À chaque tour, il cherche la meilleure suite d’actions plutôt que la meilleure action seule : se déplacer pour être à portée, lancer plusieurs sorts sans gaspiller de dégâts sur un ennemi déjà condamné, pousser un ennemi contre un mur, puis reculer hors de portée si c’est utile. Il tient compte des <strong>défis</strong> du combat (Statue, Zombie, Versatile, Économe, Barbare…) et évite de les rater.</p>
-<p>Avant « Prêt », il place le Veilleur et ses Pokémon sur les cases bleues : une case d’où attaquer dès le premier tour, en s’exposant au moins d’ennemis possible. Si ton Pokémon tombe, il en invoque un autre de l’équipe, et il lance la Méga-Évolution quand elle est disponible.</p>
+<p>Avant « Prêt », il choisit le Pokémon à envoyer face aux ennemis (voir <a href="@combat#pokemon-envoye">Pokémon envoyé</a>), puis place le Veilleur et ses Pokémon sur les cases bleues : une case d’où attaquer dès le premier tour, en s’exposant au moins d’ennemis possible. Si ton Pokémon tombe, il en invoque un autre de l’équipe, et il lance la Méga-Évolution quand elle est disponible.</p>
 
 <h2>Réglages</h2>
 <h3>Automatismes</h3>
@@ -21,11 +21,18 @@
   <dd>Au tour du Veilleur, échange d’âme avec le Pokémon encore debout de plus haut niveau.</dd>
   <dt>Fermer l’écran de fin</dt>
   <dd>Ferme la fenêtre de résultats pour enchaîner.</dd>
+  <dt id="combats-rapides">Combats rapides (sans animations)</dt>
+  <dd>Saute les animations de combat, comme le jeu le fait déjà quand son onglet est caché : les tours s’enchaînent sans attendre, et le combat se redessine d’un coup. Seul l’affichage change, jamais les règles. Ça marche aussi quand tu joues toi-même. Décoché au départ.</dd>
   <dt>Capturer (si Ball en sac)</dt>
   <dd>Lance une Ball quand un ennemi passe sous le seuil de PV choisi (<strong>Lancer sous</strong>). Avec <strong>Espèces absentes seulement</strong>, le bot ignore les espèces que tu as déjà.</dd>
 </dl>
 <h3>Tactique</h3>
 <dl class="reglages">
+  <dt id="pokemon-envoye">Pokémon envoyé</dt>
+  <dd>Pendant le placement, remplace le Pokémon que le jeu a mis au combat.
+    <strong>Le plus adapté aux ennemis</strong> (par défaut) compare les types : les coups super efficaces qu’il porte et ceux qu’il risque de prendre, avec la table de types du jeu. Il ne choisit jamais un Pokémon K.O., ni un Pokémon à plus de 5 niveaux sous l’ennemi le plus fort.
+    <strong>Le plus fort (niveau)</strong> envoie le plus haut niveau. <strong>Celui choisi par le jeu</strong> ne change rien.
+    En combat de dresseur, le bot respecte l’équipe imposée ; en mode Équipe, il garde l’ordre du jeu.</dd>
   <dt>Style</dt>
   <dd><strong>Corps à corps</strong> : au plus près. <strong>Distance optimale</strong> : le plus en retrait possible tout en attaquant au premier tour. <strong>Kite</strong> : garder la distance, frapper puis reculer.</dd>
   <dt>Soigner sous (% PV)</dt>

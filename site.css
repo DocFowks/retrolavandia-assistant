@@ -309,7 +309,31 @@ li::marker { color: var(--turquoise); }
   gap: clamp(24px, 4vw, 56px);
   padding: 36px clamp(16px, 4vw, 40px) 24px;
 }
-.sommaire { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; scrollbar-width: thin; }
+.cote { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; scrollbar-width: thin; }
+
+/* Recherche du wiki */
+.recherche { position: relative; margin-bottom: 14px; }
+.recherche-label { display: block; font: 600 15px/1 var(--f-pixel); color: var(--turquoise); margin: 0 0 8px 2px; }
+.recherche input {
+  width: 100%;
+  box-sizing: border-box;
+  font: 400 16px/1.2 var(--f-texte);
+  color: var(--parchemin);
+  background: var(--nuit-2);
+  border: 0;
+  border-bottom: 3px solid var(--mauve);
+  padding: 11px 12px 9px;
+  clip-path: var(--coins);
+  --pas: 4px;
+}
+.recherche input::placeholder { color: var(--mauve-clair); }
+.recherche input:focus { outline: none; border-bottom-color: var(--or); background: var(--nuit-3); }
+.recherche-resultats { list-style: none; margin: 6px 0 0; padding: 4px 0; background: var(--nuit-3); border-left: 4px solid var(--or); }
+.recherche-resultats a { display: block; padding: 8px 10px; text-decoration: none; color: var(--brume); }
+.recherche-resultats a:hover, .recherche-resultats a:focus { background: var(--nuit-2); color: var(--parchemin); outline: none; }
+.recherche-resultats strong { display: block; font: 600 15px/1.25 var(--f-pixel); color: var(--or-clair); margin-bottom: 3px; }
+.recherche-resultats span { display: block; font-size: 14px; line-height: 1.4; }
+.recherche-vide { padding: 8px 10px; font-size: 14px; color: var(--brume); }
 .sommaire summary {
   font: 700 18px/1 var(--f-pixel);
   color: var(--or);
@@ -411,7 +435,7 @@ table.touches th { font-weight: 400; white-space: nowrap; }
 /* ---------- Petits écrans ---------- */
 @media (max-width: 960px) {
   .wiki { grid-template-columns: 1fr; padding-top: 20px; }
-  .sommaire { position: static; max-height: none; }
+  .cote { position: static; max-height: none; overflow: visible; }
   .ciel-contenu, .deux-colonnes { grid-template-columns: 1fr; }
   .ciel .cadre { max-width: 340px; transform: none; }
 }

@@ -22,6 +22,12 @@
   <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
 </header>
 <div class="wiki">
+<aside class="cote">
+<form class="recherche" role="search" data-recherche data-base="../">
+  <label class="recherche-label" for="recherche">Chercher dans le wiki</label>
+  <input id="recherche" type="search" placeholder="Chercher… (touche /)" autocomplete="off" spellcheck="false" aria-controls="recherche-resultats" aria-expanded="false">
+  <ul class="recherche-resultats" id="recherche-resultats" data-resultats hidden></ul>
+</form>
 <details class="sommaire" open>
   <summary>Sommaire du wiki</summary>
   <nav aria-label="Wiki">
@@ -54,6 +60,7 @@
     </ul>
   </nav>
 </details>
+</aside>
 <main class="article" id="contenu">
   <header class="article-tete">
     <img class="article-icone" src="../images/icones/marteau.svg" alt="" width="64" height="64">
@@ -68,7 +75,7 @@
 </figure>
 <p>En mode <strong>Métier</strong>, le bot monte un métier en fabriquant en boucle chez le maître du métier le plus proche.</p>
 
-<h2>Le déroulé</h2>
+<h2 id="le-deroule">Le déroulé</h2>
 <ol>
   <li>Il choisit la recette : la plus haute recette de ton niveau dont tu as les ingrédients (dans le sac, et au coffre si tu le permets).</li>
   <li>Il sort du coffre les ingrédients qui manquent dans le sac.</li>
@@ -76,7 +83,7 @@
   <li>Quand plus aucune recette n’est faisable, il s’arrête et indique ce qui manque.</li>
 </ol>
 
-<h2>Réglages</h2>
+<h2 id="reglages">Réglages</h2>
 <dl class="reglages">
   <dt>Métier</dt>
   <dd>Le métier à monter, avec ton niveau actuel.</dd>
@@ -98,5 +105,7 @@
   <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
 </footer>
 <script src="../site.js"></script>
+<script src="../wiki/recherche-index.js"></script>
+<script src="../recherche.js"></script>
 </body>
 </html>

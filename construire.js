@@ -7,6 +7,8 @@
  *
  * Pour ajouter une page : un fragment contenu/<page>.html, puis une ligne dans PAGES.
  * Liens internes dans les fragments : href="@<page>" (remplacé par le bon chemin).
+ * Chaque titre h2/h3 reçoit une ancre, et wiki/recherche-index.js liste le texte de chaque
+ * section pour la recherche du wiki (recherche.js).
  */
 'use strict';
 
@@ -57,6 +59,73 @@ function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+/** Pur : identifiant lisible tiré d'un titre (« Réglages » → « reglages »). */
+function slug(texte) {
+  return (
+    String(texte)
+      .replace(/<[^>]*>/g, '')
+      .replace(/&[a-z]+;/g, ' ')
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .replace(/œ/g, 'oe')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'section'
+  );
+}
+
+/** Pur : ajoute un id aux titres h2/h3 qui n'en ont pas, sans doublon dans la page. */
+function ajouterAncres(html) {
+  const pris = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  return html.replace(/<(h[23])([^>]*)>([\s\S]*?)<\/\1>/g, (tout, h, attrs, contenu) => {
+    if (/\sid="/.test(attrs)) return tout;
+    const base = slug(contenu);
+    let id = base;
+    for (let n = 2; pris.has(id); n++) id = `${base}-${n}`;
+    pris.add(id);
+    return `<${h}${attrs} id="${id}">${contenu}</${h}>`;
+  });
+}
+
+/** Pur : texte brut d'un morceau de HTML (balises retirées, entités courantes décodées). */
+function texteBrut(html) {
+  return String(html)
+    .replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Index de la recherche : une entrée par page (résumé et introduction) et par titre h2/h3.
+ * [{ page, titre, section, ancre, texte }]
+ */
+function indexRecherche() {
+  const out = [];
+  for (const p of PAGES) {
+    const morceaux = ajouterAncres(readFragment(p.id)).split(/(?=<h[23][\s>])/);
+    morceaux.forEach((m, i) => {
+      const t = m.match(/^<h[23][^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h[23]>/);
+      if (!t && i > 0) return;
+      const texte = texteBrut(t ? m.slice(t[0].length) : m);
+      out.push({
+        page: p.id,
+        titre: p.titre,
+        section: t ? texteBrut(t[2]) : '',
+        ancre: t ? t[1] : '',
+        texte: t ? texte : `${p.resume} ${texte}`,
+      });
+    });
+  }
+  return out;
+}
+
 /** Pur : remplace les liens « @page » et « @/chemin » par des chemins relatifs à la page. */
 function resolveLinks(html, base) {
   return html
@@ -97,13 +166,16 @@ function barre(base, actif) {
 </header>`;
 }
 
-function pied(base) {
+function pied(base, wiki = false) {
+  const scripts = wiki
+    ? `\n<script src="${base}wiki/recherche-index.js"></script>\n<script src="${base}recherche.js"></script>`
+    : '';
   return `<footer class="pied">
   <p>Retro Lavandia Assistant est un projet de fan, sans lien avec les créateurs de Retro Lavandia.
     Les icônes et les nuages sont dessinés pour ce site.</p>
   <p><a href="${base}wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
 </footer>
-<script src="${base}site.js"></script>
+<script src="${base}site.js"></script>${scripts}
 </body>
 </html>
 `;
@@ -120,13 +192,20 @@ function sommaire(base, actif) {
       .join('')}
     </ul>`
   );
-  return `<details class="sommaire" open>
+  return `<aside class="cote">
+<form class="recherche" role="search" data-recherche data-base="${base}">
+  <label class="recherche-label" for="recherche">Chercher dans le wiki</label>
+  <input id="recherche" type="search" placeholder="Chercher… (touche /)" autocomplete="off" spellcheck="false" aria-controls="recherche-resultats" aria-expanded="false">
+  <ul class="recherche-resultats" id="recherche-resultats" data-resultats hidden></ul>
+</form>
+<details class="sommaire" open>
   <summary>Sommaire du wiki</summary>
   <nav aria-label="Wiki">
     <a class="sommaire-accueil${actif === 'index' ? ' actif' : ''}" href="${base}wiki/index.html">Accueil du wiki</a>
     ${groupes.join('\n    ')}
   </nav>
-</details>`;
+</details>
+</aside>`;
 }
 
 /** Page précédente / suivante dans l'ordre du sommaire. */
@@ -147,7 +226,7 @@ function readFragment(name) {
 
 function pageWiki(p) {
   const base = '../';
-  const corps = resolveLinks(readFragment(p.id), base);
+  const corps = resolveLinks(ajouterAncres(readFragment(p.id)), base);
   return `${head({ titre: `${p.titre} — Wiki RL Assistant`, description: p.resume, base })}
 <body class="page-wiki">
 ${barre(base, 'wiki')}
@@ -165,7 +244,7 @@ ${corps}
 ${voisins(base, p.id)}
 </main>
 </div>
-${pied(base)}`;
+${pied(base, true)}`;
 }
 
 function wikiIndex() {
@@ -199,7 +278,7 @@ ${resolveLinks(readFragment('wiki-index'), base)}
   ${groupes.join('\n  ')}
 </main>
 </div>
-${pied(base)}`;
+${pied(base, true)}`;
 }
 
 function accueil() {
@@ -216,8 +295,13 @@ function main() {
   fs.writeFileSync(path.join(ROOT, 'index.html'), accueil());
   fs.writeFileSync(path.join(ROOT, 'wiki', 'index.html'), wikiIndex());
   for (const p of PAGES) fs.writeFileSync(path.join(ROOT, 'wiki', `${p.id}.html`), pageWiki(p));
-  console.log(`index.html, wiki/index.html et ${PAGES.length} pages du wiki construits.`);
+  const index = indexRecherche();
+  fs.writeFileSync(
+    path.join(ROOT, 'wiki', 'recherche-index.js'),
+    `// Construit par construire.js : texte de chaque section du wiki, pour recherche.js.\nwindow.RL_RECHERCHE = ${JSON.stringify(index)};\n`
+  );
+  console.log(`index.html, wiki/index.html, ${PAGES.length} pages du wiki et l’index de recherche (${index.length} sections) construits.`);
 }
 
 if (require.main === module) main();
-module.exports = { resolveLinks, PAGES, GROUPES };
+module.exports = { resolveLinks, ajouterAncres, indexRecherche, slug, texteBrut, PAGES, GROUPES };

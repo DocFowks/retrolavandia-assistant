@@ -22,6 +22,12 @@
   <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
 </header>
 <div class="wiki">
+<aside class="cote">
+<form class="recherche" role="search" data-recherche data-base="../">
+  <label class="recherche-label" for="recherche">Chercher dans le wiki</label>
+  <input id="recherche" type="search" placeholder="Chercher… (touche /)" autocomplete="off" spellcheck="false" aria-controls="recherche-resultats" aria-expanded="false">
+  <ul class="recherche-resultats" id="recherche-resultats" data-resultats hidden></ul>
+</form>
 <details class="sommaire" open>
   <summary>Sommaire du wiki</summary>
   <nav aria-label="Wiki">
@@ -54,6 +60,7 @@
     </ul>
   </nav>
 </details>
+</aside>
 <main class="article" id="contenu">
   <header class="article-tete">
     <img class="article-icone" src="../images/icones/cle.svg" alt="" width="64" height="64">
@@ -68,7 +75,7 @@
 </figure>
 <p>En mode <strong>Donjon</strong>, le bot va jusqu’au gardien du donjon choisi, entre, combat les gardiens de chaque salle et laisse le jeu passer à la salle suivante. Le jeu compte 45 donjons, de la Grotte Fongique à Nimotopia.</p>
 
-<h2>Le déroulé d’un run</h2>
+<h2 id="le-deroule-d-un-run">Le déroulé d’un run</h2>
 <ol>
   <li>Voyage jusqu’au gardien de l’entrée et ouverture de son dialogue. Le bot passe les écrans de présentation (« Suivant ») jusqu’au choix d’entrée.</li>
   <li>Entrée : il reprend d’abord la salle atteinte si tu as quitté un run en route (c’est gratuit), sinon il utilise une clé, ou paie le passeur si tu l’as permis.</li>
@@ -77,7 +84,7 @@
 </ol>
 <p>Une défaite ne coûte pas de nouvelle clé : au prochain essai, le bot reprend la salle où il était.</p>
 
-<h2>Réglages</h2>
+<h2 id="reglages">Réglages</h2>
 <dl class="reglages">
   <dt>Donjon</dt>
   <dd>Le donjon à faire, avec son niveau conseillé. Le bot refuse d’entrer si ton niveau est trop bas.</dd>
@@ -101,5 +108,7 @@
   <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
 </footer>
 <script src="../site.js"></script>
+<script src="../wiki/recherche-index.js"></script>
+<script src="../recherche.js"></script>
 </body>
 </html>

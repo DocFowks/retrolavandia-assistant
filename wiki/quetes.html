@@ -22,6 +22,12 @@
   <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
 </header>
 <div class="wiki">
+<aside class="cote">
+<form class="recherche" role="search" data-recherche data-base="../">
+  <label class="recherche-label" for="recherche">Chercher dans le wiki</label>
+  <input id="recherche" type="search" placeholder="Chercher… (touche /)" autocomplete="off" spellcheck="false" aria-controls="recherche-resultats" aria-expanded="false">
+  <ul class="recherche-resultats" id="recherche-resultats" data-resultats hidden></ul>
+</form>
 <details class="sommaire" open>
   <summary>Sommaire du wiki</summary>
   <nav aria-label="Wiki">
@@ -54,6 +60,7 @@
     </ul>
   </nav>
 </details>
+</aside>
 <main class="article" id="contenu">
   <header class="article-tete">
     <img class="article-icone" src="../images/icones/parchemin.svg" alt="" width="64" height="64">
@@ -68,11 +75,11 @@
 </figure>
 <p>En mode <strong>Quêtes</strong>, le bot suit les objectifs calculés par le jeu lui-même : il voyage (Zaaps, traîneaux, bateaux compris), parle aux PNJ, valide les dialogues, combat les monstres ou le boss demandé, récolte ce qu’il faut et va chercher les objets ou les Pokémon que les PNJ réclament.</p>
 
-<h2>Quelle quête d’abord ?</h2>
+<h2 id="quelle-quete-d-abord">Quelle quête d’abord ?</h2>
 <p>Le bot suit le même ordre que le jeu : d’abord un objectif urgent, puis la <strong>quête principale</strong> (y compris le chapitre suivant pas encore accepté), puis les quêtes déjà commencées, puis les nouvelles. Si la quête principale est bloquée (niveau trop bas par exemple), il avance une autre quête au lieu de s’arrêter.</p>
 <p>Pour suivre une quête précise, choisis-la dans la liste <strong>Quête</strong>. <strong>Auto (histoire d’abord)</strong> remet l’ordre du jeu.</p>
 
-<h2>Les donjons de l’histoire</h2>
+<h2 id="les-donjons-de-l-histoire">Les donjons de l’histoire</h2>
 <p>Quand une étape demande de vaincre un boss qui garde un donjon (Kimbo, le Dragœuf Ancestral…), le bot passe la main au mode Donjon : il va voir le gardien, entre selon ton réglage d’<a href="../wiki/donjons.html">entrée</a> (reprise de la salle, clé ou passeur), enchaîne les salles, bat le boss, puis reprend la quête là où elle en est.</p>
 
 <h2 id="rapporter">Rapporter des objets</h2>
@@ -89,7 +96,7 @@
 <p>Certaines étapes demandent d’avoir un Pokémon précis dans l’équipe. S’il dort au PC, le bot va chez la gardienne du PC la plus proche (Lavanville ou Astrub) et le fait sortir. Si l’équipe est pleine, le Pokémon de plus bas niveau part au PC, jamais le chef. Une fois l’étape passée, il remet l’équipe comme avant.</p>
 <p>Si tu ne l’as nulle part, le bot part le <strong>capturer</strong>. Il visite les cartes où l’espèce apparaît, la plus proche d’abord, et l’attaque dès qu’il la voit. Pendant cette traque, il lance des Balls sur elle sans jamais lui porter le coup fatal.</p>
 
-<h2>Réglages</h2>
+<h2 id="reglages">Réglages</h2>
 <dl class="reglages">
   <dt>Accepter la suite de l’histoire</dt>
   <dd>Accepte les nouvelles quêtes proposées par les PNJ. Décoché, le bot ne fait que les quêtes déjà commencées.</dd>
@@ -99,7 +106,7 @@
   <dd>Utilise le voyage du jeu pour rejoindre la carte de l’objectif.</dd>
 </dl>
 
-<h2>Ce que le bot ne fait pas seul</h2>
+<h2 id="ce-que-le-bot-ne-fait-pas-seul">Ce que le bot ne fait pas seul</h2>
 <p>Les énigmes, épreuves et certaines fabrications de quête demandent ton intervention : le bot se met en pause avec « Étape manuelle » et le texte de l’étape. Fais-la, puis relance avec <kbd>F8</kbd>.</p>
 <nav class="voisins" aria-label="Pages voisines"><a class="voisin voisin-prec" href="../wiki/farm.html"><span>Page précédente</span>Farm</a><a class="voisin voisin-suiv" href="../wiki/donjons.html"><span>Page suivante</span>Donjons</a></nav>
 </main>
@@ -110,5 +117,7 @@
   <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
 </footer>
 <script src="../site.js"></script>
+<script src="../wiki/recherche-index.js"></script>
+<script src="../recherche.js"></script>
 </body>
 </html>

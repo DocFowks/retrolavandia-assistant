@@ -28,7 +28,7 @@ liste des pages dans `construire.js`, puis on reconstruit. Ne pas modifier `inde
 node construire.js                                   # index.html et wiki/*.html
 node captures/capturer.js "<dossier-du-bot>"         # captures du panneau (Edge ou Chrome)
 node illustrations/dessiner.js                       # icônes, nuages et étoiles en pixel art
-node --test test/construire.test.js test/publier.test.js
+node --test test/construire.test.js test/publier.test.js test/recherche.test.js
 ```
 
 Dans les fragments, `href="@combat#ravitaillement"` vise une page du wiki et `@/images/…` un

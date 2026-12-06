@@ -22,6 +22,12 @@
   <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
 </header>
 <div class="wiki">
+<aside class="cote">
+<form class="recherche" role="search" data-recherche data-base="../">
+  <label class="recherche-label" for="recherche">Chercher dans le wiki</label>
+  <input id="recherche" type="search" placeholder="Chercher… (touche /)" autocomplete="off" spellcheck="false" aria-controls="recherche-resultats" aria-expanded="false">
+  <ul class="recherche-resultats" id="recherche-resultats" data-resultats hidden></ul>
+</form>
 <details class="sommaire" open>
   <summary>Sommaire du wiki</summary>
   <nav aria-label="Wiki">
@@ -54,6 +60,7 @@
     </ul>
   </nav>
 </details>
+</aside>
 <main class="article" id="contenu">
   <header class="article-tete">
     <img class="article-icone" src="../images/icones/lanterne.svg" alt="" width="64" height="64">
@@ -68,7 +75,7 @@
 </figure>
 <p>Une fois dans le MMO, le panneau de l’assistant s’affiche en haut à droite. Il se déplace en le tirant par son en-tête et se replie avec le bouton <strong>–</strong>.</p>
 
-<h2>Lire le panneau</h2>
+<h2 id="lire-le-panneau">Lire le panneau</h2>
 <dl class="reglages">
   <dt>L’en-tête</dt>
   <dd>Le voyant est vert quand le bot tourne, rouge en cas d’erreur. À côté, le mode choisi, puis le bouton <strong>Lancer</strong> / <strong>Arrêt</strong>. « hors MMO » s’affiche sur l’écran titre, au Kolizéum et en Tactics : le bot n’y joue jamais.</dd>
@@ -78,17 +85,17 @@
   <dd>Un onglet par mode, plus Entretien, <a href="../wiki/pension.html">Pension</a>, Avancé et Journal. Un petit carré orange signale l’onglet du mode choisi.</dd>
 </dl>
 
-<h2>Choisir un mode et lancer</h2>
+<h2 id="choisir-un-mode-et-lancer">Choisir un mode et lancer</h2>
 <p>Dans l’onglet <strong>Bord</strong>, clique sur un mode : Combat seul, Récolte, Farm, Quêtes, Gladiatrool, Donjon, Songes, Métier ou Séquence. Règle-le dans son onglet, puis appuie sur <kbd>F8</kbd> ou sur <strong>Lancer</strong>. Appuie de nouveau pour arrêter.</p>
 <p><strong>Combat seul</strong> est le mode le plus simple : tu te déplaces et tu engages toi-même, le bot joue chaque combat à ta place. Les autres modes cherchent aussi quoi faire : où récolter, quel groupe attaquer, quelle quête suivre.</p>
 <div class="note">
   <p>Une action faite à la main pendant que le bot tourne (cliquer sur la carte, parler à un PNJ) peut le gêner. Arrête-le avec <kbd>F8</kbd> le temps de jouer, puis relance.</p>
 </div>
 
-<h2>Suivre la session</h2>
+<h2 id="suivre-la-session">Suivre la session</h2>
 <p>Le Bord affiche ton niveau, tes PV, tes kamas et tes Balls, puis la session : XP et kamas par heure (comptés seulement quand le bot tourne), combats gagnés et perdus, récoltes, étapes de quête. Le <strong>bilan</strong> se copie d’un clic (ou <kbd>Alt</kbd> + <kbd>B</kbd>) pour le partager.</p>
 
-<h2>Les raccourcis à connaître</h2>
+<h2 id="les-raccourcis-a-connaitre">Les raccourcis à connaître</h2>
 <table class="touches">
   <tr><th><kbd>F8</kbd></th><td>Lancer ou arrêter le bot</td></tr>
   <tr><th><kbd>F9</kbd></th><td>Masquer ou afficher le panneau</td></tr>
@@ -105,5 +112,7 @@
   <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
 </footer>
 <script src="../site.js"></script>
+<script src="../wiki/recherche-index.js"></script>
+<script src="../recherche.js"></script>
 </body>
 </html>

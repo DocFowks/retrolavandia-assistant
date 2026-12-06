@@ -22,6 +22,12 @@
   <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
 </header>
 <div class="wiki">
+<aside class="cote">
+<form class="recherche" role="search" data-recherche data-base="../">
+  <label class="recherche-label" for="recherche">Chercher dans le wiki</label>
+  <input id="recherche" type="search" placeholder="Chercher… (touche /)" autocomplete="off" spellcheck="false" aria-controls="recherche-resultats" aria-expanded="false">
+  <ul class="recherche-resultats" id="recherche-resultats" data-resultats hidden></ul>
+</form>
 <details class="sommaire" open>
   <summary>Sommaire du wiki</summary>
   <nav aria-label="Wiki">
@@ -54,6 +60,7 @@
     </ul>
   </nav>
 </details>
+</aside>
 <main class="article" id="contenu">
   <header class="article-tete">
     <img class="article-icone" src="../images/icones/maison.svg" alt="" width="64" height="64">
@@ -68,7 +75,7 @@
 </figure>
 <p>La <strong>Pension</strong> est un petit jeu de gestion tranquille, rangé dans son onglet du panneau. Il se nourrit de ce que tu fais en jeu, que le bot tourne ou non. Il ne touche jamais au jeu ni aux décisions du bot : il regarde seulement ce qui se passe.</p>
 
-<h2>Gagner des matériaux</h2>
+<h2 id="gagner-des-materiaux">Gagner des matériaux</h2>
 <p>Chaque action en jeu rapporte un matériau :</p>
 <dl class="reglages">
   <dt>Braises</dt>
@@ -86,7 +93,7 @@
 </dl>
 <p>Chaque capture amène aussi un <strong>pensionnaire</strong> dans l’enclos. Une action faite à la main, bot arrêté, compte <strong>double</strong>.</p>
 
-<h2>Monter les bâtiments</h2>
+<h2 id="monter-les-batiments">Monter les bâtiments</h2>
 <p>Chaque niveau de bâtiment coûte des matériaux et de la <strong>Lavande</strong>. Les bâtiments produisent cette Lavande en continu, même jeu fermé. Le prix monte à chaque niveau.</p>
 <dl class="reglages">
   <dt>Feu de camp (Braises)</dt>
@@ -105,7 +112,7 @@
   <dd>Multiplie toute la production (×1,2 par niveau).</dd>
 </dl>
 
-<h2>Les commandes du jour</h2>
+<h2 id="les-commandes-du-jour">Les commandes du jour</h2>
 <p>Chaque jour, trois commandes te proposent de varier tes activités : gagner des combats, récolter, fabriquer, capturer, gagner des jetons, réussir des défis, repérer un rare ou franchir des étages de Songe. Chacune rapporte de la Lavande, avec un bonus quand les trois sont faites.</p>
 
 <h2 id="themes">Les thèmes du panneau</h2>
@@ -135,5 +142,7 @@
   <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
 </footer>
 <script src="../site.js"></script>
+<script src="../wiki/recherche-index.js"></script>
+<script src="../recherche.js"></script>
 </body>
 </html>
