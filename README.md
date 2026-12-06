@@ -33,6 +33,8 @@ node --test test/construire.test.js test/publier.test.js test/recherche.test.js
 
 Dans les fragments, `href="@combat#ravitaillement"` vise une page du wiki et `@/images/…` un
 fichier du site ; les tests vérifient que chaque lien, ancre et image existe.
+Chaque titre h2/h3 reçoit une ancre à la construction, et `wiki/recherche-index.js` (généré) liste
+le texte de chaque section pour la barre de recherche du wiki (`recherche.js`, sans serveur).
 Les captures chargent les vrais scripts du panneau avec les données de
 `captures/donnees-exemple.js` : à relancer quand le panneau change.
 Polices : Pixelify Sans et Atkinson Hyperlegible (licence SIL OFL), hébergées dans `polices/`.
