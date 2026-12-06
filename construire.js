@@ -42,6 +42,7 @@ const GROUPES = [
     titre: 'Réglages et outils',
     pages: [
       { id: 'entretien', titre: 'Entretien et équipe', icone: 'coffre', resume: 'Almanax, coffre, HDV, équipe et sorts.' },
+      { id: 'pension', titre: 'Pension et thèmes', icone: 'maison', resume: 'Le petit jeu du panneau et ses thèmes.' },
       { id: 'avance', titre: 'Réglages avancés', icone: 'engrenage', resume: 'IA de combat, garde-fous, alertes, profils.' },
       { id: 'journal', titre: 'Journal et situations', icone: 'livre', resume: 'Lire ce que fait le bot et signaler une erreur.' },
       { id: 'claude-code', titre: 'Claude Code', icone: 'bulle', resume: 'Piloter et corriger le bot avec une IA.' },

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pension et thèmes — Wiki RL Assistant</title>
+<meta name="description" content="Le petit jeu du panneau et ses thèmes.">
+<meta name="theme-color" content="#0d0817">
+<link rel="icon" href="../icon128.png">
+<link rel="preload" href="../polices/pixelify-sans-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../polices/polices.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="page-wiki">
+<header class="barre">
+  <a class="marque" href="../index.html"><img src="../images/icones/lanterne.svg" alt="" width="28" height="28">RL Assistant</a>
+  <nav class="barre-liens" aria-label="Site">
+    <a href="../index.html#installer">Installer</a>
+    <a href="../wiki/index.html" aria-current="page">Wiki</a>
+    <a href="#" data-versions>Versions</a>
+  </nav>
+  <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
+</header>
+<div class="wiki">
+<details class="sommaire" open>
+  <summary>Sommaire du wiki</summary>
+  <nav aria-label="Wiki">
+    <a class="sommaire-accueil" href="../wiki/index.html">Accueil du wiki</a>
+    <p class="sommaire-groupe">Commencer</p>
+    <ul>
+      <li><a href="../wiki/installer.html"><img src="../images/icones/telecharger.svg" alt="" width="20" height="20">Installer et mettre à jour</a></li>
+      <li><a href="../wiki/premiers-pas.html"><img src="../images/icones/lanterne.svg" alt="" width="20" height="20">Premiers pas</a></li>
+    </ul>
+    <p class="sommaire-groupe">Les modes</p>
+    <ul>
+      <li><a href="../wiki/combat.html"><img src="../images/icones/epee.svg" alt="" width="20" height="20">Combat</a></li>
+      <li><a href="../wiki/recolte.html"><img src="../images/icones/pousse.svg" alt="" width="20" height="20">Récolte</a></li>
+      <li><a href="../wiki/farm.html"><img src="../images/icones/etoile.svg" alt="" width="20" height="20">Farm</a></li>
+      <li><a href="../wiki/quetes.html"><img src="../images/icones/parchemin.svg" alt="" width="20" height="20">Quêtes</a></li>
+      <li><a href="../wiki/donjons.html"><img src="../images/icones/cle.svg" alt="" width="20" height="20">Donjons</a></li>
+      <li><a href="../wiki/songes.html"><img src="../images/icones/lune.svg" alt="" width="20" height="20">Songes infinis</a></li>
+      <li><a href="../wiki/gladiatrool.html"><img src="../images/icones/bouclier.svg" alt="" width="20" height="20">Gladiatrool</a></li>
+      <li><a href="../wiki/metiers.html"><img src="../images/icones/marteau.svg" alt="" width="20" height="20">Métiers</a></li>
+      <li><a href="../wiki/sequence.html"><img src="../images/icones/sequence.svg" alt="" width="20" height="20">Séquence</a></li>
+    </ul>
+    <p class="sommaire-groupe">Réglages et outils</p>
+    <ul>
+      <li><a href="../wiki/entretien.html"><img src="../images/icones/coffre.svg" alt="" width="20" height="20">Entretien et équipe</a></li>
+      <li><a href="../wiki/pension.html" aria-current="page"><img src="../images/icones/maison.svg" alt="" width="20" height="20">Pension et thèmes</a></li>
+      <li><a href="../wiki/avance.html"><img src="../images/icones/engrenage.svg" alt="" width="20" height="20">Réglages avancés</a></li>
+      <li><a href="../wiki/journal.html"><img src="../images/icones/livre.svg" alt="" width="20" height="20">Journal et situations</a></li>
+      <li><a href="../wiki/claude-code.html"><img src="../images/icones/bulle.svg" alt="" width="20" height="20">Claude Code</a></li>
+      <li><a href="../wiki/depannage.html"><img src="../images/icones/aide.svg" alt="" width="20" height="20">Dépannage</a></li>
+    </ul>
+  </nav>
+</details>
+<main class="article" id="contenu">
+  <header class="article-tete">
+    <img class="article-icone" src="../images/icones/maison.svg" alt="" width="64" height="64">
+    <div>
+      <h1>Pension et thèmes</h1>
+      <p class="article-resume">Le petit jeu du panneau et ses thèmes.</p>
+    </div>
+  </header>
+<figure class="capture cadre">
+  <img src="../images/panneau/pension.png" width="384" height="600" alt="Onglet Pension : Lavande, production, matériaux, bâtiments et commandes du jour.">
+  <figcaption>L’onglet Pension : ta Lavande, tes matériaux et tes bâtiments.</figcaption>
+</figure>
+<p>La <strong>Pension</strong> est un petit jeu de gestion tranquille, rangé dans son onglet du panneau. Il se nourrit de ce que tu fais en jeu, que le bot tourne ou non. Il ne touche jamais au jeu ni aux décisions du bot : il regarde seulement ce qui se passe.</p>
+
+<h2>Gagner des matériaux</h2>
+<p>Chaque action en jeu rapporte un matériau :</p>
+<dl class="reglages">
+  <dt>Braises</dt>
+  <dd>Un combat gagné.</dd>
+  <dt>Fibres</dt>
+  <dd>Une récolte.</dd>
+  <dt>Outils</dt>
+  <dd>Une fabrication.</dd>
+  <dt>Lauriers</dt>
+  <dd>Un jeton de Gladiatrool gagné.</dd>
+  <dt>Lucioles</dt>
+  <dd>Un Pokémon rare repéré.</dd>
+  <dt>Éclats</dt>
+  <dd>Un défi réussi, un étage de Songe, un donjon ou une offrande Almanax.</dd>
+</dl>
+<p>Chaque capture amène aussi un <strong>pensionnaire</strong> dans l’enclos. Une action faite à la main, bot arrêté, compte <strong>double</strong>.</p>
+
+<h2>Monter les bâtiments</h2>
+<p>Chaque niveau de bâtiment coûte des matériaux et de la <strong>Lavande</strong>. Les bâtiments produisent cette Lavande en continu, même jeu fermé. Le prix monte à chaque niveau.</p>
+<dl class="reglages">
+  <dt>Feu de camp (Braises)</dt>
+  <dd>6 Lavande par heure et par niveau.</dd>
+  <dt>Potager (Fibres)</dt>
+  <dd>+15 % de production par niveau.</dd>
+  <dt>Établi (Outils)</dt>
+  <dd>-5 % sur le coût des bâtiments par niveau.</dd>
+  <dt>Enclos (Outils)</dt>
+  <dd>Des places pour les pensionnaires, qui rapportent 2 Lavande par heure chacun.</dd>
+  <dt>Tableau d’honneur (Lauriers)</dt>
+  <dd>+20 % sur les récompenses des commandes par niveau, et des titres affichés au survol du nom du panneau.</dd>
+  <dt>Lanterne (Lucioles)</dt>
+  <dd>Le nombre d’heures d’absence qui produisent quand même : 4 heures, plus 4 par niveau.</dd>
+  <dt>Autel (Éclats)</dt>
+  <dd>Multiplie toute la production (×1,2 par niveau).</dd>
+</dl>
+
+<h2>Les commandes du jour</h2>
+<p>Chaque jour, trois commandes te proposent de varier tes activités : gagner des combats, récolter, fabriquer, capturer, gagner des jetons, réussir des défis, repérer un rare ou franchir des étages de Songe. Chacune rapporte de la Lavande, avec un bonus quand les trois sont faites.</p>
+
+<h2 id="themes">Les thèmes du panneau</h2>
+<p>La Lavande achète des thèmes. Un thème ne change pas que les couleurs : il change toute la façon de naviguer dans le panneau.</p>
+<dl class="reglages">
+  <dt>Atelier (offert)</dt>
+  <dd>Le panneau d’origine, avec le rail d’onglets à gauche.</dd>
+  <dt>Grimoire (120 Lavande)</dt>
+  <dd>Un livre : on tourne les pages avec ‹ et ›, ou on passe par le sommaire.</dd>
+  <dt>Terminal (350 Lavande)</dt>
+  <dd>Une console : tape le nom ou le numéro d’un onglet à l’invite (« farm », « 3 »). « + » et « - » passent à l’onglet suivant ou précédent, « lancer » démarre ou arrête le bot.</dd>
+  <dt>Jardin (800 Lavande)</dt>
+  <dd>Un écran d’accueil en tuiles : chaque tuile ouvre un onglet, « ‹ » ramène à l’accueil.</dd>
+  <dt>Vitrail (1 800 Lavande)</dt>
+  <dd>Un dock d’icônes en bas, avec le nom de l’onglet en bannière.</dd>
+</dl>
+<p>Un thème acheté le reste : tu peux revenir à l’Atelier et changer d’avis quand tu veux, depuis l’onglet Pension.</p>
+<div class="note">
+  <p>La Pension est gardée dans le navigateur. Elle ne passe pas d’un navigateur ou d’un ordinateur à l’autre.</p>
+</div>
+<nav class="voisins" aria-label="Pages voisines"><a class="voisin voisin-prec" href="../wiki/entretien.html"><span>Page précédente</span>Entretien et équipe</a><a class="voisin voisin-suiv" href="../wiki/avance.html"><span>Page suivante</span>Réglages avancés</a></nav>
+</main>
+</div>
+<footer class="pied">
+  <p>Retro Lavandia Assistant est un projet de fan, sans lien avec les créateurs de Retro Lavandia.
+    Les icônes et les nuages sont dessinés pour ce site.</p>
+  <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

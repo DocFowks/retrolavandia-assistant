@@ -172,6 +172,41 @@
   RLBot.log?.clear?.();
   for (const [lvl, msg] of lines) RLBot.log?.[lvl]?.(msg);
 
+  // --- Pension (lue dans le stockage du navigateur au premier affichage) ---------------
+  const day = new Date(now).toISOString().slice(0, 10);
+  try {
+    localStorage.setItem('rlbot_pension_v1', JSON.stringify({
+      v: 1,
+      res: { braise: 14, fibre: 31, outil: 6, laurier: 9, luciole: 2, eclat: 7 },
+      lavande: 412,
+      lavandeTotal: 1630,
+      buildings: { feu: 6, potager: 3, etabli: 2, enclos: 2, tableau: 3, lanterne: 1, autel: 1 },
+      residents: ['gengar', 'electrode', 'persian', 'arbok', 'fearow', 'eevee'].map((species, i) => ({ species, at: now - i * 3600000 })),
+      species: { gengar: 1, electrode: 1, persian: 1, arbok: 1, fearow: 1, eevee: 1 },
+      totals: { fight: 182, harvest: 96, craft: 14, capture: 6, token: 40, challenge: 22 },
+      manual: 18,
+      orders: {
+        day,
+        list: [
+          { kind: 'fight', need: 12, got: 12, done: true },
+          { kind: 'harvest', need: 20, got: 13, done: false },
+          { kind: 'token', need: 10, got: 4, done: false },
+        ],
+        bonus: false,
+      },
+      stamps: [],
+      skins: { owned: ['atelier', 'grimoire'], active: 'atelier' },
+      feed: [
+        { at: now - 60000, text: '+1 braise (combat gagné)' },
+        { at: now - 240000, text: '+2 fibres (récolte, à la main)' },
+      ],
+      lastTick: now,
+      lastAway: null,
+    }));
+  } catch {
+    // stockage indisponible : la Pension s'affiche vide
+  }
+
   RLBot.config.mode = RLBot.CONST.MODES.QUEST;
   RLBot.config.minimized = false;
   RLBot.config.dungeonId = 'dragoeuf';

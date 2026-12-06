@@ -24,7 +24,7 @@ const CAPTURES = [
   ['gladia'], ['gladia', 'Réglages'], ['dungeon'], ['dungeon', 'Songes infinis'], ['craft'],
   ['upkeep'], ['upkeep', 'Hôtel des Ventes'],
   ['pro'], ['pro', 'Séquence'], ['pro', 'Garde-fous'], ['pro', 'Alertes'], ['pro', 'Claude Code'],
-  ['pro', 'Raccourcis clavier'], ['logs'],
+  ['pro', 'Raccourcis clavier'], ['pension'], ['logs'],
 ];
 
 /** Pur : nom de fichier d'une capture (« pro-claude-code »). */
