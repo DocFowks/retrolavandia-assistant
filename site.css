@@ -380,6 +380,9 @@ li::marker { color: var(--turquoise); }
 
 /* Capture flottante à droite du texte */
 .capture { float: right; clear: right; width: 340px; margin: 6px 0 26px 36px; }
+.capture.grande { float: none; clear: both; width: auto; max-width: 812px; margin: 14px 0 30px; }
+.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; clear: both; margin: 14px 0 30px; }
+.galerie .capture { float: none; width: auto; margin: 0; }
 .capture figcaption { font-size: 14px; color: var(--brume); line-height: 1.4; background: var(--nuit); margin: 6px -6px -6px; padding: 10px 2px 4px; }
 .article::after { content: ''; display: block; clear: both; }
 .efface { clear: both; }

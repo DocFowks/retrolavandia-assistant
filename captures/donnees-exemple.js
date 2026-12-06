@@ -195,7 +195,8 @@
         bonus: false,
       },
       stamps: [],
-      skins: { owned: ['atelier', 'grimoire'], active: 'atelier' },
+      skins: { owned: ['atelier', 'grimoire', 'terminal', 'jardin', 'vitrail'], active: 'atelier' },
+      cosmetics: { owned: ['s-clochettes', 'w-lucioles', 'c-pompon'], tint: {}, sound: 's-clochettes', fx: null, weather: null, pet: null, volume: 0.6 },
       feed: [
         { at: now - 60000, text: '+1 braise (combat gagné)' },
         { at: now - 240000, text: '+2 fibres (récolte, à la main)' },
@@ -209,6 +210,9 @@
 
   RLBot.config.mode = RLBot.CONST.MODES.QUEST;
   RLBot.config.minimized = false;
+  RLBot.config.panelSize = 'compact';
+  RLBot.config.goalItem = 'Dofus Cawotte';
+  RLBot.config.goalCount = 3;
   RLBot.config.dungeonId = 'dragoeuf';
   RLBot.config.dungeonEntry = 'pay';
   RLBot.config.craftJob = 'artisan';

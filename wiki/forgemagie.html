@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forgemagie — Wiki RL Assistant</title>
+<meta name="description" content="Tenter un exotique sur un équipement.">
+<meta name="theme-color" content="#0d0817">
+<link rel="icon" href="../icon128.png">
+<link rel="preload" href="../polices/pixelify-sans-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../polices/polices.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="page-wiki">
+<header class="barre">
+  <a class="marque" href="../index.html"><img src="../images/icones/lanterne.svg" alt="" width="28" height="28">RL Assistant</a>
+  <nav class="barre-liens" aria-label="Site">
+    <a href="../index.html#installer">Installer</a>
+    <a href="../wiki/index.html" aria-current="page">Wiki</a>
+    <a href="#" data-versions>Versions</a>
+  </nav>
+  <a class="bouton bouton-petit" href="#" data-telecharger>Télécharger</a>
+</header>
+<div class="wiki">
+<aside class="cote">
+<form class="recherche" role="search" data-recherche data-base="../">
+  <label class="recherche-label" for="recherche">Chercher dans le wiki</label>
+  <input id="recherche" type="search" placeholder="Chercher… (touche /)" autocomplete="off" spellcheck="false" aria-controls="recherche-resultats" aria-expanded="false">
+  <ul class="recherche-resultats" id="recherche-resultats" data-resultats hidden></ul>
+</form>
+<details class="sommaire" open>
+  <summary>Sommaire du wiki</summary>
+  <nav aria-label="Wiki">
+    <a class="sommaire-accueil" href="../wiki/index.html">Accueil du wiki</a>
+    <p class="sommaire-groupe">Commencer</p>
+    <ul>
+      <li><a href="../wiki/installer.html"><img src="../images/icones/telecharger.svg" alt="" width="20" height="20">Installer et mettre à jour</a></li>
+      <li><a href="../wiki/premiers-pas.html"><img src="../images/icones/lanterne.svg" alt="" width="20" height="20">Premiers pas</a></li>
+    </ul>
+    <p class="sommaire-groupe">Les modes</p>
+    <ul>
+      <li><a href="../wiki/combat.html"><img src="../images/icones/epee.svg" alt="" width="20" height="20">Combat</a></li>
+      <li><a href="../wiki/recolte.html"><img src="../images/icones/pousse.svg" alt="" width="20" height="20">Récolte</a></li>
+      <li><a href="../wiki/farm.html"><img src="../images/icones/etoile.svg" alt="" width="20" height="20">Farm</a></li>
+      <li><a href="../wiki/quetes.html"><img src="../images/icones/parchemin.svg" alt="" width="20" height="20">Quêtes</a></li>
+      <li><a href="../wiki/donjons.html"><img src="../images/icones/cle.svg" alt="" width="20" height="20">Donjons</a></li>
+      <li><a href="../wiki/songes.html"><img src="../images/icones/lune.svg" alt="" width="20" height="20">Songes infinis</a></li>
+      <li><a href="../wiki/gladiatrool.html"><img src="../images/icones/bouclier.svg" alt="" width="20" height="20">Gladiatrool</a></li>
+      <li><a href="../wiki/metiers.html"><img src="../images/icones/marteau.svg" alt="" width="20" height="20">Métiers</a></li>
+      <li><a href="../wiki/forgemagie.html" aria-current="page"><img src="../images/icones/enclume.svg" alt="" width="20" height="20">Forgemagie</a></li>
+      <li><a href="../wiki/sequence.html"><img src="../images/icones/sequence.svg" alt="" width="20" height="20">Séquence</a></li>
+    </ul>
+    <p class="sommaire-groupe">Réglages et outils</p>
+    <ul>
+      <li><a href="../wiki/entretien.html"><img src="../images/icones/coffre.svg" alt="" width="20" height="20">Entretien et équipe</a></li>
+      <li><a href="../wiki/pension.html"><img src="../images/icones/maison.svg" alt="" width="20" height="20">Pension et thèmes</a></li>
+      <li><a href="../wiki/avance.html"><img src="../images/icones/engrenage.svg" alt="" width="20" height="20">Réglages avancés</a></li>
+      <li><a href="../wiki/journal.html"><img src="../images/icones/livre.svg" alt="" width="20" height="20">Journal et situations</a></li>
+      <li><a href="../wiki/claude-code.html"><img src="../images/icones/bulle.svg" alt="" width="20" height="20">Claude Code</a></li>
+      <li><a href="../wiki/depannage.html"><img src="../images/icones/aide.svg" alt="" width="20" height="20">Dépannage</a></li>
+    </ul>
+  </nav>
+</details>
+</aside>
+<main class="article" id="contenu">
+  <header class="article-tete">
+    <img class="article-icone" src="../images/icones/enclume.svg" alt="" width="64" height="64">
+    <div>
+      <h1>Forgemagie</h1>
+      <p class="article-resume">Tenter un exotique sur un équipement.</p>
+    </div>
+  </header>
+<p>En mode <strong>Forgemagie</strong>, le bot tente un <strong>exotique</strong> sur un équipement de ton choix, essai après essai, en remontant les lignes qui tombent. Il s’arrête dès que l’objet est comme tu le veux, ou dès qu’une rune manque.</p>
+
+<h2 id="choisir-l-objet-et-l-objectif">Choisir l’objet et l’objectif</h2>
+<p>Ouvre l’onglet <strong>Forgemagie</strong>. Il montre en grille les équipements forgemageables de ton sac, avec leur image et leur niveau. Clique sur celui à travailler. Un objet porté n’apparaît pas dans la grille : retire-le d’abord.</p>
+<dl class="reglages">
+  <dt>Exotique voulu</dt>
+  <dd>La caractéristique à ajouter (PA, PM, Portée…), parmi celles que l’objet n’a pas déjà. « Aucun » se contente de remonter les lignes.</dd>
+  <dt>Minimum de chaque ligne</dt>
+  <dd>Pour chaque ligne de l’objet : sa valeur actuelle, son jet, et le minimum à garder. Par défaut, le minimum est la valeur actuelle ; le bouton <strong>Minimums = valeurs actuelles</strong> y revient.</dd>
+  <dt>Essais max</dt>
+  <dd>Le bot s’arrête après ce nombre d’essais. 0 : sans limite.</dd>
+</dl>
+<p>La section <strong>Runes</strong> liste les runes utiles à l’objectif, avec ce que tu as dans le sac et au coffre. Celles qui manquent sont en rouge.</p>
+
+<h2 id="le-deroule">Le déroulé</h2>
+<ol>
+  <li>Le bot va à l’atelier de forgemagie qui correspond à l’objet (coiffes et capes, amulettes et anneaux, ceintures et bottes, boucliers, armes) et se place juste à côté, sur la même carte.</li>
+  <li>Si une ligne est sous son minimum, il la remonte d’abord, avec la plus petite rune qui suffit.</li>
+  <li>Sinon, il tente la rune de l’exotique, environ trois fois par seconde.</li>
+  <li>Avant chaque essai, il demande au jeu si l’essai est permis (niveau du métier, plafond de la ligne).</li>
+</ol>
+
+<h2 id="quand-il-s-arrete">Quand il s’arrête</h2>
+<ul>
+  <li>L’exotique est passé et toutes les lignes sont à leur minimum : c’est gagné, une alerte « objectif » le signale.</li>
+  <li>Une rune manque : le bot dit laquelle.</li>
+  <li>Un autre exotique est déjà sur l’objet.</li>
+  <li>Le jeu refuse l’essai, ou trois essais de suite échouent côté serveur.</li>
+  <li>Le nombre d’essais max est atteint.</li>
+</ul>
+
+<h2 id="le-suivi">Le suivi</h2>
+<p>L’onglet compte les essais d’exotique, les succès, les essais neutres et les échecs. Il affiche le puits de l’objet, les chances du prochain essai, et les derniers essais avec la rune utilisée et ce qui a bougé (« +1 PA, −3 Force »).</p>
+<div class="note">
+  <p>La forgemagie consomme des runes à chaque essai, réussi ou non. Commence avec un petit nombre d’essais max pour voir comment l’objet réagit.</p>
+</div>
+<nav class="voisins" aria-label="Pages voisines"><a class="voisin voisin-prec" href="../wiki/metiers.html"><span>Page précédente</span>Métiers</a><a class="voisin voisin-suiv" href="../wiki/sequence.html"><span>Page suivante</span>Séquence</a></nav>
+</main>
+</div>
+<footer class="pied">
+  <p>Retro Lavandia Assistant est un projet de fan, sans lien avec les créateurs de Retro Lavandia.
+    Les icônes et les nuages sont dessinés pour ce site.</p>
+  <p><a href="../wiki/index.html">Wiki</a> <a href="#" data-versions>Toutes les versions</a></p>
+</footer>
+<script src="../site.js"></script>
+<script src="../wiki/recherche-index.js"></script>
+<script src="../recherche.js"></script>
+</body>
+</html>

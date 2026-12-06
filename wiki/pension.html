@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pension et thèmes — Wiki RL Assistant</title>
-<meta name="description" content="Le petit jeu du panneau et ses thèmes.">
+<meta name="description" content="Le petit jeu du panneau, ses thèmes et ses récompenses.">
 <meta name="theme-color" content="#0d0817">
 <link rel="icon" href="../icon128.png">
 <link rel="preload" href="../polices/pixelify-sans-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -47,6 +47,7 @@
       <li><a href="../wiki/songes.html"><img src="../images/icones/lune.svg" alt="" width="20" height="20">Songes infinis</a></li>
       <li><a href="../wiki/gladiatrool.html"><img src="../images/icones/bouclier.svg" alt="" width="20" height="20">Gladiatrool</a></li>
       <li><a href="../wiki/metiers.html"><img src="../images/icones/marteau.svg" alt="" width="20" height="20">Métiers</a></li>
+      <li><a href="../wiki/forgemagie.html"><img src="../images/icones/enclume.svg" alt="" width="20" height="20">Forgemagie</a></li>
       <li><a href="../wiki/sequence.html"><img src="../images/icones/sequence.svg" alt="" width="20" height="20">Séquence</a></li>
     </ul>
     <p class="sommaire-groupe">Réglages et outils</p>
@@ -66,7 +67,7 @@
     <img class="article-icone" src="../images/icones/maison.svg" alt="" width="64" height="64">
     <div>
       <h1>Pension et thèmes</h1>
-      <p class="article-resume">Le petit jeu du panneau et ses thèmes.</p>
+      <p class="article-resume">Le petit jeu du panneau, ses thèmes et ses récompenses.</p>
     </div>
   </header>
 <figure class="capture cadre">
@@ -116,20 +117,57 @@
 <p>Chaque jour, trois commandes te proposent de varier tes activités : gagner des combats, récolter, fabriquer, capturer, gagner des jetons, réussir des défis, repérer un rare ou franchir des étages de Songe. Chacune rapporte de la Lavande, avec un bonus quand les trois sont faites.</p>
 
 <h2 id="themes">Les thèmes du panneau</h2>
-<p>La Lavande achète des thèmes. Un thème ne change pas que les couleurs : il change toute la façon de naviguer dans le panneau.</p>
+<p>La Lavande achète des thèmes. Un thème ne change pas que les couleurs : il change toute la façon de naviguer dans le panneau. Chacun a une mise en page compacte et une mise en page large (voir <a href="../wiki/premiers-pas.html#taille">la taille du panneau</a>).</p>
 <dl class="reglages">
   <dt>Atelier (offert)</dt>
-  <dd>Le panneau d’origine, avec le rail d’onglets à gauche.</dd>
+  <dd>Le rail d’onglets à gauche, avec des icônes en taille large ; les outils sont rangés en bas.</dd>
   <dt>Grimoire (120 Lavande)</dt>
-  <dd>Un livre : on tourne les pages avec ‹ et ›, ou on passe par le sommaire.</dd>
+  <dd>Un livre ouvert : le sommaire à gauche, avec une note en marge de chaque chapitre (« à l’arrêt », « 412 lavande »), le chapitre à droite. On tourne les pages avec ‹ et ›.</dd>
   <dt>Terminal (350 Lavande)</dt>
-  <dd>Une console : tape le nom ou le numéro d’un onglet à l’invite (« farm », « 3 »). « + » et « - » passent à l’onglet suivant ou précédent, « lancer » démarre ou arrête le bot.</dd>
+  <dd>Une console : les onglets en liste, les dernières lignes du journal qui défilent, et l’invite où taper le nom ou le numéro d’un onglet (« farm », « 3 »). « + » et « - » passent à l’onglet suivant ou précédent, « lancer » démarre ou arrête le bot.</dd>
   <dt>Jardin (800 Lavande)</dt>
-  <dd>Un écran d’accueil en tuiles : chaque tuile ouvre un onglet, « ‹ » ramène à l’accueil.</dd>
+  <dd>Un écran d’accueil en tuiles qui disent ce qui se passe (« 46 victoires », « 137 récoltes ») ; une fois un onglet ouvert, les tuiles restent en bande à gauche.</dd>
   <dt>Vitrail (1 800 Lavande)</dt>
-  <dd>Un dock d’icônes en bas, avec le nom de l’onglet en bannière.</dd>
+  <dd>Une verrière : grande bannière, chaque section sertie comme un panneau de verre, et un dock d’icônes en bas.</dd>
 </dl>
+<div class="galerie">
+  <figure class="capture cadre">
+    <img src="../images/panneau/grand-grimoire.png" width="812" height="712" alt="Thème Grimoire en taille large : sommaire à gauche, chapitre Quêtes à droite.">
+    <figcaption>Grimoire.</figcaption>
+  </figure>
+  <figure class="capture cadre">
+    <img src="../images/panneau/grand-terminal.png" width="812" height="712" alt="Thème Terminal en taille large : liste des onglets, onglet Combat, journal et invite.">
+    <figcaption>Terminal.</figcaption>
+  </figure>
+  <figure class="capture cadre">
+    <img src="../images/panneau/grand-jardin.png" width="812" height="712" alt="Thème Jardin : tuiles de chaque onglet avec ce qui s’y passe.">
+    <figcaption>Jardin.</figcaption>
+  </figure>
+  <figure class="capture cadre">
+    <img src="../images/panneau/grand-vitrail.png" width="812" height="712" alt="Thème Vitrail : bannière Pension, sections serties et dock d’icônes.">
+    <figcaption>Vitrail, sur l’onglet Pension.</figcaption>
+  </figure>
+</div>
 <p>Un thème acheté le reste : tu peux revenir à l’Atelier et changer d’avis quand tu veux, depuis l’onglet Pension.</p>
+
+<h2 id="boutique">La boutique de récompenses</h2>
+<p>La Lavande achète aussi des récompenses pour le panneau. Chacune a un bouton <strong>Essayer</strong> qui la montre ou la fait entendre quelques secondes, avant même de l’acheter. Une récompense achetée se met en place aussitôt ; recliquer dessus la retire.</p>
+<dl class="reglages">
+  <dt>Teintes (90 à 450 Lavande)</dt>
+  <dd>Deux par thème : Aube et Givre pour l’Atelier, Vélin (clair) et Reliure pourpre pour le Grimoire, Phosphore ambre et Glace pour le Terminal, Menthe et Pêche pour le Jardin, Rosace et Émeraude pour le Vitrail.</dd>
+  <dt>Sons (150 à 650 Lavande)</dt>
+  <dd>Clochettes, Boîte à musique, Puce 8 bits ou Carillon du soir : une petite mélodie pour un combat gagné, une capture, un Dofus, un objectif atteint ou un arrêt. Le volume se règle dans la boutique.</dd>
+  <dt>Effets (200 à 900 Lavande)</dt>
+  <dd>Pétales de lavande, Étincelles de forge ou Feux d’artifice, lancés depuis le panneau sur les grands moments.</dd>
+  <dt>Ambiances (250 à 400 Lavande)</dt>
+  <dd>Lucioles, Pluie de lavande, Neige ou Braises, discrètes, dans l’en-tête du panneau.</dd>
+  <dt>Compagnons (500 à 1 500 Lavande)</dt>
+  <dd>Pompon, Mèche, Grelot ou Brindille se promènent sur le bord du panneau. Ils sautent à chaque victoire, tourbillonnent pour un Dofus et s’endorment quand le bot est arrêté.</dd>
+</dl>
+<p id="retours">Sans rien acheter, le panneau affiche déjà une notification et fait briller son voyant pour une capture, un rare repéré, un donjon terminé, un Dofus obtenu, un objectif atteint ou un arrêt du bot.</p>
+<div class="note">
+  <p>Les animations s’arrêtent quand le panneau est caché ou replié, et quand Windows demande de réduire les animations.</p>
+</div>
 <div class="note">
   <p>La Pension est gardée dans le navigateur. Elle ne passe pas d’un navigateur ou d’un ordinateur à l’autre.</p>
 </div>

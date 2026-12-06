@@ -37,6 +37,7 @@ const GROUPES = [
       { id: 'songes', titre: 'Songes infinis', icone: 'lune', resume: 'Portails, faveurs et marché du Gobelin.' },
       { id: 'gladiatrool', titre: 'Gladiatrool', icone: 'bouclier', resume: 'Paliers, Incarnation, toniques et jetons.' },
       { id: 'metiers', titre: 'Métiers', icone: 'marteau', resume: 'Fabriquer chez le maître du métier.' },
+      { id: 'forgemagie', titre: 'Forgemagie', icone: 'enclume', resume: 'Tenter un exotique sur un équipement.' },
       { id: 'sequence', titre: 'Séquence', icone: 'sequence', resume: 'Enchaîner plusieurs modes tout seul.' },
     ],
   },
@@ -44,7 +45,7 @@ const GROUPES = [
     titre: 'Réglages et outils',
     pages: [
       { id: 'entretien', titre: 'Entretien et équipe', icone: 'coffre', resume: 'Almanax, coffre, HDV, équipe et sorts.' },
-      { id: 'pension', titre: 'Pension et thèmes', icone: 'maison', resume: 'Le petit jeu du panneau et ses thèmes.' },
+      { id: 'pension', titre: 'Pension et thèmes', icone: 'maison', resume: 'Le petit jeu du panneau, ses thèmes et ses récompenses.' },
       { id: 'avance', titre: 'Réglages avancés', icone: 'engrenage', resume: 'IA de combat, garde-fous, alertes, profils.' },
       { id: 'journal', titre: 'Journal et situations', icone: 'livre', resume: 'Lire ce que fait le bot et signaler une erreur.' },
       { id: 'claude-code', titre: 'Claude Code', icone: 'bulle', resume: 'Piloter et corriger le bot avec une IA.' },

@@ -24,8 +24,23 @@ const CAPTURES = [
   ['gladia'], ['gladia', 'Réglages'], ['dungeon'], ['dungeon', 'Songes infinis'], ['craft'],
   ['upkeep'], ['upkeep', 'Hôtel des Ventes'],
   ['pro'], ['pro', 'Séquence'], ['pro', 'Garde-fous'], ['pro', 'Alertes'], ['pro', 'Claude Code'],
-  ['pro', 'Raccourcis clavier'], ['pension'], ['logs'],
+  ['pro', 'Raccourcis clavier'], ['pension'], ['pension', 'Teintes'], ['logs'],
 ];
+
+/**
+ * Grand format : nom du fichier, onglet (vide = écran d'accueil du thème), thème. Le panneau
+ * est pris en taille « large » (780 × 680).
+ */
+const GRANDES = [
+  ['grand-atelier', 'home', 'atelier'],
+  ['grand-grimoire', 'quests', 'grimoire'],
+  ['grand-terminal', 'combat', 'terminal'],
+  ['grand-jardin', '', 'jardin'],
+  ['grand-vitrail', 'pension', 'vitrail'],
+];
+const GRAND_W = 812;
+const GRAND_H = 712;
+const GRAND_SCALE = 1.5;
 
 /** Pur : nom de fichier d'une capture (« pro-claude-code »). */
 function captureName(tab, section) {
@@ -78,9 +93,12 @@ ${tags}
 <script src="${sample}"></script>
 <script>
   try {
+    const [tab, section, skin, size] = decodeURIComponent(location.hash.slice(1)).split('~');
+    if (skin) RLBot.pension.get().skins.active = skin;
+    if (size) RLBot.config.panelSize = size;
+    RLBot.goals?.tick?.(RLBot.bridge, RLBot.config, Date.now());
     RLBot.ui.init();
-    const [tab, section] = decodeURIComponent(location.hash.slice(1)).split('~');
-    const btn = tab && document.querySelector('#rlbot-panel .rlb-rail [data-tab="' + tab + '"]');
+    const btn = tab && document.querySelector('#rlbot-panel [data-tab="' + tab + '"]');
     if (btn) btn.click();
     if (section) {
       const body = document.querySelector('#rlbot-panel .rlb-body');
@@ -126,21 +144,22 @@ function main() {
   const common = ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
     `--user-data-dir=${path.join(tmp, 'profil')}`, '--virtual-time-budget=3000'];
   try {
-    for (const [tab, section] of CAPTURES) {
-      const name = captureName(tab, section);
-      const target = `${pathToFileURL(page).href}#${encodeURIComponent(section ? `${tab}~${section}` : tab)}`;
-      const dom = execFileSync(browser, [...common, '--dump-dom', target], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const shoot = (name, hash, w, h, scale) => {
+      const target = `${pathToFileURL(page).href}#${encodeURIComponent(hash)}`;
+      const dom = execFileSync(browser, [...common, `--window-size=${w},${h}`, '--dump-dom', target], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
       const err = dom.match(/<pre id="erreurs" data-erreur="1">([\s\S]*?)<\/pre>/);
       if (err) fail(`capture ${name} : ${err[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')}`);
       const file = path.join(outDir, `${name}.png`);
-      execFileSync(browser, [...common, `--window-size=${WIDTH},${HEIGHT}`, `--force-device-scale-factor=${SCALE}`,
+      execFileSync(browser, [...common, `--window-size=${w},${h}`, `--force-device-scale-factor=${scale}`,
         `--screenshot=${file}`, target], { stdio: 'ignore' });
       console.log(`${name.padEnd(24)} → ${path.relative(process.cwd(), file)}`);
-    }
+    };
+    for (const [tab, section] of CAPTURES) shoot(captureName(tab, section), `${tab}~${section || ''}~~compact`, WIDTH, HEIGHT, SCALE);
+    for (const [name, tab, skin] of GRANDES) shoot(name, `${tab}~~${skin}~large`, GRAND_W, GRAND_H, GRAND_SCALE);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 }
 
 if (require.main === module) main();
-module.exports = { buildPage, captureName, CAPTURES };
+module.exports = { buildPage, captureName, CAPTURES, GRANDES };
