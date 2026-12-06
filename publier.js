@@ -36,6 +36,39 @@ function extractNotes(changelog, version) {
   return out;
 }
 
+function compareVersions(a, b) {
+  const pa = String(a).split('.').map(Number);
+  const pb = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const d = (pa[i] || 0) - (pb[i] || 0);
+    if (d) return d < 0 ? -1 : 1;
+  }
+  return 0;
+}
+
+/**
+ * Pur : notes de toutes les versions depuis `after` (exclue) jusqu'à `upTo` (incluse),
+ * la plus récente d'abord. Sans `after` (aucune Release) : les notes de `upTo` seules.
+ */
+function notesSince(changelog, after, upTo) {
+  if (!after) return extractNotes(changelog, upTo);
+  const versions = [...String(changelog || '').matchAll(/^## (\d+\.\d+\.\d+)\b/gm)].map((m) => m[1]);
+  return versions
+    .filter((v) => compareVersions(v, after) > 0 && compareVersions(v, upTo) <= 0)
+    .sort((a, b) => compareVersions(b, a))
+    .flatMap((v) => extractNotes(changelog, v));
+}
+
+/** Dernière version publiée (Release « latest »), ou null. */
+function lastPublished() {
+  try {
+    const tag = gh(['release', 'view', '--json', 'tagName', '-q', '.tagName'], { quiet: true }).trim();
+    return /^v?\d+\.\d+\.\d+$/.test(tag) ? tag.replace(/^v/, '') : null;
+  } catch {
+    return null;
+  }
+}
+
 function fail(msg) {
   console.error(`Erreur : ${msg}`);
   process.exit(1);
@@ -60,10 +93,12 @@ function main() {
   if (!fs.existsSync(zip)) fail(`paquet absent : ${zip}. Lance d'abord « node tools/empaqueter.js » dans le bot.`);
 
   const changelogPath = path.join(botDir, 'CHANGELOG.md');
-  const notes = fs.existsSync(changelogPath) ? extractNotes(fs.readFileSync(changelogPath, 'utf8'), version) : [];
+  const previous = lastPublished();
+  const notes = fs.existsSync(changelogPath) ? notesSince(fs.readFileSync(changelogPath, 'utf8'), previous, version) : [];
   const body = notes.length ? notes.join('\n') : `- Version ${version}`;
   const tag = `v${version}`;
 
+  console.log(`Dernière publiée : ${previous ? `v${previous}` : 'aucune'}`);
   console.log(`Version : ${tag}\nPaquet  : ${zip} (${Math.round(fs.statSync(zip).size / 1024)} Ko)\nNotes   :\n${body}`);
   if (dryRun) {
     console.log('\n(essai : rien n’a été publié)');
@@ -91,4 +126,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { extractNotes };
+module.exports = { extractNotes, notesSince };
