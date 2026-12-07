@@ -55,12 +55,16 @@
 <dl class="reglages">
   <dt>Runes à récupérer</dt>
   <dd>La caractéristique visée. Par défaut, l’exotique voulu en forgemagie.</dd>
+  <dt>Rune visée</dt>
+  <dd>Un palier précis (par exemple Ra Fo) au lieu de toutes les runes de la caractéristique. Le champ suivant devient alors le nombre de cette rune à obtenir, sac et coffre comptés (voir <a href="#fusion">Fusion des runes</a>).</dd>
   <dt>S’arrêter à</dt>
   <dd>Le nombre de runes à atteindre. Le bot brise d’abord un seul objet pour mesurer ce qu’il rapporte, puis juste ce qu’il faut. 0 : il brise tout ce qui porte la ligne.</dd>
   <dt>Prendre aussi au coffre</dt>
   <dd>Quand le sac est vide d’objets à briser, il sort ceux du coffre.</dd>
 </dl>
 <p>Les objets les plus hauts en niveau partent en premier : ce sont eux qui donnent le plus de runes. Le bot ne brise jamais l’objet que tu forgemages ni ses autres exemplaires, un objet verrouillé, shiny ou déjà forgemagé, un Dofus ou un objet de quête.</p>
+<h3 id="fusion">Fusion des runes</h3>
+<p>Dans le jeu, 3 runes d’un palier donnent 1 rune du palier suivant (rune simple → Pa → Ra), depuis le sac. Avec une <strong>Rune visée</strong>, le bot calcule ce qui manque palier par palier : il fusionne d’abord les runes que tu as déjà, sort du coffre celles qu’il faut, et ne brise des objets que s’il manque des runes simples. Il s’arrête quand tu as le nombre voulu, ou dit combien de runes simples il manque. Le compteur <strong>fusions</strong> de l’onglet suit ce qu’il a fait.</p>
 <div class="note">
   <p>Briser est définitif. Verrouille dans le jeu les objets que tu veux garder (clic droit › Verrouiller) avant de lancer le mode.</p>
 </div>
