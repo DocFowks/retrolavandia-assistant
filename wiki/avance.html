@@ -48,6 +48,7 @@
       <li><a href="../wiki/gladiatrool.html"><img src="../images/icones/bouclier.svg" alt="" width="20" height="20">Gladiatrool</a></li>
       <li><a href="../wiki/metiers.html"><img src="../images/icones/marteau.svg" alt="" width="20" height="20">Métiers</a></li>
       <li><a href="../wiki/forgemagie.html"><img src="../images/icones/enclume.svg" alt="" width="20" height="20">Forgemagie</a></li>
+      <li><a href="../wiki/building.html"><img src="../images/icones/casque.svg" alt="" width="20" height="20">Building</a></li>
       <li><a href="../wiki/sequence.html"><img src="../images/icones/sequence.svg" alt="" width="20" height="20">Séquence</a></li>
     </ul>
     <p class="sommaire-groupe">Réglages et outils</p>
@@ -115,9 +116,11 @@
   <dt>Pause si le Veilleur meurt</dt>
   <dd>Quand la résurrection automatique est coupée.</dd>
   <dt>Anti-blocage</dt>
-  <dd>Relance l’action en cours si rien ne bouge pendant 20 secondes. Avec <strong>Changer de carte après 3 blocages</strong>, le bot part ailleurs (ou passe à l’étape suivante de la séquence).</dd>
+  <dd>Relance l’action en cours si rien ne bouge pendant 20 secondes. Avec <strong>Changer de carte après 3 blocages</strong>, le bot part ailleurs (ou passe à l’étape suivante de la séquence). S’il est de nouveau bloqué sur la même carte moins de 15 minutes après en être parti, c’est que le voyage du jeu ne répond plus : il recharge la page, au plus une fois toutes les 30 minutes.</dd>
   <dt>Reprendre après un rechargement</dt>
   <dd>Si la page du jeu se recharge alors que le bot tournait il y a moins de 10 minutes, il reprend tout seul.</dd>
+  <dt>Se reconnecter au dernier personnage</dt>
+  <dd>Après un rechargement ou un redémarrage du navigateur, le bot passe seul l’écran titre, choisit Retro Lavandia, puis lance le dernier personnage joué (et « Réessayer » si la connexion est perdue). Il ne remplit jamais l’écran du mot de passe. Activé par défaut.</dd>
 </dl>
 
 <h2 class="efface" id="alertes">Alertes</h2>

@@ -23,7 +23,7 @@
 <h2>Les deux commandes</h2>
 <dl class="reglages">
   <dt>/jouer</dt>
-  <dd>Une tâche en jeu, décrite en français : Claude lit le jeu, se déplace, parle aux PNJ, lance les modes du bot et vérifie le résultat.</dd>
+  <dd>Une tâche en jeu, décrite en français : Claude lit le jeu, se déplace, parle aux PNJ, lance les modes du bot et vérifie le résultat. Pour un objet, il sait d’où il vient : sa recette avec ce que tu as déjà, et les monstres qui le lâchent, avec leurs cartes. Si le bot bloque à cause de son propre code, Claude passe de lui-même à <strong>/ameliorer</strong>, puis reprend la tâche.</dd>
   <dt>/ameliorer</dt>
-  <dd>Claude lit les échecs notés, écrit un test qui reproduit chacun, corrige le bot, puis te demande ton accord avant d’installer la nouvelle version.</dd>
+  <dd>Claude lit les échecs notés, écrit un test qui reproduit chacun et corrige le bot. Si tous les tests passent, il installe la nouvelle version et te résume ce qui a changé ; sinon, il attend ton accord. Ce fonctionnement se règle dans le fichier <code>CLAUDE.md</code> du dossier du bot.</dd>
 </dl>

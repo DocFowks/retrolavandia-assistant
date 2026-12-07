@@ -1,0 +1,56 @@
+<p>L’onglet <strong>Building</strong> sert à composer un équipement complet avant de le fabriquer : tu choisis chaque pièce, le jeu calcule ce qu’elle donne, et le bot prépare la liste de ce qu’il reste à faire pour l’obtenir. Tu peux garder plusieurs builds et les comparer à ce que tu portes.</p>
+
+<h2>Les builds</h2>
+<dl class="reglages">
+  <dt>Build affiché</dt>
+  <dd>Le build en cours d’étude, avec son nom.</dd>
+  <dt>Depuis l’équipement porté</dt>
+  <dd>Nouveau build avec les objets que tu portes : le bon point de départ.</dd>
+  <dt>Build vide</dt>
+  <dd>Tout est à choisir.</dd>
+  <dt>Dupliquer</dt>
+  <dd>Copie du build affiché, pour essayer une variante sans perdre l’original.</dd>
+  <dt>Supprimer</dt>
+  <dd>Retire le build affiché de la liste.</dd>
+</dl>
+
+<h2>Choisir les pièces</h2>
+<p>La grille <strong>Équipement</strong> montre un emplacement par pièce : coiffe, cape, amulette, deux anneaux, ceinture, bottes, arme, bouclier, Dofus. Clique sur un emplacement, puis choisis l’objet :</p>
+<ul>
+  <li><strong>Mes objets</strong> : ce que tu as dans le sac et au coffre pour cet emplacement ;</li>
+  <li><strong>Catalogue du jeu</strong> : tous les objets du jeu, filtrés par nom, par ligne (Chance, PA…) et par niveau. <strong>Seulement mes objets</strong> limite la recherche à ce que tu possèdes.</li>
+</ul>
+<p>Le build respecte les règles du jeu : un objet ne peut pas dépasser ton niveau, et on ne porte jamais deux fois le même anneau ni le même Dofus. Un problème est signalé sous la grille.</p>
+
+<h3>Régler une pièce</h3>
+<dl class="reglages">
+  <dt>Jet visé</dt>
+  <dd>Pour chaque ligne de l’objet, la valeur que tu vises entre le minimum et le maximum du jet.</dd>
+  <dt>Exotique</dt>
+  <dd>Une ligne à ajouter en forgemagie (PA, PM, Portée…), et sa valeur.</dd>
+  <dt>Fusion shiny (Opaline)</dt>
+  <dd>Deux exemplaires fusionnés donnent ×1,3 sur chaque ligne, trois donnent ×1,5 (arrondi au-dessus). L’exotique, lui, n’est pas multiplié.</dd>
+</dl>
+
+<h2>Ce que donne le build</h2>
+<dl class="reglages">
+  <dt>Caractéristiques</dt>
+  <dd>Trois colonnes : <strong>Porté</strong> (ton équipement actuel), le build, et l’<strong>Écart</strong> entre les deux. Les totaux sont calculés par le jeu lui-même, panoplies et mise à l’échelle des objets comprises.</dd>
+  <dt>Sorts</dt>
+  <dd>Les dégâts de chacun de tes sorts avec le build : minimum, maximum, coup critique et sa chance.</dd>
+  <dt>Pokémon</dt>
+  <dd>Les bonus que ton équipe hérite de ton équipement (caractéristique de frappe, dommages, résistances).</dd>
+</dl>
+
+<h2 id="a-faire">À faire</h2>
+<p>La liste <strong>À faire</strong> suit l’ordre « obtenir → forgemager → fusionner », pièce par pièce, avec un bouton pour lancer chaque tâche :</p>
+<ul>
+  <li><strong>Fabriquer</strong> : la recette, ses ingrédients et ce que tu en as. Si ton métier est trop bas, le bouton devient <strong>Monter le métier</strong> (voir <a href="@metiers">Métiers</a>).</li>
+  <li><strong>Farmer</strong> : sous chaque ingrédient qui manque, les monstres qui le lâchent, avec leur pourcentage d’après le calcul du jeu. Le bouton lance le <a href="@farm">Farm</a> sur ce monstre et s’arrête quand tu as la quantité voulue.</li>
+  <li><strong>Forgemager</strong> : lance la <a href="@forgemagie">Forgemagie</a> pour l’exotique sur un exemplaire du sac ; <strong>Briser pour ces runes</strong> lance le Concasseur sur les équipements qui portent la bonne ligne.</li>
+  <li><strong>Fusion shiny</strong> : rappel des exemplaires à porter chez Opaline. La fusion elle-même se fait à la main.</li>
+</ul>
+<p>Certaines espèces sortent rarement dans les groupes : un monstre déjà farmé peut mettre longtemps à revenir sur sa carte. Pour un ingrédient très rare, l’HDV va souvent plus vite.</p>
+
+<h2>Proposer un build</h2>
+<p>Choisis ta <strong>Caractéristique de frappe</strong> (Force, Intelligence, Chance, Agilité) puis <strong>Proposer</strong> : le bot cherche, emplacement par emplacement, les objets de ton niveau qui donnent le plus de PA, de PM, de cette caractéristique et de dommages. C’est un point de départ : vérifie que chaque pièce s’obtient (recette ou monstres) avant de te lancer.</p>

@@ -48,6 +48,7 @@
       <li><a href="../wiki/gladiatrool.html"><img src="../images/icones/bouclier.svg" alt="" width="20" height="20">Gladiatrool</a></li>
       <li><a href="../wiki/metiers.html"><img src="../images/icones/marteau.svg" alt="" width="20" height="20">Métiers</a></li>
       <li><a href="../wiki/forgemagie.html"><img src="../images/icones/enclume.svg" alt="" width="20" height="20">Forgemagie</a></li>
+      <li><a href="../wiki/building.html"><img src="../images/icones/casque.svg" alt="" width="20" height="20">Building</a></li>
       <li><a href="../wiki/sequence.html"><img src="../images/icones/sequence.svg" alt="" width="20" height="20">Séquence</a></li>
     </ul>
     <p class="sommaire-groupe">Réglages et outils</p>
@@ -95,9 +96,9 @@
 <h2 id="les-deux-commandes">Les deux commandes</h2>
 <dl class="reglages">
   <dt>/jouer</dt>
-  <dd>Une tâche en jeu, décrite en français : Claude lit le jeu, se déplace, parle aux PNJ, lance les modes du bot et vérifie le résultat.</dd>
+  <dd>Une tâche en jeu, décrite en français : Claude lit le jeu, se déplace, parle aux PNJ, lance les modes du bot et vérifie le résultat. Pour un objet, il sait d’où il vient : sa recette avec ce que tu as déjà, et les monstres qui le lâchent, avec leurs cartes. Si le bot bloque à cause de son propre code, Claude passe de lui-même à <strong>/ameliorer</strong>, puis reprend la tâche.</dd>
   <dt>/ameliorer</dt>
-  <dd>Claude lit les échecs notés, écrit un test qui reproduit chacun, corrige le bot, puis te demande ton accord avant d’installer la nouvelle version.</dd>
+  <dd>Claude lit les échecs notés, écrit un test qui reproduit chacun et corrige le bot. Si tous les tests passent, il installe la nouvelle version et te résume ce qui a changé ; sinon, il attend ton accord. Ce fonctionnement se règle dans le fichier <code>CLAUDE.md</code> du dossier du bot.</dd>
 </dl>
 <nav class="voisins" aria-label="Pages voisines"><a class="voisin voisin-prec" href="../wiki/journal.html"><span>Page précédente</span>Journal et situations</a><a class="voisin voisin-suiv" href="../wiki/depannage.html"><span>Page suivante</span>Dépannage</a></nav>
 </main>

@@ -38,6 +38,7 @@ const GROUPES = [
       { id: 'gladiatrool', titre: 'Gladiatrool', icone: 'bouclier', resume: 'Paliers, Incarnation, toniques et jetons.' },
       { id: 'metiers', titre: 'Métiers', icone: 'marteau', resume: 'Fabriquer chez le maître du métier.' },
       { id: 'forgemagie', titre: 'Forgemagie', icone: 'enclume', resume: 'Tenter un exotique sur un équipement.' },
+      { id: 'building', titre: 'Building', icone: 'casque', resume: 'Composer un équipement et la liste pour l’obtenir.' },
       { id: 'sequence', titre: 'Séquence', icone: 'sequence', resume: 'Enchaîner plusieurs modes tout seul.' },
     ],
   },
