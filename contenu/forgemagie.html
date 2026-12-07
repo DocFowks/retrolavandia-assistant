@@ -7,6 +7,8 @@
 <dl class="reglages">
   <dt>Exotique voulu</dt>
   <dd>La caractéristique à ajouter (PA, PM, Portée…), parmi celles que l’objet n’a pas déjà. « Aucun » se contente de remonter les lignes.</dd>
+  <dt>Montant visé</dt>
+  <dd>Pour un exotique autre que PA, PM ou Portée (par exemple de la Force) : le bot continue à passer des runes jusqu’à ce montant, avec la plus petite rune qui comble l’écart. 0 : il s’arrête dès que l’exotique apparaît. En série, un exemplaire compte comme fait une fois le montant atteint.</dd>
   <dt>Minimum de chaque ligne</dt>
   <dd>Pour chaque ligne de l’objet : sa valeur actuelle, son jet, et le minimum à garder. Par défaut, le minimum est la valeur de la ligne au premier essai : une ligne qui baisse après un échec est remontée. Le bouton <strong>Minimums = valeurs actuelles</strong> y revient.</dd>
   <dt>Exemplaires à réussir</dt>
@@ -22,7 +24,7 @@
 <ol>
   <li>Le bot va à l’atelier de forgemagie qui correspond à l’objet (coiffes et capes, amulettes et anneaux, ceintures et bottes, boucliers, armes) et se place juste à côté, sur la même carte.</li>
   <li>Si une ligne est sous son minimum, il la remonte d’abord, avec la plus petite rune qui suffit.</li>
-  <li>Sinon, il tente la rune de l’exotique, environ trois fois par seconde.</li>
+  <li>Sinon, il tente la rune de l’exotique, environ trois fois par seconde, jusqu’au montant visé s’il y en a un.</li>
   <li>Avant chaque essai, il demande au jeu si l’essai est permis (niveau du métier, plafond de la ligne).</li>
 </ol>
 
