@@ -589,6 +589,95 @@ table.touches th { font-weight: 400; white-space: nowrap; }
 .loupe-fermer { position: absolute; top: 14px; right: 18px; font: 700 18px/1 var(--f-pixel); color: var(--contour); background: var(--or); border: 0; padding: 10px 14px 8px; clip-path: var(--coins); --pas: 3px; cursor: pointer; }
 @keyframes ouvre { from { opacity: 0; } to { opacity: 1; } }
 
+/* ---------- Accueil : visite guidée animée (visite.js) ---------- */
+.v-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 22vw, 260px);
+  grid-template-areas: "monde panneau" "legende panneau";
+  gap: 18px 28px;
+  align-items: start;
+}
+.v-monde {
+  grid-area: monde;
+  padding: 6px;
+  background: var(--mauve);
+  clip-path: var(--coins);
+  box-shadow: inset 0 0 0 3px var(--contour);
+}
+.v-monde svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  image-rendering: pixelated;
+  font-family: var(--f-pixel);
+  clip-path: var(--coins);
+  --pas: 3px;
+}
+.v-monde svg g { transform-box: view-box; }
+.v-panneau { grid-area: panneau; background: var(--turquoise); }
+.v-panneau img { will-change: transform, opacity; }
+.v-legende { grid-area: legende; min-height: 7.2em; }
+.v-legende h3 { margin: 0 0 6px; color: var(--or); }
+.v-legende p { color: var(--parchemin); max-width: 60ch; margin: 0; }
+
+.v-commandes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
+.v-etapes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1 1 auto;
+}
+.v-etapes li { margin: 0; }
+.v-etapes button, .v-pause {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 16px/1 var(--f-pixel);
+  color: var(--brume);
+  background: var(--nuit-3);
+  border: 0;
+  padding: 10px 14px 12px;
+  clip-path: var(--coins);
+  --pas: 4px;
+  box-shadow: inset 0 -3px 0 var(--contour);
+  cursor: pointer;
+  transition: color 0.2s var(--doux), background 0.2s var(--doux);
+}
+.v-etapes button:hover, .v-pause:hover { color: var(--parchemin); background: var(--mauve-sombre); }
+.v-etapes button.actif { color: var(--contour); background: var(--or); }
+.v-num {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 13px;
+  color: var(--parchemin);
+  background: var(--mauve);
+}
+.v-etapes button.actif .v-num { background: var(--contour); color: var(--or); }
+.v-jauge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--turquoise);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.v-pause { color: var(--turquoise); }
+
+@media (max-width: 860px) {
+  .v-scene { grid-template-columns: 1fr; grid-template-areas: "monde" "legende" "panneau"; }
+  .v-panneau { max-width: 240px; justify-self: center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ciel::before, .ciel::after { animation: none; }

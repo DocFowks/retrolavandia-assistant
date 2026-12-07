@@ -39,6 +39,48 @@
   </div>
 </section>
 
+<section class="bloc visite" id="visite">
+  <h2>Ce que fait l’extension</h2>
+  <p class="bloc-intro">Une minute pour tout voir. Clique sur une étape pour y aller directement.</p>
+  <div class="v-scene" data-visite data-icones="images/icones/">
+    <div class="v-monde" aria-hidden="true">
+      <svg viewBox="0 0 320 200" shape-rendering="crispEdges">
+        <defs>
+          <pattern id="v-sol" width="40" height="40" patternUnits="userSpaceOnUse">
+            <rect width="40" height="40" fill="#211735"/>
+            <rect width="20" height="20" fill="#261b3d"/>
+            <rect x="20" y="20" width="20" height="20" fill="#261b3d"/>
+            <rect x="6" y="27" width="3" height="3" fill="#3a2c52"/>
+            <rect x="29" y="8" width="3" height="3" fill="#3a2c52"/>
+          </pattern>
+        </defs>
+        <rect width="320" height="200" fill="url(#v-sol)"/>
+        <g data-calque></g>
+      </svg>
+    </div>
+    <figure class="v-panneau cadre">
+      <img data-v-img src="images/panneau/home.png" width="384" height="600" alt="Le panneau : bouton Démarrer, mode choisi, niveau, PV et kamas.">
+    </figure>
+    <div class="v-legende" aria-live="polite">
+      <h3 data-v-titre>Un panneau au-dessus du jeu</h3>
+      <p data-v-texte>Choisis un mode et appuie sur Démarrer : l’assistant joue pour toi, et tu reprends la main quand tu veux.</p>
+    </div>
+  </div>
+  <div class="v-commandes">
+    <ol class="v-etapes">
+    <li><button type="button" data-v-etape data-img="images/panneau/home.png" data-alt="Le panneau : bouton Démarrer, mode choisi, niveau, PV et kamas." data-titre="Un panneau au-dessus du jeu" data-texte="Choisis un mode et appuie sur Démarrer : l’assistant joue pour toi, et tu reprends la main quand tu veux."><span class="v-num">1</span>Le panneau<span class="v-jauge" aria-hidden="true"></span></button></li>
+    <li><button type="button" data-v-etape data-img="images/panneau/farm.png" data-alt="Onglet Farm : espèces cochées, niveaux, soins hors combat." data-titre="Farm : il trouve les monstres tout seul" data-texte="Coche une espèce dans la liste des espèces du jeu : il sait sur quelles cartes elle vit, y va, choisit les groupes à sa mesure et se soigne entre deux combats."><span class="v-num">2</span>Farm<span class="v-jauge" aria-hidden="true"></span></button></li>
+    <li><button type="button" data-v-etape data-img="images/panneau/farm.png" data-alt="Onglet Farm, section Looter un objet." data-titre="Looter n’importe quel objet" data-texte="Tape le nom d’un objet : il connaît les monstres qui le lâchent, avec leurs chances, et farme jusqu’à la quantité voulue."><span class="v-num">3</span>Looter<span class="v-jauge" aria-hidden="true"></span></button></li>
+    <li><button type="button" data-v-etape data-img="images/panneau/gather.png" data-alt="Onglet Récolte : ressources cochées et cartes où les trouver." data-titre="Récolte : carte après carte" data-texte="Il récolte les ressources cochées, à ton niveau de métier, et change de carte dès qu’il n’y a plus rien à prendre."><span class="v-num">4</span>Récolte<span class="v-jauge" aria-hidden="true"></span></button></li>
+    <li><button type="button" data-v-etape data-img="images/panneau/combat.png" data-alt="Onglet Combat : automatismes et tactique." data-titre="Combat : il joue tes tours" data-texte="Il place ton équipe, enchaîne les sorts sans gaspiller, protège ses invocations et se replie si besoin. En Enutrof, le Coffre Animé part en premier, loin des ennemis."><span class="v-num">5</span>Combat<span class="v-jauge" aria-hidden="true"></span></button></li>
+    <li><button type="button" data-v-etape data-img="images/panneau/logs.png" data-alt="Journal de l’assistant : chaque étape de quête notée." data-titre="Quêtes : de l’objectif au PNJ" data-texte="Il lit l’objectif, voyage, parle aux PNJ, prend le bon traîneau, bat les boss et revient chercher la récompense."><span class="v-num">6</span>Quêtes<span class="v-jauge" aria-hidden="true"></span></button></li>
+    <li><button type="button" data-v-etape data-img="images/panneau/dungeon.png" data-alt="Onglet Donjons : donjon choisi et nombre de passages." data-titre="Donjons, Songes, Gladiatrool, forgemagie…" data-texte="Donjons en boucle, Songes, Gladiatrool, forgemagie, métiers et un journal de tout ce qui s’est passé. Gratuit, sans compte."><span class="v-num">7</span>Et le reste<span class="v-jauge" aria-hidden="true"></span></button></li>
+    </ol>
+    <button type="button" class="v-pause" data-v-pause aria-pressed="false">Pause</button>
+  </div>
+  <script src="visite.js" defer></script>
+</section>
+
 <section class="bloc" id="installer">
   <h2>Installer en quatre étapes</h2>
   <p class="bloc-intro">Compte deux minutes, une seule fois par ordinateur. L’extension ne passe pas par le Chrome Web Store : on l’installe depuis un dossier.</p>

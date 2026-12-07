@@ -46,3 +46,10 @@ test('les liens internes visent des ancres et des images qui existent', () => {
     }
   }
 });
+
+test('la visite guidee de l accueil vise des captures qui existent', () => {
+  const html = lire('accueil');
+  const images = [...html.matchAll(/data-img="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(images.length, 7);
+  for (const f of images) assert.ok(fs.existsSync(path.join(RACINE, f)), `${f} introuvable`);
+});
