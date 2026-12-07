@@ -18,6 +18,8 @@
   <dd>Pour un exotique autre que PA, PM ou Portée (par exemple de la Force) : le bot continue à passer des runes jusqu’à ce montant, avec la plus petite rune qui comble l’écart. 0 : il s’arrête dès que l’exotique apparaît. En série, un exemplaire compte comme fait une fois le montant atteint.</dd>
   <dt>Minimum de chaque ligne</dt>
   <dd>Pour chaque ligne de l’objet : sa valeur actuelle, son jet, et le minimum à garder. Par défaut, le minimum est la valeur de la ligne au premier essai : une ligne qui baisse après un échec est remontée. Le bouton <strong>Minimums = valeurs actuelles</strong> y revient.</dd>
+  <dt>Over et plafond</dt>
+  <dd>Un minimum au-dessus du jet fait de l’over. Le jeu le permet tant que la ligne pèse 101 au plus (par exemple 101 en Force, 33 en Sagesse) ; une ligne dont le jet pèse déjà plus ne peut pas dépasser son jet (« pas d’over »). Le panneau affiche ce plafond (« max ») à côté du jet, et celui de l’exotique visé. Si tu demandes plus, le bot s’arrête au plafond au lieu de buter sur un refus du jeu.</dd>
   <dt>Exemplaires à réussir</dt>
   <dd>0 : seulement l’objet choisi. Sinon, le bot travaille les exemplaires du même objet l’un après l’autre, jusqu’à en avoir autant avec l’exotique (voir <a href="#serie">En série</a>).</dd>
   <dt>Monter le métier si besoin</dt>
@@ -30,7 +32,7 @@
 <h2>Le déroulé</h2>
 <ol>
   <li>Le bot va à l’atelier de forgemagie qui correspond à l’objet (coiffes et capes, amulettes et anneaux, ceintures et bottes, boucliers, armes) et se place juste à côté, sur la même carte.</li>
-  <li>Si une ligne est sous son minimum, il la remonte d’abord, avec la plus petite rune qui suffit.</li>
+  <li>Si une ligne est sous son minimum, il la remonte d’abord, avec la plus petite rune qui suffit. Il évite une rune qui ferait passer la ligne en over sans que tu le demandes (moins de chances, pertes doublées). En over, il ne prend jamais une rune qui dépasse le plafond, ni une rune de poids supérieur à 30 (le jeu la compte alors comme un exotique, à 1 %) s’il en a une plus légère.</li>
   <li>Sinon, il tente la rune de l’exotique, environ trois fois par seconde, jusqu’au montant visé s’il y en a un.</li>
   <li>Avant chaque essai, il demande au jeu si l’essai est permis (niveau du métier, plafond de la ligne).</li>
 </ol>
