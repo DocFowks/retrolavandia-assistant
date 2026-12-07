@@ -289,6 +289,33 @@
   RLBot.config.crushRune = 'rune_ra_cha';
   RLBot.config.crushTarget = 10;
 
+  // Atlas et base des butins (Récolte, Farm) : quelques cartes, ressources et espèces d'exemple
+  const RES = { herbe_amere: 'Herbe amère', ble: 'Blé', ortie: 'Ortie', frene: 'Frêne', perce_neige: 'Perce-neige', chanvre: 'Chanvre' };
+  const SPECIES = { altaria: 'Altaria', trapinch: 'Kraknoix', swinub: 'Marcacrin', vibrava: 'Vibraninf', gastly: 'Fantominus', pidgey: 'Roucool', voltorb: 'Voltorbe' };
+  b.state.mapMeta = {
+    Astrub_7408: { sub: 'Faubourgs d’Astrub', zone: 'astrub', gather: ['ble', 'ortie', 'herbe_amere'] },
+    Astrub_7409: { sub: 'Champs d’Astrub', zone: 'astrub', gather: ['ble', 'chanvre'] },
+    Astrub_7410: { sub: 'Lisière', zone: 'astrub', gather: ['frene', 'ortie'] },
+    Frigost_21260: { sub: 'Les Champs de glace', zone: 'frigost', gather: ['perce_neige'] },
+  };
+  b.state.maps = {
+    Astrub_7408: { encounters: { land: [{ s: 'pidgey', min: 2, max: 6 }, { s: 'gastly', min: 8, max: 12 }] } },
+    Astrub_7409: { encounters: { land: [{ s: 'pidgey', min: 4, max: 8 }, { s: 'voltorb', min: 10, max: 14 }] } },
+    Astrub_10185: { encounters: { land: [{ s: 'vibrava', min: 55, max: 60 }, { s: 'altaria', min: 56, max: 62 }, { s: 'trapinch', min: 54, max: 58 }] } },
+    Frigost_21260: { encounters: { land: [{ s: 'swinub', min: 52, max: 58 }] } },
+  };
+  Object.assign(ITEM_NAMES, RES, { dr_8811: 'Faux menton du Bourbassingue', dr_446: 'Bauxite', dr_313: 'Or' });
+  Object.assign(b, {
+    getSpeciesName: (id) => SPECIES[id] || id,
+    canGather: (c, id) => (id === 'frene' ? { ok: false, reason: 'Bûcheron niv. 20 requis' } : { ok: true }),
+    getLootIndex: () => ({
+      byItem: { dr_8811: [{ species: 'vibrava', pct: 1 }], dr_446: [{ species: 'pidgey', pct: 3 }], dr_313: [{ species: 'voltorb', pct: 4 }] },
+      bySpecies: { vibrava: [{ item: 'dr_8811', pct: 1 }], pidgey: [{ item: 'dr_446', pct: 3 }], voltorb: [{ item: 'dr_313', pct: 4 }] },
+    }),
+  });
+  RLBot.config.gatherFilter = 'Herbe amère, Blé';
+  RLBot.config.farmSpeciesFilter = 'Altaria, Kraknoix';
+
   RLBot.config.mode = RLBot.CONST.MODES.QUEST;
   RLBot.config.minimized = false;
   RLBot.config.panelSize = 'compact';

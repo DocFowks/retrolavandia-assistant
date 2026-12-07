@@ -81,16 +81,19 @@
 <h2 id="reglages">Réglages</h2>
 <dl class="reglages">
   <dt>Ressources</dt>
-  <dd>Ce qu’il faut ramasser, par nom (« Herbe amère », « Blé »…). Laisse vide pour tout ramasser.</dd>
+  <dd>Ce qu’il faut ramasser, par nom : une ressource ou une liste séparée par des virgules (« ortie, blé, frêne »). Majuscules et accents ne comptent pas. Laisse vide pour tout ramasser.</dd>
   <dt>Changer de carte quand celle-ci est vide</dt>
-  <dd>Quand plus rien n’est prêt, le bot cherche une carte du monde où pousse la ressource et y voyage.</dd>
+  <dd>Dès que plus rien n’est récoltable sur place (le reste est filtré, trop haut niveau pour ton métier ou en repousse), le bot part vers la carte la plus proche où pousse une ressource voulue. Il évite pendant 5 minutes les cartes qu’il vient de vider, pour ne pas faire d’aller-retour. Sans autre carte possible, il attend la repousse sur place.</dd>
   <dt>Patrouille</dt>
   <dd>Une liste de cartes parcourues dans l’ordre, prioritaire sur le changement automatique. Le bouton <strong>+ ici</strong> ajoute la carte où tu te trouves.</dd>
 </dl>
 
+<h2 id="ressources-du-jeu">Ressources du jeu</h2>
+<p>Pas besoin de connaître les cartes : l’extension lit dans le jeu où pousse chaque ressource. La section <strong>Ressources du jeu</strong> les liste toutes, avec une recherche, le nombre de cartes où on les trouve, et ce que ton métier permet (une ressource trop haute pour toi est grisée, avec la raison). Coche celles que tu veux : elles s’ajoutent au champ Ressources, et le bot va seul sur les bonnes cartes. <strong>Tout décocher</strong> vide le filtre.</p>
+
 <h2 id="bien-s-en-servir">Bien s’en servir</h2>
 <ul>
-  <li>Une patrouille de trois ou quatre cartes voisines donne le temps aux ressources de repousser.</li>
+  <li>Le plus simple : cocher les ressources voulues et laisser le changement de carte automatique. La patrouille ne sert que si tu veux imposer un circuit précis.</li>
   <li>Le bilan compte les récoltes de la session et la cadence par heure.</li>
   <li>En <a href="../wiki/sequence.html">séquence</a>, une étape Récolte se termine après le nombre de récoltes choisi.</li>
   <li>Pour garder le sac lisible, le bot peut ranger les ressources au coffre à distance : voir <a href="../wiki/entretien.html">Entretien</a>.</li>

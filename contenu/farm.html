@@ -14,7 +14,7 @@
   <dt>Monstre max</dt>
   <dd>Évite un groupe dont un seul monstre dépasse ce niveau (0 = sans limite). Pratique pour ne pas tomber sur un monstre bien plus fort que les autres.</dd>
   <dt>Espèces</dt>
-  <dd>Ne vise que ces espèces. Vide = toutes.</dd>
+  <dd>Ne vise que ces espèces : une ou une liste séparée par des virgules, avec les noms du jeu (« Fantominus, Rattata »), sans compter majuscules ni accents. Vide = toutes. La section <a href="#especes-du-jeu">Espèces du jeu</a> les remplit pour toi.</dd>
   <dt>Compléter le bestiaire</dt>
   <dd>Cible les espèces jamais capturées de la tranche de niveau, et active la capture automatique.</dd>
   <dt>Éviter les groupes avec un légendaire</dt>
@@ -22,6 +22,17 @@
   <dt>Attaquer les boss</dt>
   <dd>Autorise les groupes de boss.</dd>
 </dl>
+
+<h2 id="especes-du-jeu">Espèces du jeu</h2>
+<p>L’extension lit dans le jeu où vit chaque espèce. La section <strong>Espèces du jeu</strong> les liste toutes avec une recherche, leur tranche de niveau et le nombre de cartes. Coche celles à farmer : elles s’ajoutent au champ Espèces, et le bot cherche seul les cartes où elles vivent.</p>
+
+<h2 id="looter">Looter un objet</h2>
+<p>Pour obtenir un objet qui se loote, la section <strong>Looter un objet</strong> connaît le butin de toutes les espèces, d’après les tables du jeu. Tape le nom de l’objet : tu vois les espèces qui le lâchent et leur pourcentage, et ce que tu en possèdes déjà. Règle <strong>combien en plus</strong> (le champ à droite de la recherche), puis clique <strong>Looter sur …</strong>.</p>
+<ul>
+  <li>Le bot farme les meilleures espèces : celles qui le lâchent à au moins le quart du meilleur pourcentage, six au plus. Plusieurs espèces, c’est plus de cartes et de groupes possibles.</li>
+  <li>Il trouve seul leurs cartes, quel que soit le niveau réglé plus haut, et s’arrête quand l’objectif est atteint (voir <a href="@premiers-pas#objectif">l’objectif du Bord</a>).</li>
+  <li>Un objet rare (1 % ou moins) demande de la patience : les groupes d’une espèce rare reviennent lentement une fois battus.</li>
+</ul>
 
 <h2>Survie</h2>
 <dl class="reglages">
