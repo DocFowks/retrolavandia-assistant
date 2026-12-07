@@ -172,7 +172,6 @@ li::marker { color: var(--turquoise); }
 .titre .t-ligne {
   position: relative;
   display: block;
-  background: linear-gradient(180deg, var(--or-clair) 0%, var(--or) 30%, var(--orange) 55%, var(--cramoisi) 82%, #a8233f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -456,8 +455,144 @@ table.touches th { font-weight: 400; white-space: nowrap; }
   table.touches th, table.touches td { padding-right: 10px; }
 }
 
+/* ==========================================================================
+   Animations (pas de pixel : steps() plutôt que des glissés lisses)
+   Toutes coupées si le système demande moins d'animations (en bas du fichier).
+   ========================================================================== */
+
+/* Titre : chaque ligne tombe en place, puis un reflet doré passe de temps en temps */
+.titre .t-ligne {
+  background-image:
+    linear-gradient(100deg, transparent 0 40%, rgba(255, 250, 225, 0.85) 46%, transparent 52% 100%),
+    linear-gradient(180deg, var(--or-clair) 0%, var(--or) 30%, var(--orange) 55%, var(--cramoisi) 82%, #a8233f 100%);
+  background-size: 300% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 150% 0, 0 0;
+  animation: reflet 7s steps(28) 1.6s infinite;
+}
+.titre .t-second { animation: glisse 0.6s steps(6) 0.25s both, reflet 7s steps(28) 2.2s infinite; }
+/* Le bloc du titre tombe en place. Pas de transform ni d'opacité sur les lignes elles-mêmes :
+   ça leur ferait une couche à part, et le contour (z-index -1) passerait devant le dégradé. */
+.titre { animation: tombe 0.7s steps(7) both; }
+@keyframes tombe {
+  0% { transform: translateY(-0.4em); opacity: 0; }
+  60% { transform: translateY(0.05em); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes glisse { 0% { top: -0.6em; } 70% { top: 0.06em; } 100% { top: 0; } }
+@keyframes reflet {
+  0%, 70% { background-position: 150% 0, 0 0; }
+  100% { background-position: -60% 0, 0 0; }
+}
+.accroche, .ciel .action, .compat { animation: monte 0.6s steps(6) both; }
+.accroche { animation-delay: 0.35s; }
+.ciel .action { animation-delay: 0.5s; }
+.compat { animation-delay: 0.65s; }
+@keyframes monte { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Capture de l'accueil : flotte doucement, se redresse au survol */
+.ciel .cadre { animation: flotte 6s steps(12) infinite; transition: transform 0.2s steps(3); }
+.ciel .cadre:hover { animation-play-state: paused; transform: rotate(0deg) scale(1.02); }
+@keyframes flotte {
+  0%, 100% { transform: rotate(1.5deg) translateY(0); }
+  50% { transform: rotate(0.6deg) translateY(-10px); }
+}
+
+/* Étoiles qui scintillent et étoile filante (ajoutées par site.js, décoratives) */
+.scintille { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.scintille i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--or-clair);
+  box-shadow: 0 0 0 1px rgba(255, 229, 143, 0.25);
+  opacity: 0;
+  animation: scintille 3.2s steps(4) infinite;
+}
+.scintille i.croix { width: 3px; height: 3px; box-shadow: 3px 0 0 var(--or-clair), -3px 0 0 var(--or-clair), 0 3px 0 var(--or-clair), 0 -3px 0 var(--or-clair); }
+.scintille i.bleue { background: #bfe9ff; }
+@keyframes scintille { 0%, 100% { opacity: 0; } 40%, 60% { opacity: 1; } }
+.filante {
+  position: absolute;
+  top: 12%;
+  left: 70%;
+  width: 90px;
+  height: 3px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 229, 143, 0), var(--or-clair) 70%, #fff);
+  transform: rotate(-18deg);
+  opacity: 0;
+  animation: filante 11s steps(20) 3s infinite;
+}
+@keyframes filante {
+  0%, 88% { opacity: 0; translate: 0 0; }
+  89% { opacity: 1; }
+  100% { opacity: 0; translate: -420px 140px; }
+}
+
+/* Boutons : un reflet qui balaie au survol */
+.bouton { position: relative; overflow: hidden; }
+.bouton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 0 35%, rgba(255, 255, 255, 0.55) 45%, transparent 55% 100%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.bouton:hover::after { transform: translateX(120%); transition: transform 0.5s steps(8); }
+
+/* Apparition au défilement (site.js ajoute .anim sur <html>, puis .revele quand c'est visible) */
+.anim .a-reveler { opacity: 0; transform: translateY(18px); }
+.anim .a-reveler.revele { opacity: 1; transform: none; transition: opacity 0.45s steps(5), transform 0.45s steps(5); transition-delay: var(--delai, 0s); }
+
+/* Étapes d'installation : le numéro « tamponne » en apparaissant */
+.anim .etapes > li.revele::before { animation: tampon 0.5s steps(5) var(--delai, 0s) both; }
+@keyframes tampon { 0% { transform: scale(1.6) rotate(-8deg); } 60% { transform: scale(0.92); } 100% { transform: none; } }
+
+/* Pages du wiki : l'icône saute au survol */
+.liste-pages a { transition: background 0.15s steps(2), transform 0.15s steps(2); }
+.liste-pages a:hover { transform: translateX(4px); }
+.liste-pages a:hover img, .sommaire a:hover img { animation: saut 0.45s steps(4); }
+@keyframes saut { 0%, 100% { transform: none; } 40% { transform: translateY(-5px); } 70% { transform: translateY(1px); } }
+.sommaire a { transition: padding-left 0.15s steps(2), background 0.15s steps(2); }
+.sommaire a:hover { padding-left: 14px; }
+
+/* Wiki : l'icône du titre se pose, le titre glisse */
+.article-icone { animation: pose 0.6s steps(6) both; }
+.article h1, .article-resume { animation: monte 0.5s steps(5) 0.1s both; }
+@keyframes pose { 0% { transform: translateY(-16px) rotate(-12deg); opacity: 0; } 70% { transform: translateY(2px) rotate(3deg); opacity: 1; } 100% { transform: none; } }
+
+/* Captures : se soulèvent au survol, s'ouvrent en grand au clic */
+.capture.cadre { transition: transform 0.18s steps(3), box-shadow 0.18s steps(3); cursor: zoom-in; }
+.capture.cadre:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 3px var(--contour), 0 10px 0 -2px rgba(0, 0, 0, 0.35); }
+.loupe {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(7, 5, 12, 0.88);
+  backdrop-filter: blur(4px);
+  cursor: zoom-out;
+  animation: ouvre 0.2s steps(3) both;
+}
+.loupe figure { margin: 0; max-width: min(96vw, 1300px); max-height: 92vh; display: flex; flex-direction: column; gap: 10px; animation: monte 0.25s steps(4) both; }
+.loupe img { display: block; max-width: 100%; max-height: calc(92vh - 50px); width: auto; height: auto; margin: 0 auto; object-fit: contain; background: var(--mauve); padding: 6px; clip-path: var(--coins); }
+.loupe figcaption { text-align: center; color: var(--brume); font-size: 15px; }
+.loupe-fermer { position: absolute; top: 14px; right: 18px; font: 700 18px/1 var(--f-pixel); color: var(--contour); background: var(--or); border: 0; padding: 10px 14px 8px; clip-path: var(--coins); --pas: 3px; cursor: pointer; }
+@keyframes ouvre { from { opacity: 0; } to { opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ciel::before, .ciel::after { animation: none; }
   .bouton, .version { transition: none; }
+  .titre, .titre .t-ligne, .accroche, .ciel .action, .compat, .ciel .cadre, .scintille i, .filante,
+  .article-icone, .article h1, .article-resume, .loupe, .loupe figure { animation: none !important; }
+  .scintille, .filante { display: none; }
+  .bouton::after { display: none; }
+  .anim .a-reveler { opacity: 1; transform: none; }
+  .liste-pages a:hover img, .sommaire a:hover img, .anim .etapes > li.revele::before { animation: none; }
 }

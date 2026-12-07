@@ -22,6 +22,7 @@ const { pathToFileURL } = require('node:url');
 const CAPTURES = [
   ['home'], ['combat'], ['combat', 'Pokéballs'], ['gather'], ['farm'], ['quests'],
   ['gladia'], ['gladia', 'Réglages'], ['dungeon'], ['dungeon', 'Songes infinis'], ['craft'],
+  ['fm'], ['fm', 'Concasseur'],
   ['upkeep'], ['upkeep', 'Hôtel des Ventes'],
   ['pro'], ['pro', 'Séquence'], ['pro', 'Garde-fous'], ['pro', 'Alertes'], ['pro', 'Claude Code'],
   ['pro', 'Raccourcis clavier'], ['pension'], ['pension', 'Teintes'], ['logs'],
@@ -40,7 +41,7 @@ const GRANDES = [
 ];
 const GRAND_W = 812;
 const GRAND_H = 712;
-const GRAND_SCALE = 1.5;
+const GRAND_SCALE = 2; // ×2 : net sur les écrans haute densité (×1,5 était flou)
 
 /** Pur : nom de fichier d'une capture (« pro-claude-code »). */
 function captureName(tab, section) {

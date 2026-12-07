@@ -75,11 +75,18 @@
 <p>Pour les runes, le mode <strong>Concasseur</strong>, dans le même onglet, brise tes vieux équipements (voir <a href="#concasseur">plus bas</a>).</p>
 
 <h2 id="choisir-l-objet-et-l-objectif">Choisir l’objet et l’objectif</h2>
+<figure class="capture cadre">
+  <img src="../images/panneau/fm.png" width="384" height="600" alt="Onglet Forgemagie : recherche, grille des objets, objectif avec l’exotique voulu, la vitesse et les lignes de l’objet.">
+  <figcaption>L’onglet Forgemagie : la grille du sac, puis l’objectif.</figcaption>
+</figure>
 <p>Ouvre l’onglet <strong>Forgemagie</strong>. Il montre en grille les équipements forgemageables de ton sac, avec leur image et leur niveau. Clique sur celui à travailler. Un objet porté n’apparaît pas dans la grille : retire-le d’abord.</p>
 <p>Avec un gros inventaire, la grille se range en pages : <strong>Objets par page</strong> (24 par défaut, 0 = tout sur une page) et les flèches ‹ › pour changer de page ; elle s’ouvre sur la page de l’objet choisi. Pour retrouver un objet plus vite, <strong>Rechercher</strong> filtre sur un bout du nom (sans compter les majuscules ni les accents) et <strong>Avec la ligne</strong> ne garde que les objets qui portent une caractéristique (Force, PA…).</p>
+<p>Les valeurs de l’onglet (actuel, jet, minimum, exotique, montant visé) sont celles de la fiche de l’objet dans le jeu, y compris pour la vie et les éléments, que le jeu met à l’échelle sur certains objets. Tu saisis donc les minimums et le montant visé comme tu les lis en jeu.</p>
 <dl class="reglages">
   <dt>Exotique voulu</dt>
   <dd>La caractéristique à ajouter (PA, PM, Portée…), parmi celles que l’objet n’a pas déjà. « Aucun » se contente de remonter les lignes.</dd>
+  <dt>Vitesse</dt>
+  <dd><strong>Normale</strong> : environ 3 essais par seconde. <strong>Ultra-rapide</strong> : environ 9 par seconde, juste sous la limite de 10 du serveur ; le bot enchaîne l’essai suivant dès la réponse. Les arrêts (objectif, rune manquante, erreur) restent les mêmes.</dd>
   <dt>Montant visé</dt>
   <dd>Pour un exotique autre que PA, PM ou Portée (par exemple de la Force) : le bot continue à passer des runes jusqu’à ce montant, avec la plus petite rune qui comble l’écart. 0 : il s’arrête dès que l’exotique apparaît. En série, un exemplaire compte comme fait une fois le montant atteint.</dd>
   <dt>Minimum de chaque ligne</dt>
@@ -124,6 +131,10 @@
 </div>
 
 <h2 id="concasseur">Le Concasseur</h2>
+<figure class="capture cadre">
+  <img src="../images/panneau/fm-concasseur.png" width="384" height="600" alt="Concasseur : runes à récupérer, rune visée Ra Cha, nombre à obtenir et compteurs, dont les fusions.">
+  <figcaption>Le Concasseur, avec une rune visée à obtenir par fusion.</figcaption>
+</figure>
 <p>Le bouton <strong>Briser des objets</strong> lance le mode Concasseur. Le bot va au concasseur d’Astrub et brise les équipements qui portent la caractéristique choisie, avec le <strong>focus</strong> sur elle : toutes leurs lignes se transforment en runes de cette caractéristique.</p>
 <dl class="reglages">
   <dt>Runes à récupérer</dt>

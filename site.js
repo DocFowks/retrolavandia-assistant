@@ -116,4 +116,101 @@
     sync();
     if (mq.addEventListener) mq.addEventListener('change', sync);
   }
+
+  // ---------------------------------------------------------------------------------------
+  // Animations : étoiles qui scintillent, apparition au défilement, captures en grand.
+  // Rien de tout ça si le système demande moins d'animations (sauf la loupe, utile).
+  // ---------------------------------------------------------------------------------------
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!calme) {
+    // Ciel de l'accueil : quelques étoiles qui scintillent et une étoile filante
+    var ciel = document.querySelector('.ciel');
+    if (ciel) {
+      var couche = document.createElement('div');
+      couche.className = 'scintille';
+      couche.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 34; i++) {
+        var e = document.createElement('i');
+        if (i % 7 === 0) e.className = 'croix';
+        else if (i % 5 === 0) e.className = 'bleue';
+        e.style.left = (Math.random() * 100).toFixed(2) + '%';
+        e.style.top = (Math.random() * 62).toFixed(2) + '%';
+        e.style.animationDelay = (Math.random() * 4).toFixed(2) + 's';
+        e.style.animationDuration = (2.4 + Math.random() * 2.6).toFixed(2) + 's';
+        couche.appendChild(e);
+      }
+      var filante = document.createElement('span');
+      filante.className = 'filante';
+      filante.setAttribute('aria-hidden', 'true');
+      ciel.appendChild(couche);
+      ciel.appendChild(filante);
+    }
+
+    // Apparition au défilement, en cascade dans un même groupe
+    if ('IntersectionObserver' in window) {
+      var cibles = all('.bloc > h2, .bloc > .bloc-intro, .etapes > li, .liste-pages > li, .mise-en-garde, .deux-colonnes > div, .article > figure, .article > .galerie, .carte-groupe');
+      if (cibles.length) {
+        document.documentElement.classList.add('anim');
+        var rang = new Map();
+        cibles.forEach(function (el) {
+          var n = rang.get(el.parentNode) || 0;
+          rang.set(el.parentNode, n + 1);
+          el.style.setProperty('--delai', Math.min(n, 8) * 0.06 + 's');
+          el.classList.add('a-reveler');
+        });
+        var obs = new IntersectionObserver(function (entrees) {
+          entrees.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            en.target.classList.add('revele');
+            obs.unobserve(en.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        cibles.forEach(function (el) { obs.observe(el); });
+      }
+    }
+  }
+
+  // Captures du wiki : un clic les ouvre en grand (image ×2, nette), Échap ou clic pour fermer
+  var ouverte = null;
+  function fermerLoupe() {
+    if (!ouverte) return;
+    ouverte.remove();
+    ouverte = null;
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest && e.target.closest('figure.capture img');
+    if (!img || ouverte) return;
+    var fond = document.createElement('div');
+    fond.className = 'loupe';
+    fond.setAttribute('role', 'dialog');
+    fond.setAttribute('aria-modal', 'true');
+    fond.setAttribute('aria-label', img.alt || 'Capture');
+    var fig = document.createElement('figure');
+    var grande = document.createElement('img');
+    grande.src = img.currentSrc || img.src;
+    grande.alt = img.alt || '';
+    fig.appendChild(grande);
+    var legende = img.closest('figure').querySelector('figcaption');
+    if (legende) {
+      var cap = document.createElement('figcaption');
+      cap.textContent = legende.textContent;
+      fig.appendChild(cap);
+    }
+    var bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'loupe-fermer';
+    bouton.textContent = 'Fermer';
+    fond.appendChild(fig);
+    fond.appendChild(bouton);
+    fond.addEventListener('click', fermerLoupe);
+    document.body.appendChild(fond);
+    document.body.style.overflow = 'hidden';
+    ouverte = fond;
+    bouton.focus();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') fermerLoupe();
+  });
 })();

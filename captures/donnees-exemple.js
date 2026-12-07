@@ -208,6 +208,87 @@
     // stockage indisponible : la Pension s'affiche vide
   }
 
+  // --- Forgemagie : objets, runes et règles d'exemple (formes reprises du jeu) -------------
+  const FM_ITEMS = {
+    anneau_ktuelle: { id: 'anneau_ktuelle', name: 'Anneau K’Tuelle', level: 63, stats: [['chance', 15, 21], ['agilite', 15, 21], ['vitalite', 41, 61]] },
+    bouclier_asse: { id: 'bouclier_asse', name: 'Bouclier d’Asse', level: 52, k: 1.3, scaled: ['vitalite'], stats: [['vitalite', 31, 50], ['crit', 2, 4]] },
+    gelano: { id: 'gelano', name: 'Gelano', level: 42, stats: [['pa', 1, 1]] },
+    cape_fulgurante: { id: 'cape_fulgurante', name: 'Cape Fulgurante', level: 39, stats: [['pa', 1, 1], ['dommages', 2, 3], ['sagesse', 11, 18]] },
+    coiffe_bouftou: { id: 'coiffe_bouftou', name: 'Coiffe du Bouftou', level: 12, stats: [['vitalite', 11, 20], ['force', 4, 7]] },
+    amulette_bouftou: { id: 'amulette_bouftou', name: 'Amulette du Bouftou', level: 10, stats: [['force', 3, 5], ['vitalite', 6, 10]] },
+  };
+  const RUNES = {};
+  const RUNES_BY_STAT = {};
+  for (const [stat, label, tiers] of [
+    ['pa', 'PA', [['ga_pa', 1]]], ['pm', 'PM', [['ga_pme', 1]]], ['po', 'Portée', [['po', 1]]],
+    ['vitalite', 'Vitalité', [['vi', 3], ['pa_vi', 10], ['ra_vi', 30]]], ['force', 'Force', [['fo', 1], ['pa_fo', 3], ['ra_fo', 10]]],
+    ['chance', 'Chance', [['cha', 1], ['pa_cha', 3], ['ra_cha', 10]]], ['agilite', 'Agilité', [['age', 1], ['pa_age', 3], ['ra_age', 10]]],
+    ['sagesse', 'Sagesse', [['sa', 1], ['pa_sa', 3]]], ['dommages', 'Dommages', [['do', 1]]], ['crit', 'Coups critiques', [['cri', 1]]],
+  ]) {
+    RUNES_BY_STAT[stat] = tiers.map(([id, bonus]) => (RUNES['rune_' + id] = { id: 'rune_' + id, stat, bonus, label, name: 'Rune ' + id.split('_').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') }));
+  }
+  const RUNE_QTY = { rune_ga_pa: 129, rune_vi: 54, rune_pa_vi: 12, rune_ra_vi: 2, rune_cha: 88, rune_pa_cha: 20, rune_ra_cha: 3, rune_fo: 40, rune_cri: 6 };
+  ch.inventory = [
+    { uid: 'k1', tpl: 'anneau_ktuelle', qty: 1, stats: { chance: 21, agilite: 19, vitalite: 58 } },
+    { uid: 'k2', tpl: 'anneau_ktuelle', qty: 1, stats: { chance: 18, agilite: 21, vitalite: 61 } },
+    { uid: 'b1', tpl: 'bouclier_asse', qty: 1, stats: { vitalite: 47, crit: 4 } },
+    { uid: 'g1', tpl: 'gelano', qty: 1, stats: { pa: 1 } },
+    { uid: 'c1', tpl: 'cape_fulgurante', qty: 1, stats: { pa: 1, dommages: 3, sagesse: 18 } },
+    { uid: 'h1', tpl: 'coiffe_bouftou', qty: 1, stats: { vitalite: 18, force: 6 } },
+    { uid: 'a1', tpl: 'amulette_bouftou', qty: 1, stats: { force: 5, vitalite: 9 } },
+    ...Object.entries(RUNE_QTY).map(([tpl, qty], i) => ({ uid: 'r' + i, tpl, qty })),
+  ];
+  ch.equipment = {};
+  ch.jobs.fm_bijoutier = { level: 42 };
+  const scale = (d, st) => (typeof d.k === 'number' && d.scaled?.includes(st) ? d.k : 1);
+  // Petites icônes : un bijou de couleur par objet, une pierre par rune
+  const HUES = { anneau_ktuelle: 46, bouclier_asse: 20, gelano: 200, cape_fulgurante: 280, coiffe_bouftou: 30, amulette_bouftou: 330 };
+  const iconOf = (tpl) => {
+    const rune = RUNES[tpl];
+    const hue = rune ? { pa: 270, vitalite: 0, force: 30, chance: 200, agilite: 130, sagesse: 290, crit: 50 }[rune.stat] ?? 180 : HUES[tpl] ?? 160;
+    const shape = rune
+      ? '<path d="M8 1l6 7-6 7-6-7z" fill="hsl(H 70% 58%)" stroke="hsl(H 60% 25%)"/><path d="M8 3l3 5H5z" fill="hsl(H 90% 80%)"/>'
+      : '<circle cx="8" cy="9" r="5.5" fill="none" stroke="hsl(H 70% 58%)" stroke-width="2.4"/><rect x="6" y="1.5" width="4" height="3.5" fill="hsl(H 90% 78%)" stroke="hsl(H 60% 25%)" stroke-width=".8"/>';
+    return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">${shape.replace(/H/g, hue)}</svg>`);
+  };
+  const hs = h.state || h; // RLBot.hooks.fm / .icon sont en lecture : on écrit dans l'état des hooks
+  hs.icon = iconOf;
+  hs.fm = {
+    attempt: async () => 'exemple',
+    canFm: (d) => !!FM_ITEMS[d?.id],
+    jobOf: () => 'fm_bijoutier',
+    natState: (d, slot) => {
+      const stats = {};
+      for (const [k, v] of Object.entries(slot.stats || {})) stats[k] = v < 0 ? v : Math.round((v / scale(d, k)) * 1e4) / 1e4;
+      const nat = {};
+      for (const [k, lo, hi] of d.stats) nat[k] = [Math.round((lo / scale(d, k)) * 1e4) / 1e4, Math.round((hi / scale(d, k)) * 1e4) / 1e4, true];
+      return { stats, nat, puits: 0 };
+    },
+    check: () => ({ ok: true, chances: { sc: 38, sn: 41, ec: 21 } }),
+    runeDefs: RUNES,
+    runesByStat: RUNES_BY_STAT,
+    icon: iconOf,
+    preview: async () => ({}),
+    breakItems: async () => 'exemple',
+    fuse: async () => 'exemple',
+  };
+  Object.assign(b, {
+    getItemDef: (tpl) => FM_ITEMS[tpl] || null,
+    countItemsEverywhere: (ids) => Object.fromEntries((ids || []).map((id) => [id, { bag: RUNE_QTY[id] || 0, bank: 0, total: RUNE_QTY[id] || 0 }])),
+    getItemName: (id) => ITEM_NAMES[id] || FM_ITEMS[id]?.name || RUNES[id]?.name || id,
+    getNpcLocation: (id) => (id === 'atelier_bijoutier' ? { map: 'Astrub_7444', x: 12, y: 9 } : null),
+  });
+  b.state = b.state || {};
+  b.state.npcDefs = { ...(b.state.npcDefs || {}), atelier_bijoutier: { role: 'forgemagie', fmJob: 'fm_bijoutier', name: 'Atelier des bijoutiers' } };
+  RLBot.config.fmItemUid = 'b1';
+  RLBot.config.fmTpl = 'bouclier_asse';
+  RLBot.config.fmExo = 'pa';
+  RLBot.config.fmSpeed = 'ultra';
+  RLBot.config.fmPerPage = 24;
+  RLBot.config.crushStat = 'chance';
+  RLBot.config.crushRune = 'rune_ra_cha';
+  RLBot.config.crushTarget = 10;
+
   RLBot.config.mode = RLBot.CONST.MODES.QUEST;
   RLBot.config.minimized = false;
   RLBot.config.panelSize = 'compact';
