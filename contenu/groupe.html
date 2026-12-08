@@ -1,0 +1,34 @@
+<p>Pour jouer plusieurs personnages, chacun dans sa fenêtre (souvent un profil Chrome par perso) : le bot de chaque fenêtre se parle par le <strong>chat de groupe</strong> du jeu. Ces fonctions viennent du travail de Tuxiboule.</p>
+
+<h2 id="mes-persos">Mes persos</h2>
+<p>Dans l’onglet <strong>Bord</strong>, section <strong>Groupe</strong>, indique <strong>Mon perso principal</strong> et <strong>Mes persos secondaires</strong> (noms séparés par des virgules). Mets les mêmes noms dans chaque fenêtre. Tes persos secondaires obéissent alors d’office au principal, acceptent ses invitations de groupe, et le principal accepte seul leurs échanges. Les deux champs sont vides au départ : rien ne se fait tant que tu ne les as pas remplis.</p>
+<dl class="reglages">
+  <dt>Suivez-moi / Libérer</dt>
+  <dd>Depuis le principal (raccourcis <strong>Alt + G</strong> et <strong>Alt + Maj + G</strong>). Les membres activent le suivi automatique et les combats automatiques du jeu sur toi, et leur bot passe en Combat seul pour jouer ces combats. « Libérer » leur rend leur bot d’avant. Chaque membre répond dans la section.</dd>
+  <dt>Miroir</dt>
+  <dd>Quand tu cliques sur un PNJ, une entrée de donjon ou un élément de la carte, puis sur une option de dialogue, tes persos font pareil de leur côté (voyage compris). Pratique pour les quêtes. Les déplacements du bot ne sont pas recopiés.</dd>
+  <dt>Inviter</dt>
+  <dd>Le principal invite d’un clic ses persos secondaires absents du groupe.</dd>
+  <dt>Vider mon sac vers…</dt>
+  <dd>Sur un perso secondaire : donne au principal tout ce qui s’échange, échange après échange. Il doit être sur la même carte.</dd>
+  <dt>Obéir aux ordres de groupe</dt>
+  <dd>Pour suivre un autre joueur que ton perso principal. <strong>Obéir à</strong> limite aux noms listés ; vide, seul le chef du groupe (★) est obéi.</dd>
+</dl>
+
+<h2 id="donjon-groupe">Donjon en groupe</h2>
+<p>Onglet <strong>Donjons</strong>, section <strong>Donjon en groupe</strong>, choisis un rôle dans chaque fenêtre.</p>
+<dl class="reglages">
+  <dt>Chef</dt>
+  <dd>Choisit le donjon. Chez le gardien, il téléporte les membres restés ailleurs (5 minutes de recharge dans le jeu), entre, puis n’engage un combat que quand tout le groupe est dans la salle, hors combat, vivant et avec assez de PV (seuil du Farm). Au placement, il attend jusqu’à 30 s que les membres aient rejoint avant « Prêt ».</dd>
+  <dt>Suiveur</dt>
+  <dd>Lance le mode Donjon sans choisir de donjon. Il accepte la téléportation du chef, entre dans le donjon où il est (clé, reprise ou passeur selon « Entrée »), reste dans sa salle et rejoint ses combats. S’il a pris du retard, il bat seul les gardiens de sa salle pour rattraper le chef. <strong>Chef (nom)</strong> : vide, il suit le chef du groupe.</dd>
+</dl>
+
+<h2 id="echange">Onglet Échange</h2>
+<p>Vide ton sac vers un autre joueur de la carte, échange après échange, jusqu’à ce qu’il n’y ait plus rien à donner.</p>
+<ul>
+  <li><strong>Receveur</strong> : un joueur présent sur ta carte (⭑ = membre du groupe).</li>
+  <li><strong>À garder</strong> : coche les types d’objets à ne jamais donner (Balls, potions de rappel…). Les objets liés au compte ne partent jamais.</li>
+  <li><strong>Vider le sac</strong> lance la série. Le bot apprend au premier échange combien d’objets différents le serveur accepte par échange (16 au moins).</li>
+  <li><strong>Réception</strong> : sur le perso qui reçoit, coche « Accepter + valider automatiquement » ; <strong>N’accepter que de</strong> limite à un joueur. Ce perso ne donne jamais rien : valider ne fait que confirmer ce qu’il reçoit.</li>
+</ul>
