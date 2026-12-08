@@ -97,6 +97,8 @@
   <dd>Ferme la fenêtre de résultats pour enchaîner.</dd>
   <dt id="combats-rapides">Combats rapides (sans animations)</dt>
   <dd>Saute les animations de combat, comme le jeu le fait déjà quand son onglet est caché : les tours s’enchaînent sans attendre, et le combat se redessine d’un coup. Seul l’affichage change, jamais les règles. Ça marche aussi quand tu joues toi-même. Décoché au départ.</dd>
+  <dt>Afficher les dégâts</dt>
+  <dd>Avec les combats rapides : garde les chiffres de dégâts et de soins au-dessus des combattants, et le journal de combat, sans attendre leurs animations. Coché au départ.</dd>
   <dt>Capturer (si Ball en sac)</dt>
   <dd>Lance une Ball sur un ennemi capturable. <strong>Lancer la Ball selon</strong> choisit quand : sous un seuil de PV (<strong>Lancer sous</strong>), ou dès que le taux de réussite affiché par le jeu atteint le <strong>Taux minimum</strong> (il tient compte des PV, de la Ball et d’un ennemi endormi ou gelé). Avec <strong>Espèces absentes seulement</strong>, le bot ignore les espèces que tu as déjà. Avec <strong>Capturer en triple</strong>, une espèce ne compte comme possédée qu’avec 3 exemplaires dans l’équipe et le PC : de quoi fusionner un familier.</dd>
   <dt>Capture de quête</dt>
@@ -118,6 +120,29 @@
   <dt>Délai (ms)</dt>
   <dd>Pause minimale entre deux actions (300 par défaut). Plus haut, le bot paraît plus humain ; plus bas, il va plus vite.</dd>
 </dl>
+
+<h3 id="affichage-degats">Affichage des dégâts</h3>
+<p>Change seulement l’affichage du combat, bot lancé ou non. Merci à Tuxiboule, qui l’a écrit.</p>
+<dl class="reglages">
+  <dt>Chiffres de dégâts renforcés</dt>
+  <dd>Taille selon la part de PV retirée, contour épais, trajectoire en arc (ou tout droit, comme le jeu). « K.O. » sur un coup fatal, « OUF ! » quand un allié survit sous 5 % de PV. <strong>Taille</strong> règle la taille de base.</dd>
+  <dt>Critiques en or</dt>
+  <dd>Chiffre doré sur une étoile rouge, « ×3 » en série sur le même personnage, éclair sur la cible, et une petite secousse (réglable).</dd>
+  <dt>Efficacité de type</dt>
+  <dd>Super efficace : double rebond, chevrons ▲▲ et éclats verts. Peu efficace : chiffre gris plus petit qui tombe, chevron ▼.</dd>
+  <dt>Bouclier, record, PV fantôme</dt>
+  <dd>La part absorbée par un bouclier s’affiche en bleu ; une bannière salue le plus gros coup de la session ; la part de PV perdue reste visible un instant, puis fond.</dd>
+</dl>
+<p>Critiques et efficacité ne s’affichent qu’avec le moteur de combat classique : l’autre moteur ne les transmet pas.</p>
+
+<h2 id="kikimeter">Kikimeter (onglet Stats)</h2>
+<p>L’onglet <strong>Stats</strong> compte tout ce que fait ton camp en combat : personnages, Pokémon et invocations. Pour le combat en cours (ou le dernier) et pour la session (remise à zéro au rechargement ou par le bouton).</p>
+<ul>
+  <li><strong>Classement</strong> : dégâts, part du total, par tour, par PA, tués, critiques, super efficace, soins, subis. Un clic sur une ligne ouvre la fiche : sorts, éléments, efficacité de type, tour par tour, cibles, dégâts subis.</li>
+  <li><strong>Dégâts lissés</strong> : ce que les coups auraient fait sur une cible neutre, sans faiblesse ni résistance. Pratique pour comparer deux personnages.</li>
+  <li><strong>Comparer</strong> met les combattants côte à côte ; <strong>Records</strong> garde le plus gros coup, le plus gros tour, la victoire la plus rapide…</li>
+  <li>Un graphique montre les dégâts de chaque tour (ou cumulés), et <strong>Copier le récap</strong> prépare un résumé coloré à coller sur Discord.</li>
+</ul>
 
 <h2 class="efface" id="ravitaillement">Pokéballs et ravitaillement</h2>
 <figure class="capture cadre">
