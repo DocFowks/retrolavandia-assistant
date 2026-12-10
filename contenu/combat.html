@@ -100,7 +100,13 @@
   <img src="@/images/panneau/combat-pokeballs.png" width="384" height="600" alt="Carte Pokéballs : nombre de Balls en sac et réglages du ravitaillement.">
   <figcaption>Le ravitaillement refait des Balls quand le sac est vide.</figcaption>
 </figure>
-<p>Quand la capture est active et que le sac n’a plus de Balls, le bot peut aller en refaire tout seul. Il faut le métier <strong>Artisan Spectral</strong>.</p>
+<p>Quand il reste peu de Balls, le bot va en <strong>acheter</strong> chez la marchande la plus proche : par défaut 500 Balls Requiem (450 ₽ pièce, chez Pétronille à Astrub) dès qu’il en reste 20 ou moins. C’est actif en mode Quêtes, et en Farm quand la capture est activée. Il ne dépense jamais plus d’un quart de tes kamas, et n’interrompt ni un donjon ni un dialogue.</p>
+<dl class="reglages">
+  <dt>Acheter des Balls quand il en reste peu</dt>
+  <dd>Décoche pour ne jamais acheter. <strong>Acheter</strong> choisit la Ball, <strong>Par achat</strong> la quantité, <strong>S’il en reste</strong> le nombre qui déclenche l’achat.</dd>
+</dl>
+<p>En combat, le bot lance d’abord la Ball la plus efficace du sac contre la cible.</p>
+<p>Si l’achat est décoché ou impossible, et que la capture est active, le bot peut aussi en <strong>fabriquer</strong>. Il faut le métier <strong>Artisan Spectral</strong>.</p>
 <ul>
   <li>S’il a les composants : il retourne à l’Atelier d’Astrub (ou de Lavanville), achète la Cire de Cierge et fabrique.</li>
   <li>Sinon, il farme les monstres qui donnent les composants (par exemple Voltorbe pour l’Éclat de Voltorbe), puis va à l’Atelier.</li>
