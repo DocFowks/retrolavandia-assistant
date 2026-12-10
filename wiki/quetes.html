@@ -111,8 +111,10 @@
   <dd>Accepte les nouvelles quêtes proposées par les PNJ. Décoché, le bot ne fait que les quêtes déjà commencées.</dd>
   <dt>Ignorer la quête principale</dt>
   <dd>Le bot laisse l’histoire de côté et ne fait que les quêtes secondaires : d’abord celles déjà commencées, puis les nouvelles qu’il va prendre.</dd>
-  <dt>Prendre les quêtes proposées à proximité</dt>
-  <dd>Activée par défaut. Quand aucune autre quête ne peut avancer (histoire ignorée, ou bloquée par ton niveau), il va voir le PNJ le plus proche qui a une quête pour toi et l’accepte. Il ne propose que les quêtes que le jeu t’autorise (niveau, quêtes déjà finies, quotidiennes à refaire).</dd>
+  <dt>Prendre toutes les quêtes du monde quand l’histoire est bloquée</dt>
+  <dd>Activée par défaut. Quand l’histoire est finie ou bloquée par ton niveau, le bot fait le tour des PNJ qui ont une quête pour toi (les marqueurs de la carte du jeu), du plus proche au plus lointain, bateaux compris, et les accepte toutes. Ensuite, il les fait. Il ne prend que les quêtes que le jeu t’autorise (niveau, quêtes déjà finies, quotidiennes à refaire). Une quête secondaire qui ne peut pas avancer est mise de côté 30 minutes et la raison est écrite dans le journal ; le bot ne s’arrête que s’il n’a rien d’autre à faire, ou si tu as choisi cette quête toi-même. Les nouvelles quêtes de l’île de la Source ne sont pas cherchées.</dd>
+  <dt>Sinon, farmer jusqu’au niveau demandé par l’histoire</dt>
+  <dd>Activée par défaut. Quand il n’y a plus aucune quête à prendre ni à faire, le bot farme des monstres de ton niveau, puis reprend l’histoire dès que ton niveau suffit. Il garde tes limites de taille de groupe et tes règles de sécurité du Farm. Décochée, il s’arrête et te dit quel niveau il faut.</dd>
   <dt>Acheter des Balls pour les quêtes de capture</dt>
   <dd>Activée par défaut. Décochée, le bot s’arrête et te le dit s’il n’a plus de Ball pour une quête de capture.</dd>
   <dt>Valider les dialogues</dt>
