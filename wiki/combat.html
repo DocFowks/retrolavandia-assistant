@@ -127,7 +127,7 @@
   <dt>Invocateurs</dt>
   <dd>Quel que soit le style, le bot tape d’abord l’ennemi qui invoque, même si une invocation fragile serait plus facile à achever. Une fois l’invocateur tombé, ses invocations redeviennent des cibles normales.</dd>
   <dt>Soigner sous (% PV)</dt>
-  <dd>Seuil sous lequel le bot préfère soigner plutôt qu’attaquer.</dd>
+  <dd>Seuil sous lequel le bot préfère soigner plutôt qu’attaquer. Si plusieurs combattants sont sous ce seuil, il soigne d’abord le plus en danger (PV restants et coups reçus aux derniers tours), que ce soit le soigneur ou un allié ; s’il est trop loin, le soigneur s’en rapproche. Les invocations passent après.</dd>
   <dt>Délai (ms)</dt>
   <dd>Pause minimale entre deux actions (300 par défaut). Plus haut, le bot paraît plus humain ; plus bas, il va plus vite.</dd>
 </dl>
