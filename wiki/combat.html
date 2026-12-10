@@ -101,6 +101,10 @@
   <dd>Ferme la fenêtre de résultats pour enchaîner.</dd>
   <dt id="ball-pv">Ball à côté des PV (capturé ou non)</dt>
   <dd>En combat, une petite Ball s’affiche à droite de la barre de vie de chaque Pokémon adverse : en couleur si tu as déjà cette espèce (Pokédex, équipe ou PC), grise si elle te manque. Pratique pour repérer d’un coup d’œil ce qu’il faut capturer. Coché par défaut.</dd>
+  <dt id="turbo">Jouer sans attendre (turbo)</dt>
+  <dd>Le bot lance l’action suivante dès que le serveur a confirmé la précédente, au lieu d’attendre 0,3 à 0,6 s entre deux actions. Il n’envoie jamais une action que le jeu jetterait (le jeu refuse un sort tant que le précédent n’a pas reçu sa réponse, jusqu’à 2 s). Avec les combats rapides, un combat facile dure environ 4 à 7 s. Coché par défaut.</dd>
+  <dt id="rythme">Rythme du combat (journal)</dt>
+  <dd>À la fin de chaque combat, une ligne du journal dit où le temps est passé : attente du <strong>serveur</strong> (sa réponse à chaque action, en général 0,3 à 0,5 s), <strong>tour adverse</strong> (les ennemis sont joués par le serveur), <strong>placement</strong>, <strong>décision</strong> et <strong>calcul</strong> du bot, ainsi que les sorts que le jeu a refusés sur place, avec leur raison.</dd>
   <dt id="combats-rapides">Combats rapides (sans animations)</dt>
   <dd>Saute les animations de combat, comme le jeu le fait déjà quand son onglet est caché : les tours s’enchaînent sans attendre, et le combat se redessine d’un coup. Seul l’affichage change, jamais les règles. Ça marche aussi quand tu joues toi-même. Décoché au départ.</dd>
   <dt>Afficher les dégâts</dt>
