@@ -52,7 +52,7 @@
   <li>Une rune manque : le bot dit laquelle.</li>
   <li>Un autre exotique est déjà sur l’objet.</li>
   <li>Le jeu refuse toutes les runes possédées pour la ligne (plafond de la ligne, niveau du métier) : le bot donne la raison du jeu. Si seule la rune la plus adaptée dépasse le plafond, il en prend une plus petite au lieu de s’arrêter.</li>
-  <li>Trois essais de suite échouent côté serveur.</li>
+  <li>Trois essais de suite échouent côté serveur. Exception : quand le serveur répond « Cette caractéristique ne peut pas monter plus haut », rien n’est perdu et le bot continue. Il essaie une rune plus petite ; si le serveur les refuse toutes, il considère la ligne au maximum et passe à la suite.</li>
   <li>Le nombre d’essais max est atteint.</li>
 </ul>
 
