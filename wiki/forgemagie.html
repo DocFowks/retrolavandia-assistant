@@ -121,6 +121,11 @@
 <p>Le métier de Forgemage s’apprend auprès du <strong>Maître Forgemage</strong> d’Astrub, à côté des ateliers. Pour travailler un objet, il faut un niveau de métier égal à la moitié du niveau de l’objet (niveau 3 pour un objet niveau 7). Le métier progresse à chaque rune qui passe.</p>
 <p>Si le métier est trop bas, le bot s’entraîne sur un équipement du sac à sa portée : il monte une de ses lignes avec la plus petite rune que tu possèdes, de préférence une ligne sous son maximum. Il te faut donc au moins un petit équipement et quelques runes simples (Vitalité, Force…). Le bot ne s’entraîne jamais sur l’objet que tu veux forgemager.</p>
 
+<h2 id="la-file-d-attente">La file d’attente</h2>
+<p>Pour forgemager plusieurs objets à la suite : choisis un objet, règle son objectif (minimums, exotique, montant), puis « Ajouter à la file ». L’objectif est figé tel qu’affiché et la sélection se libère pour l’objet suivant. Un objet de la file porte son numéro dans la grille.</p>
+<p>Quand l’objectif de l’objet en cours est atteint, le bot passe au premier de la file et charge son objectif, jusqu’au dernier. Sans objet choisi, il commence par le premier. Un objet qui n’est plus dans le sac est sauté (noté dans le journal). Une rune manquante ou un blocage arrête toujours le bot, pour que tu voies le problème. Chaque objet de la file peut être remonté (↑), repris dans les réglages (« Modifier ») ou retiré (✕). Le Concasseur ne brise jamais un objet de la file.</p>
+<p>Prépare la file bot arrêté : choisir un objet dans la grille change l’objet travaillé.</p>
+
 <h2 id="quand-il-s-arrete">Quand il s’arrête</h2>
 <ul>
   <li>L’exotique est passé et toutes les lignes sont à leur minimum : c’est gagné, une alerte « objectif » le signale.</li>
